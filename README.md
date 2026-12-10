@@ -161,9 +161,12 @@ SSH/Docker/container-log/storage/journald preflight for one selected component
 and writes a root-only Markdown record; it does not install software or alter
 the target. It records the target's effective log limits for comparison with
 that target's approved policy; it does not blindly copy another host's values.
-The target is entered at runtime so the recorded OS, architecture, Docker
-state, available storage, existing containers/ports, and effective journald
-settings can drive later deployment decisions.
+The preflight also records running-container images/status, Compose labels and
+file paths, bind/volume mount paths, bounded Compose-manifest discovery, and
+whether known credential files exist plus their owner/mode. It never reads
+credential contents during preflight. The target's observed layout is intended
+to drive later component-specific deployment instead of assuming one universal
+directory or logging policy.
 
 The foundational-components entry groups Docker Engine/Compose, required OS
 tools, PAM password quality and lockout support, auditd, one firewall manager,

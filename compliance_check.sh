@@ -22,7 +22,7 @@
 #  建议以 root 运行（/etc/shadow、/var/log/audit 等需 root 权限）。
 # =============================================================================
 
-VERSION="1.7.1"
+VERSION="1.8.0"
 
 SYSTEM_NAME=""; ASSET_ID=""; DEPARTMENT=""; OPERATOR=""; REVIEWER=""
 REPORT_ID=""; PURPOSE="Linux 主机安全检查"; INTERACTIVE="auto"
@@ -273,7 +273,7 @@ deployment_preflight_menu() {
     IFS= read -r _deploy_target || _deploy_target=""
     case "$_deploy_target" in
         local) _deploy_local=1 ;;
-        ''|*[!A-Za-z0-9_.@:-]*) printf '目标格式无效；未执行连接。\n' >&2; return 2 ;;
+        ''|[!A-Za-z0-9]*|*[!A-Za-z0-9_.@:-]*) printf '目标格式无效；请以字母/数字开头；未执行连接。\n' >&2; return 2 ;;
         *) _deploy_local=0 ;;
     esac
     _deploy_port=22
@@ -290,17 +290,43 @@ set +e
 printf 'hostname='; hostname -f 2>/dev/null || hostname 2>/dev/null
 printf 'kernel='; uname -srmo 2>/dev/null || uname -a
 printf 'architecture='; uname -m 2>/dev/null
+printf '%s\n' '--- package manager ---'
+for _pm in apt-get dnf yum zypper apk; do
+    command -v "$_pm" >/dev/null 2>&1 && printf 'package_manager=%s path=%s\n' "$_pm" "$(command -v "$_pm")"
+done
 if command -v docker >/dev/null 2>&1; then
     docker version --format 'docker_server={{.Server.Version}}' 2>&1
     docker compose version 2>&1
     docker info --format 'docker_default_log_driver={{.LoggingDriver}}' 2>&1
     docker ps --format 'container={{.Names}} status={{.Status}} image={{.Image}}' 2>&1
     for _container_id in $(docker ps -aq 2>/dev/null); do
-        docker inspect --format 'container={{.Name}} log_driver={{.HostConfig.LogConfig.Type}} max_size={{index .HostConfig.LogConfig.Config "max-size"}} max_file={{index .HostConfig.LogConfig.Config "max-file"}}' "$_container_id" 2>/dev/null
+        docker inspect --format 'container={{.Name}} image={{.Config.Image}} status={{.State.Status}} compose_project={{index .Config.Labels "com.docker.compose.project"}} compose_workdir={{index .Config.Labels "com.docker.compose.project.working_dir"}} compose_files={{index .Config.Labels "com.docker.compose.project.config_files"}} service={{index .Config.Labels "com.docker.compose.service"}} log_driver={{.HostConfig.LogConfig.Type}} max_size={{index .HostConfig.LogConfig.Config "max-size"}} max_file={{index .HostConfig.LogConfig.Config "max-file"}}' "$_container_id" 2>/dev/null
+        docker inspect --format '{{range .Mounts}}mount={{.Source}}=>{{.Destination}};{{end}}' "$_container_id" 2>/dev/null
     done
+    printf '%s\n' '--- docker storage ---'
+    docker system df 2>&1
 else
     echo 'docker=missing'
 fi
+printf '%s\n' '--- known deployment locations (presence only) ---'
+for _app_path in /cdata/graylog-stable /cdata/samwaf /cdata/hfish /cdata/jumpserver /cdata/umpServer /cdata/umpserver /opt/graylog /opt/samwaf /opt/hfish /opt/jumpserver; do
+    [ -e "$_app_path" ] && { _app_kind=$( [ -d "$_app_path" ] && printf directory || printf file ); printf 'path=%s type=%s\n' "$_app_path" "$_app_kind"; }
+done
+printf '%s\n' '--- compose manifests (paths only; bounded scan) ---'
+for _scan_root in /cdata /opt; do
+    [ -d "$_scan_root" ] || continue
+    find "$_scan_root" -maxdepth 4 -type f \( -name compose.yml -o -name compose.yaml -o -name docker-compose.yml -o -name docker-compose.yaml \) -print 2>/dev/null | sed -n '1,100p'
+done
+printf '%s\n' '--- credential-file status only (contents are never read) ---'
+for _secret_file in /cdata/graylog-stable/secrets/admin_password /cdata/samwaf/data/initial_password.txt; do
+    if [ -f "$_secret_file" ]; then
+        _secret_mode=$(stat -c '%a' "$_secret_file" 2>/dev/null || stat -f '%Lp' "$_secret_file" 2>/dev/null || printf unknown)
+        _secret_owner=$(stat -c '%u:%g' "$_secret_file" 2>/dev/null || stat -f '%u:%g' "$_secret_file" 2>/dev/null || printf unknown)
+        printf 'credential_file=present path=%s mode=%s owner=%s\n' "$_secret_file" "$_secret_mode" "$_secret_owner"
+    else
+        printf 'credential_file=absent path=%s\n' "$_secret_file"
+    fi
+done
 printf '%s\n' '--- storage ---'
 df -P / /cdata 2>&1
 printf '%s\n' '--- journal retention (effective config when available) ---'
@@ -332,13 +358,13 @@ PREFLIGHT
         printf '# 部署前现场环境预检记录\n\n'
         printf '| 项目 | 内容 |\n| --- | --- |\n'
         printf '| 预备部署组件 | %s |\n' "$_deploy_name"
-        printf '| 目标 | %s |\n' "$( [ "$_deploy_local" = 1 ] && printf '本机' || printf '%s:%s' "$_deploy_target" "$_deploy_port" )"
+        printf '| 目标 | %s |\n' "$( [ "$_deploy_local" = 1 ] && printf '本机' || printf '%s:%s' "$(md_cell "$_deploy_target")" "$_deploy_port" )"
         printf '| SSH/命令退出状态 | %s |\n' "$_deploy_rc"
         printf '| 检查时间 | %s |\n' "$(date '+%Y-%m-%d %H:%M:%S %z')"
         printf '\n## 现场探测结果\n\n```text\n'
         cat "${_deploy_output}.raw"
         printf '\n```\n\n'
-        printf '> 本次仅执行只读预检；没有安装软件、拉取镜像、启动容器或修改系统配置。SSH 连接使用 BatchMode、连接超时和 keepalive 限制。后续部署须根据此目标的操作系统、架构、容器日志轮转、journald 有效上限、端口和存储，逐项对照现场已经批准并验证的日志策略；不把另一台主机的参数自动套用过来。\n'
+        printf '> 本次仅执行只读预检；没有安装软件、拉取镜像、启动容器或修改系统配置。报告列出的 Docker 环境标签、数据挂载、Compose 文件位置和凭据文件状态用于识别现场部署；凭据内容不会被读取。SSH 连接使用 BatchMode、连接超时和 keepalive 限制。后续部署须根据此目标的操作系统、架构、容器日志轮转、journald 有效上限、端口和存储，逐项对照现场已经批准并验证的日志策略；不把另一台主机的参数自动套用过来。\n'
     } > "$_deploy_output"
     chmod 600 "$_deploy_output" 2>/dev/null
     rm -f "${_deploy_output}.raw"
