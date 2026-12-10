@@ -161,8 +161,10 @@ SSH/Docker/container-log/storage/journald preflight for one selected component
 and writes a root-only Markdown record; it does not install software or alter
 the target. It records the target's effective log limits for comparison with
 that target's approved policy; it does not blindly copy another host's values.
-The preflight also records running-container images/status, Compose labels and
-file paths, bind/volume mount paths, bounded Compose-manifest discovery under
+The preflight also records running-container images/status, port mappings,
+environment variable names (never values), restart/network/logging policy,
+Compose labels and file paths, bind/volume mount paths, bounded
+Compose-manifest discovery under
 `/cdata`, `/data`, and `/opt`, and
 whether known credential files exist plus their owner/mode. It never reads
 credential contents during preflight. The target's observed layout is intended
