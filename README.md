@@ -7,6 +7,7 @@ Reusable shell utilities for Linux administration and operations.
 | Script | Purpose |
 | --- | --- |
 | [`journald-retention.sh`](./journald-retention.sh) | Configure a bounded systemd-journald retention policy (`SystemMaxUse=4G`, `MaxRetentionSec=90day`). |
+| [`compliance_check.sh`](./compliance_check.sh) | Read-only Linux host security checks mapped to GB/T 22239-2019; produces a Markdown report. |
 
 Scripts added in the future should be listed here and include clear usage,
 requirements, validation, and rollback guidance.
@@ -98,3 +99,24 @@ sudo systemctl restart systemd-journald
 
 Do not remove or vacuum journal files as part of rollback unless their retention
 and backup requirements have been reviewed.
+
+## compliance_check.sh
+
+This POSIX `sh` script performs read-only host checks and writes a Markdown
+report. It supports checking the current Linux host or an offline mounted root:
+
+```sh
+sh compliance_check.sh --help
+sh compliance_check.sh --output /tmp/compliance-report
+sh compliance_check.sh --root /mnt/rootfs --output /tmp/compliance-report
+```
+
+Run with sufficient privileges for checks that need protected files. The report
+maps checks to GB/T 22239-2019 clauses and marks items that need manual evidence
+or applicability review. It is a host-side aid, not a complete MLPS assessment
+or a compliance certification. Conditional standards must be assessed against
+the system's actual scope.
+
+The current source passed `sh -n` and `dash -n` syntax checks and its help and
+offline-root behavior were checked with a synthetic root filesystem. A full
+assessment still needs to be run and reviewed on each target host.
