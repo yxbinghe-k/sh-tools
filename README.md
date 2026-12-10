@@ -86,7 +86,7 @@ for the maintenance rules applied to future scripts.
 
 | Script | Function | Typical use and impact |
 | --- | --- | --- |
-| [`ssh_forward_manager.sh`](./ssh_forward_manager.sh) | Interactive SSH dynamic-forwarding manager with check-only, silent-auto, logging, JSON reporting, restore records, and optional system policy actions. | `bash ssh_forward_manager.sh --check-only` for read-only inspection; changes require explicit interactive choices and may affect SSH/firewall/SELinux settings. |
+| [`ssh_forward_manager.sh`](./ssh_forward_manager.sh) | Interactive SSH forwarding manager with read-only check, saved-intent comparison and confirmed self-heal, enable/disable, validated restore, SELinux options, interface reporting, logs, and JSON output. Supports systemd, OpenRC, and `service`; backs up `sshd_config`, validates it with `sshd -t`, and attempts rollback if restart or verification fails. | Run `bash ssh_forward_manager.sh` with no arguments; choose an action from the menu. Changes require confirmation and may restart SSH or alter optional SELinux settings. The forwarding intent is stored as `forwarding.intent` under the backup directory; without an intent, checks report status but do not self-heal. Test with mocked commands before host use. |
 | [`ssh-proxy.sh`](./ssh-proxy.sh) | Lite/Pro SSH dynamic proxy manager with key detection, connection setup, systemd template/watchdog support, and environment cleanup. | `bash ssh-proxy.sh`; Pro mode writes systemd/config files and should be reviewed before enabling. |
 
 When adding a script, update this catalog with its purpose, invocation,
