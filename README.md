@@ -112,6 +112,7 @@ sh compliance_check.sh                         # interactive wizard and area men
 sh compliance_check.sh --non-interactive       # all areas; no prompts
 sh compliance_check.sh --areas 1,3,8            # selected areas only
 sh compliance_check.sh --root /mnt/rootfs --output /var/tmp/compliance-report
+sudo sh compliance_check.sh --show-credentials
 sh compliance_check.sh --help
 ```
 
@@ -140,3 +141,15 @@ wizard, selected-area counting/report boundary, metadata rendering, invalid
 area rejection, and output permissions were checked with a synthetic root
 filesystem. A full assessment still needs to be run and reviewed on each target
 host.
+
+The interactive main menu also provides a credentials viewer. It only accepts
+local root sessions on a terminal, lists recognized credential files, checks
+that the selected file is root-owned and has no group/other permissions, and
+requires typing `SHOW` before displaying its contents. Known locations include
+Graylog's `/cdata/graylog-stable/secrets/admin_password` and SamWaf's
+`/cdata/samwaf/data/initial_password.txt`. Custom deployments can register
+additional files in `/cdata/.compliance-deploy/credential-files.tsv`, one
+`component-name<TAB>/absolute/path/to/secret` entry per line. The viewer does
+not add passwords to reports, logs, command arguments, or shell history. These
+checks protect against casual disclosure; anyone with root access can still
+read local credentials.

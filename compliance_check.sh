@@ -22,13 +22,14 @@
 #  建议以 root 运行（/etc/shadow、/var/log/audit 等需 root 权限）。
 # =============================================================================
 
-VERSION="1.5.0"
+VERSION="1.6.0"
 
 SYSTEM_NAME=""; ASSET_ID=""; DEPARTMENT=""; OPERATOR=""; REVIEWER=""
 REPORT_ID=""; PURPOSE="Linux 主机安全检查"; INTERACTIVE="auto"
 LEVEL="3"; LEVEL_SET=0
 AREAS="1,2,3,4,5,6,7,8,9"; AREAS_SET=0
 WORKFLOW="check"
+CREDENTIALS_ONLY=0
 
 usage() {
     cat <<EOF
@@ -50,6 +51,7 @@ Linux 操作系统合规检测脚本 v${VERSION}（等保 2.0 三级基线）
       --areas LIST        检查领域编号，如 1,3,8；默认全部 1-9
       --interactive       强制进入检测信息向导
       --non-interactive   不询问，未提供的信息标记为“未提供”
+      --show-credentials  打开本机已部署组件凭据查看界面（仅交互 root 终端）
   -h, --help         显示本帮助
 
 说明:
@@ -88,6 +90,7 @@ while [ $# -gt 0 ]; do
         --areas) [ -z "$2" ] && { printf '错误：%s 需要指定领域编号\n' "$1" >&2; exit 2; }; AREAS="$2"; AREAS_SET=1; shift 2 ;;
         --interactive) INTERACTIVE="yes"; shift ;;
         --non-interactive) INTERACTIVE="no"; shift ;;
+        --show-credentials) CREDENTIALS_ONLY=1; shift ;;
         -h|--help)   usage; exit 0 ;;
         *) printf '未知参数：%s\n' "$1" >&2; usage >&2; exit 2 ;;
     esac
@@ -125,19 +128,103 @@ normalize_areas() {
 
 AREAS=$(normalize_areas "$AREAS") || { printf '错误：--areas 仅接受 all 或 1-9 的逗号分隔编号。\n' >&2; exit 2; }
 
+# 已部署组件凭据查看：仅列出明确登记或已知部署路径；明文只输出到交互终端。
+credentials_menu() {
+    if [ "$(id -u 2>/dev/null)" != 0 ]; then
+        printf '凭据查看仅允许 root 用户执行。\n' >&2
+        return 1
+    fi
+    if [ ! -t 0 ] || [ ! -t 1 ]; then
+        printf '凭据查看需要本机交互终端；禁止重定向到日志或报告。\n' >&2
+        return 1
+    fi
+    _cred_map="${CREDENTIAL_MAP:-/cdata/.compliance-deploy/credential-files.tsv}"
+    _cred_list=$(mktemp "${TMPDIR:-/tmp}/compliance-credentials.XXXXXX") || return 1
+    chmod 600 "$_cred_list" 2>/dev/null || { rm -f "$_cred_list"; return 1; }
+    _cred_add() {
+        _label=$1; _path=$2
+        [ -f "$_path" ] && [ ! -L "$_path" ] || return 0
+        _resolved=$(readlink -f "$_path" 2>/dev/null) || return 0
+        case "$_resolved" in /cdata/*) ;; *) return 0 ;; esac
+        printf '%s\t%s\n' "$_label" "$_path" >> "$_cred_list"
+    }
+    # 已知的产品部署文件位置；具体文件仍以目标机实际部署结果为准。
+    _cred_add 'Graylog 管理员密码文件' '/cdata/graylog-stable/secrets/admin_password'
+    _cred_add 'SamWaf 初始密码文件' '/cdata/samwaf/data/initial_password.txt'
+    # 部署器可登记不同版本/自定义目录，格式：组件名<TAB>凭据文件绝对路径。
+    if [ -r "$_cred_map" ] && [ -f "$_cred_map" ] && [ ! -L "$_cred_map" ]; then
+        while IFS="$(printf '\t')" read -r _label _path; do
+            case "$_path" in /*) ;; *) continue ;; esac
+            case "$_path" in *'..'*|*' '*|*'|'*) continue ;; esac
+            case "$_label" in *'|'*|*'\n'*) continue ;; esac
+            [ -n "$_label" ] && [ -n "$_path" ] && _cred_add "$_label" "$_path"
+        done < "$_cred_map"
+    fi
+    printf '\n=== 已部署组件凭据 ===\n'
+    printf '只显示已登记且本机可读的凭据文件；其他部署位置需由部署器登记到 %s。\n' "$_cred_map"
+    if [ ! -s "$_cred_list" ]; then
+        printf '未找到已知凭据文件。\n'
+        rm -f "$_cred_list"
+        return 0
+    fi
+    awk -F '\t' '{printf "  %d) %s (%s)\n", NR, $1, $2}' "$_cred_list"
+    printf '选择编号查看，0 返回：'
+    IFS= read -r _cred_choice || _cred_choice=0
+    case "$_cred_choice" in 0) rm -f "$_cred_list"; return 0 ;; *[!0-9]*|'') printf '无效编号。\n'; rm -f "$_cred_list"; return 2 ;; esac
+    _cred_row=$(awk -F '\t' -v n="$_cred_choice" 'NR==n {print $1 "\t" $2; exit}' "$_cred_list")
+    rm -f "$_cred_list"
+    [ -n "$_cred_row" ] || { printf '未找到该编号。\n'; return 2; }
+    _cred_path=${_cred_row#*$(printf '\t')}
+    if [ ! -f "$_cred_path" ] || [ -L "$_cred_path" ] || [ ! -r "$_cred_path" ]; then
+        printf '凭据文件状态已变化或不可读，拒绝显示。\n' >&2
+        return 1
+    fi
+    _cred_stat=$(stat -c '%u %a' "$_cred_path" 2>/dev/null) || {
+        printf '无法读取凭据文件属主和权限，拒绝显示。\n' >&2; return 1;
+    }
+    set -- $_cred_stat
+    _cred_owner=$1; _cred_mode=$2
+    if [ "$_cred_owner" != 0 ]; then
+        printf '凭据文件属主 UID 不是 root，拒绝显示：UID=%s。\n' "$_cred_owner" >&2
+        return 1
+    fi
+    case "$_cred_mode" in [0-7][0-7][0-7]) ;; *)
+        printf '凭据文件权限格式异常（mode %s），拒绝显示。\n' "$_cred_mode" >&2
+        return 1 ;;
+    esac
+    case "$_cred_mode" in *[1-7][0-7]|*[0-7][1-7])
+        printf '凭据文件对 group/other 开放（mode %s），拒绝明文显示；请先按部署规范安全修复权限。\n' "$_cred_mode" >&2
+        return 1 ;;
+    esac
+    printf '\n将要在当前终端显示敏感凭据。请确保屏幕无人旁观且终端未录屏。输入 SHOW 确认：'
+    IFS= read -r _cred_confirm || _cred_confirm=""
+    [ "$_cred_confirm" = SHOW ] || { printf '已取消。\n'; return 0; }
+    _cred_label=$(printf '%s\n' "$_cred_row" | awk -F '\t' '{print $1}')
+    printf '\n--- %s ---\n' "$_cred_label"
+    cat "$_cred_path"
+    printf '\n--- 凭据显示结束；请勿复制到工单、报告或聊天记录。---\n'
+}
+
+if [ "$CREDENTIALS_ONLY" = 1 ]; then
+    credentials_menu
+    exit $?
+fi
+
 # 主菜单：检测保持只读；整改工作台针对本次真实发现逐项提供处置、验证与回退指引。
 if { [ "$INTERACTIVE" = "yes" ] || [ "$INTERACTIVE" = "auto" ]; } && [ -t 0 ]; then
     printf '\n=== Linux 主机安全检查工具 ===\n'
     printf '  1) 只读检查并生成报告\n'
     printf '  2) 检查、生成报告并进入问题整改工作台\n'
+    printf '  3) 查看已部署组件凭据（仅 root 本机终端）\n'
     printf '  0) 退出\n'
     printf '请选择 [1]: '
     IFS= read -r _workflow_answer || _workflow_answer=""
     case "$_workflow_answer" in
         ""|1) WORKFLOW="check" ;;
         2) WORKFLOW="remediate" ;;
+        3) credentials_menu; exit $? ;;
         0) exit 0 ;;
-        *) printf '错误：请输入 1、2 或 0。\n' >&2; exit 2 ;;
+        *) printf '错误：请输入 1、2、3 或 0。\n' >&2; exit 2 ;;
     esac
 fi
 
