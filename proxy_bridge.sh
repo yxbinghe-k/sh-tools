@@ -12,9 +12,37 @@ BACKUP_ROOT="/var/backups/proxy-bridge"
 log(){ printf '%s\n' "$*"; }
 die(){ printf '❌ %s\n' "$*" >&2; exit 1; }
 
+(( $# == 0 )) || die "不接受命令行参数；请直接运行并在菜单中选择。"
 [[ ${EUID} -eq 0 ]] || die "请使用 sudo/root 运行。"
 [[ -t 0 ]] || die "需要交互终端确认；请在终端中运行。"
 command -v systemctl >/dev/null 2>&1 || die "找不到 systemctl。"
+
+check_bridge() {
+  [[ -f "$PRIVOXY_CFG" ]] || return 1
+  grep -Fqx "listen-address 127.0.0.1:$HTTP_PORT" "$PRIVOXY_CFG" || return 1
+  grep -Fqx "forward-socks5t / $SOCKS_HOST:$SOCKS_PORT ." "$PRIVOXY_CFG" || return 1
+  systemctl is-active --quiet privoxy || return 1
+  command -v ss >/dev/null 2>&1 && ss -ltnH | grep -Eq "127\\.0\\.0\\.1:${HTTP_PORT}([[:space:]]|$)" || return 1
+  command -v curl >/dev/null 2>&1 && curl --silent --show-error --head --fail --connect-timeout 3 --max-time 12 \
+    --proxy "http://127.0.0.1:$HTTP_PORT" "$PROBE" >/dev/null 2>&1
+}
+
+printf '%s\n' "Privoxy 代理桥接管理：" "  1) 配置或修复代理桥接" "  2) 检查配置、服务、监听和外网连通性" "  0) 退出"
+read -r -p '请选择 [0-2]：' action
+case "$action" in
+  1) ;;
+  2)
+    if check_bridge; then
+      log "✅ 配置、服务、监听端口和代理连通性均正常。"
+      exit 0
+    fi
+    printf '检测到代理桥接状态异常。\n'
+    read -r -p '是否按标准配置自愈？[y/N] ' repair
+    [[ "$repair" =~ ^[yY]$ ]] || die "未修改系统；可稍后重新运行检查。"
+    ;;
+  0|'') log "已退出。"; exit 0 ;;
+  *) die "无效选择。" ;;
+esac
 
 printf '%s\n' \
   "将执行以下操作：" \

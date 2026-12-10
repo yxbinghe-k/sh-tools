@@ -226,7 +226,8 @@ if [[ "$ACTION" == "repair" ]]; then
   nm_active_exclusive || { err "NetworkManager 未独占网络（或未运行）。"; exit 1; }
 
   bridges=$(nmcli -t -f NAME con show | grep -E '^br[0-9]+$' || true)
-  [[ -z "$bridges" ]] && { err "未检测到任何 bridge 连接。"; exit 1; }
+  direct_vlans=$(nmcli -t -f NAME,TYPE con show | awk -F: '$2 == "vlan" && $1 !~ /^br[0-9]+\./ {print $1}')
+  [[ -z "$bridges" && -z "$direct_vlans" ]] && { err "未检测到可恢复的 Bridge/VLAN 连接。"; exit 1; }
 
   while read -r br; do
     [[ -z "$br" ]] && continue
@@ -249,6 +250,23 @@ if [[ "$ACTION" == "repair" ]]; then
     done <<< "$vlans"
   done <<< "$bridges"
 
+  while read -r v; do
+    [[ -z "$v" ]] && continue
+    echo -e "\n${CYAN}直连 VLAN: ${v}${NC}"
+    iface=$(nmcli -g connection.interface-name con show "$v" 2>/dev/null | head -n 1 || true)
+    ip=$(nmcli -g ipv4.addresses con show "$v" 2>/dev/null | head -n 1 || true)
+    gw=$(nmcli -g ipv4.gateway con show "$v" 2>/dev/null | head -n 1 || true)
+    nmcli con up "$v" || { warn "无法激活 $v；保留现有连接配置。"; continue; }
+    iface=${iface:-$(nmcli -g GENERAL.DEVICES con show "$v" 2>/dev/null | head -n 1 || true)}
+    if [[ -n "$iface" && -d "/sys/class/net/$iface" && -n "$ip" && -n "$gw" ]]; then
+      wait_until_ready "$iface" "${ip%%,*}" "$gw"
+      ping_with_retry "$iface" "$gw" || warn "网关暂不可达：$gw"
+    else
+      warn "已重新激活 $v，但无法完整读取接口/IP/网关以验证连通性。"
+    fi
+    nmcli con mod "$v" connection.autoconnect yes || warn "无法为 $v 启用自动连接。"
+  done <<< "$direct_vlans"
+
   summary_table
   ok "自愈完成。"
   exit 0
@@ -263,6 +281,7 @@ if [[ "$ACTION" == "check" ]]; then
   nm_active_exclusive || { err "NetworkManager 未独占网络（或未运行）。"; exit 1; }
 
   bridges=$(nmcli -t -f NAME con show | grep -E '^br[0-9]+$' || true)
+  direct_vlans=$(nmcli -t -f NAME,TYPE con show | awk -F: '$2 == "vlan" && $1 !~ /^br[0-9]+\./ {print $1}')
   if [[ -z "$bridges" ]]; then
     warn "未检测到任何 bridge 连接。"
   else
@@ -296,6 +315,18 @@ if [[ "$ACTION" == "check" ]]; then
         fi
       done <<< "$vlans"
     done <<< "$bridges"
+  fi
+
+  if [[ -n "$direct_vlans" ]]; then
+    echo -e "\n${CYAN}直连 VLAN 连接${NC}"
+    while read -r v; do
+      [[ -z "$v" ]] && continue
+      iface=$(nmcli -g connection.interface-name con show "$v" 2>/dev/null | head -n 1 || true)
+      ip=$(nmcli -g ipv4.addresses con show "$v" 2>/dev/null | head -n 1 || true)
+      gw=$(nmcli -g ipv4.gateway con show "$v" 2>/dev/null | head -n 1 || true)
+      state_raw=$(nmcli -g GENERAL.STATE con show "$v" 2>/dev/null | head -n 1 || true)
+      printf '  %s：状态=%s 接口=%s IPv4=%s 网关=%s\n' "$v" "${state_raw:-未知}" "${iface:-未知}" "${ip:-无}" "${gw:-无}"
+    done <<< "$direct_vlans"
   fi
 
   summary_table

@@ -60,6 +60,7 @@ fi
 echo "1) 添加内置镜像源"
 echo "2) 自定义补充镜像源"
 echo "3) 按编号删除失效/不需要的镜像源"
+echo "4) 检查 Docker 当前生效镜像源，并在漂移时自愈"
 echo "q) 退出"
 read -r -p "请选择 [1]: " choice
 choice=${choice:-1}
@@ -89,10 +90,30 @@ case "$choice" in
       done
     fi
     ;;
+  4)
+    OPERATION=repair
+    MIRRORS=("${CURRENT_MIRRORS[@]}")
+    if command -v docker >/dev/null 2>&1; then
+      if ACTIVE_MIRROR_TEXT=$(docker info --format '{{range .RegistryConfig.Mirrors}}{{println .}}{{end}}' 2>/dev/null); then
+        EXPECTED_MIRROR_TEXT="$(printf '%s\n' "${CURRENT_MIRRORS[@]}")"
+        if [[ "$ACTIVE_MIRROR_TEXT" == "$EXPECTED_MIRROR_TEXT" ]]; then
+          echo "daemon.json 与 Docker 当前生效的镜像源一致，无需自愈。"
+          exit 0
+        fi
+        echo "检测到 Docker 当前生效配置与 daemon.json 不一致。"
+      else
+        echo "Docker daemon 当前不可查询；将尝试重新应用配置并启动服务。"
+      fi
+    else
+      echo "未找到 docker 客户端，无法读取 daemon 当前状态；只能校验配置文件并重新启动服务。"
+    fi
+    read -r -p "自愈会重启 Docker，可能短暂中断容器。确认请输入 REPAIR：" repair_confirm
+    [[ "$repair_confirm" == REPAIR ]] || { echo "已取消自愈，系统未修改。"; exit 0; }
+    ;;
   q|Q) echo "已退出。"; exit 0 ;;
   *) echo "选项无效，未修改系统。" >&2; exit 2 ;;
 esac
-(( ${#MIRRORS[@]} )) || { echo "没有提供镜像地址。" >&2; exit 2; }
+if [[ "$OPERATION" != repair ]]; then (( ${#MIRRORS[@]} )) || { echo "没有提供镜像地址。" >&2; exit 2; }; fi
 if [[ "$OPERATION" == add ]]; then
   for i in "${!MIRRORS[@]}"; do
     mirror=${MIRRORS[$i]}
@@ -119,12 +140,18 @@ if [[ "$OPERATION" == add ]]; then
   MIRRORS=("${missing[@]}")
 fi
 
-if [[ "$OPERATION" == add ]]; then echo "将添加以下镜像源："; else echo "将删除以下镜像源："; fi
+case "$OPERATION" in
+  add) echo "将添加以下镜像源：" ;;
+  remove) echo "将删除以下镜像源：" ;;
+  repair) echo "将保留 daemon.json 中的全部镜像源并重新应用：" ;;
+esac
 for mirror in "${MIRRORS[@]}"; do echo "  - $mirror"; done
 echo "配置文件: $DAEMON_JSON_PATH"
 echo "重启 Docker 时，运行中的容器可能短暂中断。"
-read -r -p "继续并备份现有配置？[y/N]: " confirm
-[[ "$confirm" =~ ^[Yy]$ ]] || { echo "已取消，系统未修改。"; exit 0; }
+if [[ "$OPERATION" != repair ]]; then
+  read -r -p "继续并备份现有配置？[y/N]: " confirm
+  [[ "$confirm" =~ ^[Yy]$ ]] || { echo "已取消，系统未修改。"; exit 0; }
+fi
 
 CONFIG_DIR=${DAEMON_JSON_PATH%/*}
 mkdir -p "$CONFIG_DIR"
@@ -154,6 +181,8 @@ if not isinstance(current, list) or any(not isinstance(value, str) for value in 
     raise SystemExit("registry-mirrors 必须是字符串数组")
 if operation == "add":
     updated = list(dict.fromkeys(current + selected))
+elif operation == "repair":
+    updated = current
 else:
     updated = [value for value in current if value not in selected]
 if updated:
@@ -172,13 +201,17 @@ else
     jq --arg operation "$OPERATION" --argjson selected "$SELECTED_JSON" '
       . as $config | ($config["registry-mirrors"] // []) as $current |
       (if $operation == "add" then ($current + $selected | unique)
+       elif $operation == "repair" then $current
        else [$current[] | select(. as $value | ($selected | index($value)) == null)] end) as $updated |
       if ($updated | length) == 0 then del(."registry-mirrors") else .["registry-mirrors"] = $updated end
     ' "$DAEMON_JSON_PATH" > "$TMP_FILE"
-  else jq -n --argjson selected "$SELECTED_JSON" '{"registry-mirrors": $selected}' > "$TMP_FILE"; fi
+  else
+    if [[ "$OPERATION" == repair ]]; then printf '{}\n' > "$TMP_FILE"
+    else jq -n --argjson selected "$SELECTED_JSON" '{"registry-mirrors": $selected}' > "$TMP_FILE"; fi
+  fi
 fi
 
-if [[ "$HAD_CONFIG" == true ]] && cmp -s "$DAEMON_JSON_PATH" "$TMP_FILE"; then echo "镜像源已存在，配置未变化，无需重启 Docker。"; exit 0; fi
+if [[ "$HAD_CONFIG" == true ]] && cmp -s "$DAEMON_JSON_PATH" "$TMP_FILE" && [[ "$OPERATION" != repair ]]; then echo "镜像源已存在，配置未变化，无需重启 Docker。"; exit 0; fi
 if dockerd --help 2>&1 | grep -q -- '--validate'; then
   dockerd --validate --config-file "$TMP_FILE" || { echo "dockerd 拒绝配置，原文件未修改。" >&2; exit 1; }
 else echo "dockerd 不支持配置预检；已完成 JSON 格式检查。"; fi
@@ -196,11 +229,35 @@ restart_docker() {
     service) service docker restart ;;
   esac
 }
+verify_docker_mirrors() {
+  command -v docker >/dev/null 2>&1 || return 0
+  local actual expected
+  actual=$(docker info --format '{{range .RegistryConfig.Mirrors}}{{println .}}{{end}}' 2>/dev/null) || return 1
+  if [[ "$JSON_BACKEND" == python3 ]]; then
+    expected="$(python3 - "$DAEMON_JSON_PATH" <<'PY'
+import json, sys
+with open(sys.argv[1], encoding="utf-8") as stream:
+    config = json.load(stream)
+for mirror in config.get("registry-mirrors", []):
+    print(mirror)
+PY
+    )"
+  else
+    expected=$(jq -r '."registry-mirrors" // [] | .[]' "$DAEMON_JSON_PATH")
+  fi
+  [[ "$actual" == "$expected" ]]
+}
 if ! restart_docker; then
   echo "Docker 重启失败，正在恢复原配置。" >&2
   if [[ "$HAD_CONFIG" == true ]]; then cp -p -- "$BACKUP_FILE" "$DAEMON_JSON_PATH"; else rm -f -- "$DAEMON_JSON_PATH"; fi
   if restart_docker; then echo "原配置已恢复，Docker 已重新启动。" >&2; else echo "原配置已恢复，但 Docker 仍未能启动，请检查服务日志。" >&2; fi
   exit 1
 fi
+if ! verify_docker_mirrors; then
+  echo "Docker 已重启，但当前生效的镜像源与 daemon.json 不一致；正在恢复原配置。" >&2
+  if [[ "$HAD_CONFIG" == true ]]; then cp -p -- "$BACKUP_FILE" "$DAEMON_JSON_PATH"; else rm -f -- "$DAEMON_JSON_PATH"; fi
+  restart_docker || echo "原配置已恢复，但 Docker 重启失败，请检查服务日志。" >&2
+  exit 1
+fi
 [[ -z "$BACKUP_FILE" ]] || echo "原配置备份: $BACKUP_FILE"
-echo "Docker 镜像源已更新，服务重启成功。"
+if [[ "$OPERATION" == repair ]]; then echo "Docker 镜像源自愈完成，服务与配置已复检。"; else echo "Docker 镜像源已更新，服务重启并复检成功。"; fi
