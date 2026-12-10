@@ -313,7 +313,7 @@ for _app_path in /cdata/graylog-stable /cdata/samwaf /cdata/hfish /cdata/jumpser
     [ -e "$_app_path" ] && { _app_kind=$( [ -d "$_app_path" ] && printf directory || printf file ); printf 'path=%s type=%s\n' "$_app_path" "$_app_kind"; }
 done
 printf '%s\n' '--- compose manifests (paths only; bounded scan) ---'
-for _scan_root in /cdata /opt; do
+for _scan_root in /cdata /data /opt; do
     [ -d "$_scan_root" ] || continue
     find "$_scan_root" -maxdepth 4 -type f \( -name compose.yml -o -name compose.yaml -o -name docker-compose.yml -o -name docker-compose.yaml \) -print 2>/dev/null | sed -n '1,100p'
 done
