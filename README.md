@@ -103,13 +103,31 @@ and backup requirements have been reviewed.
 ## compliance_check.sh
 
 This POSIX `sh` script performs read-only host checks and writes a Markdown
-report. It supports checking the current Linux host or an offline mounted root:
+report. On a terminal, it opens an interactive wizard for report metadata and
+check areas. It supports checking the current Linux host or an offline mounted
+root:
 
 ```sh
+sh compliance_check.sh                         # interactive wizard and area menu
+sh compliance_check.sh --non-interactive       # all areas; no prompts
+sh compliance_check.sh --areas 1,3,8            # selected areas only
+sh compliance_check.sh --root /mnt/rootfs --output /var/tmp/compliance-report
 sh compliance_check.sh --help
-sh compliance_check.sh --output /tmp/compliance-report
-sh compliance_check.sh --root /mnt/rootfs --output /tmp/compliance-report
 ```
+
+The interactive wizard collects system/business name, asset ID, responsible
+department, operator, reviewer, purpose, and selected areas. The same metadata
+can be passed with `--system-name`, `--asset-id`, `--department`, `--operator`,
+`--reviewer`, `--purpose`, and `--report-id`. Area IDs are: 1 identity, 2 access
+control, 3 audit, 4 intrusion prevention, 5 malware protection, 6 system/kernel,
+7 patch/software, 8 data/backup, and 9 privileged operations. `--areas all`
+selects every current area.
+
+Reports include document-control fields, scope and execution details, an
+executive summary, high-risk items, a remediation register, manual-evidence
+follow-ups, detailed checks, limitations, and review/sign-off fields. Each run
+uses a timestamped filename to preserve earlier reports. Output files use mode
+`0600` on filesystems that support POSIX permissions.
 
 Run with sufficient privileges for checks that need protected files. The report
 maps checks to GB/T 22239-2019 clauses and marks items that need manual evidence
@@ -117,6 +135,8 @@ or applicability review. It is a host-side aid, not a complete MLPS assessment
 or a compliance certification. Conditional standards must be assessed against
 the system's actual scope.
 
-The current source passed `sh -n` and `dash -n` syntax checks and its help and
-offline-root behavior were checked with a synthetic root filesystem. A full
-assessment still needs to be run and reviewed on each target host.
+The current source passed `sh -n` and `dash -n` syntax checks. Its interactive
+wizard, selected-area counting/report boundary, metadata rendering, invalid
+area rejection, and output permissions were checked with a synthetic root
+filesystem. A full assessment still needs to be run and reviewed on each target
+host.

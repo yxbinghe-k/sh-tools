@@ -14,14 +14,19 @@
 #   4. 纯 POSIX sh 编写，可在 dash / bash / busybox ash 下运行。
 #
 #  用法：
-#   sh linux_compliance_check.sh                 # 检测本机，报告输出到当前目录
-#   sh linux_compliance_check.sh -o /tmp/report  # 指定报告输出目录
-#   sh linux_compliance_check.sh -r /mnt/rootfs  # 离线检测已挂载的系统根目录
+#   sh compliance_check.sh                       # 终端交互填写报告信息并选择领域
+#   sh compliance_check.sh --non-interactive     # 非交互全量检查
+#   sh compliance_check.sh --areas 1,3,8         # 选择身份、审计、数据备份领域
+#   sh compliance_check.sh -r /mnt/rootfs        # 离线检测已挂载的系统根目录
 #
 #  建议以 root 运行（/etc/shadow、/var/log/audit 等需 root 权限）。
 # =============================================================================
 
-VERSION="1.1.0"
+VERSION="1.2.0"
+
+SYSTEM_NAME=""; ASSET_ID=""; DEPARTMENT=""; OPERATOR=""; REVIEWER=""
+REPORT_ID=""; PURPOSE="Linux 主机安全检查"; INTERACTIVE="auto"
+AREAS="1,2,3,4,5,6,7,8,9"; AREAS_SET=0
 
 usage() {
     cat <<EOF
@@ -32,6 +37,16 @@ Linux 操作系统合规检测脚本 v${VERSION}（等保 2.0 三级基线）
 选项:
   -o, --output DIR   报告输出目录（默认：当前目录）
   -r, --root   DIR   待检测系统的根目录（默认：/，可用于离线镜像/救援模式）
+      --system-name NAME  系统/业务名称
+      --asset-id ID       资产编号
+      --department NAME   责任部门
+      --operator NAME     检测人员
+      --reviewer NAME     复核人员
+      --report-id ID      报告编号（默认自动生成）
+      --purpose TEXT      检查目的/范围说明
+      --areas LIST        检查领域编号，如 1,3,8；默认全部 1-9
+      --interactive       强制进入检测信息向导
+      --non-interactive   不询问，未提供的信息标记为“未提供”
   -h, --help         显示本帮助
 
 说明:
@@ -54,6 +69,16 @@ while [ $# -gt 0 ]; do
         -r|--root)
             [ -z "$2" ] && { printf '错误：%s 需要指定根目录\n' "$1" >&2; exit 2; }
             ROOT="$2";   shift 2 ;;
+        --system-name) [ -z "$2" ] && { printf '错误：%s 需要指定名称\n' "$1" >&2; exit 2; }; SYSTEM_NAME="$2"; shift 2 ;;
+        --asset-id) [ -z "$2" ] && { printf '错误：%s 需要指定编号\n' "$1" >&2; exit 2; }; ASSET_ID="$2"; shift 2 ;;
+        --department) [ -z "$2" ] && { printf '错误：%s 需要指定部门\n' "$1" >&2; exit 2; }; DEPARTMENT="$2"; shift 2 ;;
+        --operator) [ -z "$2" ] && { printf '错误：%s 需要指定检测人员\n' "$1" >&2; exit 2; }; OPERATOR="$2"; shift 2 ;;
+        --reviewer) [ -z "$2" ] && { printf '错误：%s 需要指定复核人员\n' "$1" >&2; exit 2; }; REVIEWER="$2"; shift 2 ;;
+        --report-id) [ -z "$2" ] && { printf '错误：%s 需要指定编号\n' "$1" >&2; exit 2; }; REPORT_ID="$2"; shift 2 ;;
+        --purpose) [ -z "$2" ] && { printf '错误：%s 需要指定说明\n' "$1" >&2; exit 2; }; PURPOSE="$2"; shift 2 ;;
+        --areas) [ -z "$2" ] && { printf '错误：%s 需要指定领域编号\n' "$1" >&2; exit 2; }; AREAS="$2"; AREAS_SET=1; shift 2 ;;
+        --interactive) INTERACTIVE="yes"; shift ;;
+        --non-interactive) INTERACTIVE="no"; shift ;;
         -h|--help)   usage; exit 0 ;;
         *) printf '未知参数：%s\n' "$1" >&2; usage >&2; exit 2 ;;
     esac
@@ -64,6 +89,71 @@ if [ -n "$ROOT" ] && [ ! -d "$ROOT" ]; then
     printf '错误：指定的根目录不存在：%s\n' "$ROOT" >&2
     exit 3
 fi
+
+# 领域菜单选择只影响运行哪些现有章节；未选择的章节不计入检查总数。
+normalize_areas() {
+    _input=$(printf '%s' "$1" | tr -d '[:space:]')
+    [ -z "$_input" ] && return 1
+    if [ "$_input" = "all" ] || [ "$_input" = "全部" ]; then
+        printf '%s' '1,2,3,4,5,6,7,8,9'
+        return 0
+    fi
+    _out=""; _old_ifs=$IFS; IFS=,
+    for _area in $_input; do
+        case "$_area" in 1|2|3|4|5|6|7|8|9) ;; *) IFS=$_old_ifs; return 1 ;; esac
+        case ",$_out," in *,"$_area",*) ;; *) _out="${_out:+$_out,}$_area" ;; esac
+    done
+    IFS=$_old_ifs
+    [ -n "$_out" ] || return 1
+    printf '%s' "$_out"
+}
+
+AREAS=$(normalize_areas "$AREAS") || { printf '错误：--areas 仅接受 all 或 1-9 的逗号分隔编号。\n' >&2; exit 2; }
+
+# 交互向导只收集报告元数据；检测范围和结果判定不因交互模式改变。
+if [ "$INTERACTIVE" = "yes" ] || { [ "$INTERACTIVE" = "auto" ] && [ -t 0 ]; }; then
+    if [ ! -t 0 ]; then
+        printf '错误：交互向导需要终端输入，请改用 --non-interactive 或提供参数。\n' >&2
+        exit 2
+    fi
+    printf '\n=== Linux 主机安全检查：报告信息 ===\n'
+    printf '请填写报告元数据；直接回车保留“未提供”。未指定领域时默认运行全部现有检查。\n\n'
+    if [ -z "$SYSTEM_NAME" ]; then printf '系统/业务名称 [未提供]: '; IFS= read -r _answer || _answer=""; SYSTEM_NAME=${_answer:-未提供}; fi
+    if [ -z "$ASSET_ID" ]; then printf '资产编号 [未提供]: '; IFS= read -r _answer || _answer=""; ASSET_ID=${_answer:-未提供}; fi
+    if [ -z "$DEPARTMENT" ]; then printf '责任部门 [未提供]: '; IFS= read -r _answer || _answer=""; DEPARTMENT=${_answer:-未提供}; fi
+    if [ -z "$OPERATOR" ]; then printf '检测人员 [未提供]: '; IFS= read -r _answer || _answer=""; OPERATOR=${_answer:-未提供}; fi
+    if [ -z "$REVIEWER" ]; then printf '复核人员 [未提供]: '; IFS= read -r _answer || _answer=""; REVIEWER=${_answer:-未提供}; fi
+    if [ "$PURPOSE" = "Linux 主机安全检查" ]; then
+        printf '检查目的/范围 [%s]: ' "$PURPOSE"; IFS= read -r _answer || _answer=""; PURPOSE=${_answer:-$PURPOSE}
+    fi
+    if [ "$AREAS_SET" != 1 ]; then
+        printf '\n检查领域菜单（输入编号逗号分隔；回车=全选）：\n'
+        printf '  1 身份鉴别     2 访问控制     3 安全审计\n'
+        printf '  4 入侵防范     5 恶意代码防范 6 系统与内核安全\n'
+        printf '  7 补丁与软件管理 8 数据安全与备份恢复 9 特权账号与运维安全\n'
+        printf '选择 [全部]: '; IFS= read -r _answer || _answer=""
+        if [ -n "$_answer" ]; then
+            AREAS=$(normalize_areas "$_answer") || { printf '错误：领域编号无效，请使用 1-9 的逗号分隔编号。\n' >&2; exit 2; }
+        fi
+    fi
+    printf '\n'
+fi
+
+area_selected() { case ",$AREAS," in *,$1,*) return 0 ;; *) return 1 ;; esac; }
+
+area_names() {
+    _names=""; _old_ifs=$IFS; IFS=,
+    for _area in $AREAS; do
+        case "$_area" in
+            1) _name="身份鉴别" ;; 2) _name="访问控制" ;; 3) _name="安全审计" ;;
+            4) _name="入侵防范" ;; 5) _name="恶意代码防范" ;; 6) _name="系统与内核安全" ;;
+            7) _name="补丁与软件管理" ;; 8) _name="数据安全与备份恢复" ;; 9) _name="特权账号与运维安全" ;;
+        esac
+        _names="${_names:+$_names、}$_name"
+    done
+    IFS=$_old_ifs
+    printf '%s' "$_names"
+}
 
 # 统一使用 C locale，保证数值、排序、字符类判断不受主机 locale 影响
 LC_ALL=C
@@ -94,8 +184,9 @@ trap 'rm -rf "$TMP"' EXIT HUP INT TERM
 
 BODY="$TMP/body.md"
 HIGH="$TMP/high.md"
-MANUAL="$TMP/manual.md"
-: > "$BODY"; : > "$HIGH"; : > "$MANUAL"
+FINDINGS="$TMP/findings.md"
+FOLLOWUP="$TMP/followup.md"
+: > "$BODY"; : > "$HIGH"; : > "$FINDINGS"; : > "$FOLLOWUP"
 
 n_total=0; n_ok=0; n_part=0; n_fail=0; n_na=0; n_manual=0; n_noperm=0
 
@@ -355,7 +446,7 @@ svc_state() {
 # 状态标签
 st_label() {
     case "$1" in
-        OK)     printf '✅ 合规' ;;
+        OK)     printf '✅ 主机侧通过' ;;
         PART)   printf '⚠️ 部分合规' ;;
         FAIL)   printf '❌ 不合规' ;;
         NA)     printf '➖ 不适用' ;;
@@ -416,18 +507,25 @@ disp() {
     printf '%s' "$1" | sed "s|^$ROOT||"
 }
 
+# 将用户输入或检测详情安全地压成 Markdown 表格单元格
+md_cell() {
+    printf '%s' "$1" | tr '\n\r\t' '   ' | sed 's/|/\\|/g; s/  */ /g; s/^ *//; s/ *$//'
+}
+
 # 输出一行检测结果
 # add_row 编号 检测项 风险等级 状态 详情
 add_row() {
     _id="$1"; _name="$2"; _lvl="$3"; _st="$4"; _detail="$5"
     _ref=$(control_ref "$_id")
-    _detail=$(printf '%s' "$_detail" | tr '\n\r\t' '   ' | sed 's/|/\\|/g' | sed 's/  */ /g' | sed 's/^ *//; s/ *$//')
+    _detail=$(md_cell "$_detail")
+    _name_md=$(md_cell "$_name")
+    _ref_md=$(md_cell "$_ref")
     _len=$(printf '%s' "$_detail" | wc -c | tr -d ' ')
     if [ "${_len:-0}" -gt 2000 ]; then
         _detail=$(printf '%s' "$_detail" | cut -c1-2000)"…"
     fi
     printf '| %s | %s | %s | %s | %s | %s |\n' \
-        "$_id" "$_name" "$_lvl" "$(st_label "$_st")" "$_ref" "$_detail" >> "$BODY"
+        "$_id" "$_name_md" "$_lvl" "$(st_label "$_st")" "$_ref_md" "$_detail" >> "$BODY"
     n_total=$((n_total + 1))
     case "$_st" in
         OK)     n_ok=$((n_ok + 1)) ;;
@@ -437,11 +535,17 @@ add_row() {
         MANUAL) n_manual=$((n_manual + 1)) ;;
         NOPERM) n_noperm=$((n_noperm + 1)) ;;
     esac
-    if [ "$_st" = "FAIL" ] && [ "$_lvl" = "高" ]; then
-        printf '%s\n' "- **$_id $_name** —— 不合规，需优先整改" >> "$HIGH"
+    if [ "$_st" = "FAIL" ] || [ "$_st" = "PART" ]; then
+        printf '| F-%s | %s | %s | %s | %s | 待指定 | 待填写 | 待补充整改/复核证据 |\n' \
+            "$_id" "$_name_md" "$_lvl" "$(st_label "$_st")" "$_detail" >> "$FINDINGS"
     fi
-    if [ "$_st" = "MANUAL" ]; then
-        printf '%s\n' "- $_id $_name" >> "$MANUAL"
+    if [ "$_st" = "FAIL" ] && [ "$_lvl" = "高" ]; then
+        printf '| F-%s | %s | %s | %s | %s |\n' \
+            "$_id" "$_name_md" "$_lvl" "$(st_label "$_st")" "$_detail" >> "$HIGH"
+    fi
+    if [ "$_st" = "MANUAL" ] || [ "$_st" = "NOPERM" ]; then
+        printf '| %s | %s | %s | %s | %s |\n' \
+            "$_id" "$_name_md" "$_lvl" "$(st_label "$_st")" "$_detail" >> "$FOLLOWUP"
     fi
 }
 
@@ -489,6 +593,8 @@ NOW=$(date '+%Y-%m-%d %H:%M:%S %z' 2>/dev/null)
 [ -z "$NOW" ] && NOW="未知"
 DATE_TAG=$(date '+%Y%m%d' 2>/dev/null)
 [ -z "$DATE_TAG" ] && DATE_TAG="unknown-date"
+TIME_TAG=$(date '+%H%M%S' 2>/dev/null)
+[ -z "$TIME_TAG" ] && TIME_TAG="unknown-time"
 
 # 本机 IP：解析 /proc/net/fib_trie 中带 "32 host LOCAL" 的地址
 IPS=""
@@ -516,9 +622,20 @@ fi
 
 # 输出文件名：主机名_日期.md
 SAFE_HOST=$(printf '%s' "$HOST" | tr -c 'A-Za-z0-9._-' '_')
-REPORT="$OUTDIR/${SAFE_HOST}_${DATE_TAG}.md"
+[ -z "$SYSTEM_NAME" ] && SYSTEM_NAME="未提供"
+[ -z "$ASSET_ID" ] && ASSET_ID="未提供"
+[ -z "$DEPARTMENT" ] && DEPARTMENT="未提供"
+[ -z "$OPERATOR" ] && OPERATOR="未提供"
+[ -z "$REVIEWER" ] && REVIEWER="未提供"
+[ -z "$REPORT_ID" ] && REPORT_ID="LC-${SAFE_HOST}-${DATE_TAG}-${TIME_TAG}-$$"
+REPORT="$OUTDIR/${SAFE_HOST}_${DATE_TAG}_${TIME_TAG}_$$.md"
+_meta_missing=0
+for _meta_value in "$SYSTEM_NAME" "$ASSET_ID" "$DEPARTMENT" "$OPERATOR" "$REVIEWER"; do
+    [ "$_meta_value" = "未提供" ] && _meta_missing=$((_meta_missing + 1))
+done
 
 mkdir -p "$OUTDIR" 2>/dev/null || { printf '错误：无法创建输出目录 %s\n' "$OUTDIR" >&2; exit 4; }
+umask 077
 
 # ---------------------------------------------------------------------------
 # 3. 常用配置文件路径
@@ -534,6 +651,7 @@ PAM="$E/pam.d"
 # ---------------------------------------------------------------------------
 # 一、身份鉴别
 # ---------------------------------------------------------------------------
+if area_selected 1; then
 section "1. 身份鉴别"
 
 # 1.1 用户身份标识唯一性
@@ -1045,10 +1163,12 @@ chk_1_16() {
 chk_1_1; chk_1_2; chk_1_3; chk_1_4; chk_1_5; chk_1_6
 chk_1_7; chk_1_8; chk_1_9; chk_1_10; chk_1_11; chk_1_12
 chk_1_13; chk_1_14; chk_1_15; chk_1_16
+fi
 
 # ---------------------------------------------------------------------------
 # 二、访问控制
 # ---------------------------------------------------------------------------
+if area_selected 2; then
 section "2. 访问控制"
 
 # 2.1 账户与权限分配
@@ -1366,10 +1486,12 @@ chk_2_12() {
 
 chk_2_1; chk_2_2; chk_2_3; chk_2_4; chk_2_5; chk_2_6
 chk_2_7; chk_2_8; chk_2_9; chk_2_10; chk_2_11; chk_2_12
+fi
 
 # ---------------------------------------------------------------------------
 # 三、安全审计
 # ---------------------------------------------------------------------------
+if area_selected 3; then
 section "3. 安全审计"
 
 # 汇总 audit 规则（audit.rules + rules.d/*.rules，去掉注释与空行）
@@ -1600,10 +1722,12 @@ chk_3_10() {
 
 chk_3_1; chk_3_2; chk_3_3; chk_3_4; chk_3_5
 chk_3_6; chk_3_7; chk_3_8; chk_3_9; chk_3_10
+fi
 
 # ---------------------------------------------------------------------------
 # 四、入侵防范
 # ---------------------------------------------------------------------------
+if area_selected 4; then
 section "4. 入侵防范"
 
 # 所有监听端口及绑定地址（hex），用于判定是否对外暴露
@@ -1974,10 +2098,12 @@ chk_4_11() {
 
 chk_4_1; chk_4_2; chk_4_3; chk_4_4; chk_4_5; chk_4_6
 chk_4_7; chk_4_8; chk_4_9; chk_4_10; chk_4_11
+fi
 
 # ---------------------------------------------------------------------------
 # 五、恶意代码防范
 # ---------------------------------------------------------------------------
+if area_selected 5; then
 section "5. 恶意代码防范"
 
 # 5.1 防恶意代码软件部署
@@ -2084,10 +2210,12 @@ chk_5_5() {
 }
 
 chk_5_1; chk_5_2; chk_5_3; chk_5_4; chk_5_5
+fi
 
 # ---------------------------------------------------------------------------
 # 六、系统与内核安全
 # ---------------------------------------------------------------------------
+if area_selected 6; then
 section "6. 系统与内核安全"
 
 # 6.1 内核参数安全配置
@@ -2380,10 +2508,12 @@ chk_6_11() {
 
 chk_6_1; chk_6_2; chk_6_3; chk_6_4; chk_6_5; chk_6_6
 chk_6_7; chk_6_8; chk_6_9; chk_6_10; chk_6_11
+fi
 
 # ---------------------------------------------------------------------------
 # 七、补丁与软件管理
 # ---------------------------------------------------------------------------
+if area_selected 7; then
 section "7. 补丁与软件管理"
 
 # 7.1 安全补丁及时更新
@@ -2550,10 +2680,12 @@ chk_7_5() {
 }
 
 chk_7_1; chk_7_2; chk_7_3; chk_7_4; chk_7_5
+fi
 
 # ---------------------------------------------------------------------------
 # 八、数据安全与备份恢复
 # ---------------------------------------------------------------------------
+if area_selected 8; then
 section "8. 数据安全与备份恢复"
 
 # 8.1 剩余信息保护
@@ -2656,10 +2788,12 @@ chk_8_6() {
 }
 
 chk_8_1; chk_8_2; chk_8_3; chk_8_4; chk_8_5; chk_8_6
+fi
 
 # ---------------------------------------------------------------------------
 # 九、特权账号与运维安全
 # ---------------------------------------------------------------------------
+if area_selected 9; then
 section "9. 特权账号与运维安全"
 
 # 9.1 特权账号识别
@@ -2774,16 +2908,31 @@ chk_9_5() {
 }
 
 chk_9_1; chk_9_2; chk_9_3; chk_9_4; chk_9_5
+fi
 
 # ---------------------------------------------------------------------------
 # 十、生成 Markdown 报告
 # ---------------------------------------------------------------------------
-_eff=$((n_ok + n_part + n_fail))
-[ "$_eff" -lt 1 ] && _eff=1
-_rate=$(( (n_ok * 100 + n_part * 50) / _eff ))
+_auto=$((n_ok + n_part + n_fail))
+_coverage=0
+[ "$n_total" -gt 0 ] && _coverage=$((_auto * 100 / n_total))
 _hf=0
 [ -s "$HIGH" ] && _hf=$(grep -c . "$HIGH" 2>/dev/null)
 _hf=${_hf:-0}
+GENERATED_AT=$(date '+%Y-%m-%d %H:%M:%S %z' 2>/dev/null)
+[ -z "$GENERATED_AT" ] && GENERATED_AT="未知"
+_system_name_md=$(md_cell "$SYSTEM_NAME")
+_asset_id_md=$(md_cell "$ASSET_ID")
+_department_md=$(md_cell "$DEPARTMENT")
+_operator_md=$(md_cell "$OPERATOR")
+_reviewer_md=$(md_cell "$REVIEWER")
+_report_id_md=$(md_cell "$REPORT_ID")
+_purpose_md=$(md_cell "$PURPOSE")
+_areas_md=$(md_cell "$(area_names)")
+_root_display="/"
+[ -n "$ROOT" ] && _root_display=$(md_cell "$ROOT")
+_mode="在线本机"
+[ -n "$ROOT" ] && _mode="离线根目录"
 
 if [ "$_hf" -gt 0 ]; then
     _concl="❌ 主机侧自动检查发现 ${_hf} 项高风险不符合；仍需完成其他不符合项及人工/不可检测项核验"
@@ -2792,81 +2941,117 @@ elif [ "$n_fail" -gt 0 ]; then
 elif [ "$n_part" -gt 0 ] || [ "$n_manual" -gt 0 ] || [ "$n_noperm" -gt 0 ]; then
     _concl="⚠️ 尚不能判断整体符合：部分合规 ${n_part} 项、待人工确认 ${n_manual} 项、无法检测 ${n_noperm} 项；需逐项核验"
 else
-    _concl="⚠️ 本次可自动判定项均通过或不适用；仅反映主机侧检查，不构成整体等保符合结论"
+    _concl="⚠️ 本次范围内未发现自动判定不符合项；本结果仅反映主机侧检查，不构成整体等保符合结论"
+fi
+if [ "$AREAS" != "1,2,3,4,5,6,7,8,9" ]; then
+    _concl="$_concl；本报告仅覆盖已选择领域：$(area_names)"
 fi
 
 {
-    printf '# Linux 操作系统合规检测报告\n\n'
-    printf '> 检测依据：等保 2.0 三级（GB/T 22239-2019）Linux 主机安全基线  \n'
-    printf '> 操作系统安全技术参照：GB/T 20272-2026（2026-11-01 起实施）；须按其全文逐项评估，本脚本映射不替代标准测评  \n'
-    printf '> 等保配套参照：GB/T 22240-2020（定级）、GB/T 25058-2019（实施）、GB/T 25070-2019（设计）、GB/T 28448-2019（测评要求）、GB/T 28449-2018（测评过程）、GB/T 36627-2018（测试评估指南）；这些标准并非本脚本单机检测的全部直接判据  \n'
-    printf '> 数据与法规参照：按场景核对《网络安全法》《数据安全法》《个人信息保护法》《网络数据安全管理条例》；数据分类分级可参考 GB/T 43697-2024，个人信息处理可参考 GB/T 35273-2020  \n'
-    printf '> 条件适用参照：密码应用关注 GB/T 39786-2021；工业控制场景关注 GB/T 40813-2021、GB/T 37980-2019；物联网感知层接入通信网场景关注 GB/T 37093-2018。未确认适用场景前不自动判定  \n'
-    printf '> 适用边界：本报告仅为 Linux 主机侧只读辅助检查；不覆盖完整网络边界、物理环境、管理制度、业务应用、密码测评、数据处理合法性和集中安全管理，不能据此宣称系统整体达到等保三级  \n'
-    printf '> 检测方式：只读读取系统配置文件与 /proc、/sys 伪文件，不修改系统  \n'
-    printf '> 报告生成：%s\n\n' "$NOW"
+    printf '# Linux 主机安全检查报告\n\n'
+    printf '> **报告编号：** %s　|　**版本：** 1.0　|　**报告状态：** 检查结果报告\n' "$_report_id_md"
+    printf '> **资料属性：** 报告包含主机标识、地址和安全配置，建议按组织制度控制分发与保存。\n\n'
 
-    printf '## 一、基本信息\n\n'
-    printf '| 项目 | 内容 |\n| --- | --- |\n'
-    printf '| 主机名 | %s |\n' "$HOST"
-    printf '| 操作系统 | %s |\n' "$OS_PRETTY"
-    printf '| 发行版标识 | ID=%s，VERSION_ID=%s |\n' "${OS_ID:-未知}" "${OS_VER:-未知}"
-    printf '| 内核版本 | %s |\n' "$KERNEL"
-    printf '| CPU 核数 | %s |\n' "$CPU_NUM"
-    printf '| 内存 | %s |\n' "$MEM_TOTAL"
-    printf '| 运行时长 | %s 天 |\n' "$UP_DAYS"
-    printf '| 本机 IP | %s |\n' "$IPS"
-    printf '| 检测账号 | UID=%s（%s） |\n' "$( [ "$IS_ROOT" = 1 ] && echo 0 || echo 非0 )" \
-        "$( [ "$IS_ROOT" = 1 ] && echo root || echo 非root，部分项受限 )"
-    printf '| 检测脚本 | linux_compliance_check.sh v%s |\n' "$VERSION"
+    printf '## 1. 报告控制信息\n\n'
+    printf '| 字段 | 内容 | 字段 | 内容 |\n| --- | --- | --- | --- |\n'
+    printf '| 系统/业务名称 | %s | 资产编号 | %s |\n' "$_system_name_md" "$_asset_id_md"
+    printf '| 责任部门 | %s | 检查目的/范围 | %s |\n' "$_department_md" "$_purpose_md"
+    printf '| 检测人员 | %s | 复核人员 | %s |\n' "$_operator_md" "$_reviewer_md"
+    printf '| 检查领域 | %s | 检查模式 | %s |\n' "$_areas_md" "$_mode"
+    printf '| 必填信息缺失项 | %s 项 | 审批状态 | 待复核/签署 |\n' "$_meta_missing"
+    printf '| 目标根目录 | %s | 检测开始时间 | %s |\n' "$_root_display" "$NOW"
+    printf '| 报告生成时间 | %s | 脚本版本 | compliance_check.sh v%s |\n' "$GENERATED_AT" "$VERSION"
+    printf '| 检测主机 | %s | 输出文件 | %s |\n' "$(md_cell "$HOST")" "$(md_cell "${REPORT##*/}")"
     printf '\n'
-
-    if [ "$IS_ROOT" != 1 ]; then
-        printf '> ⚠️ **本次检测未以 root 运行**，涉及 /etc/shadow、审计日志、SUID 扫描等项目可能被标记为“无法检测”，建议以 root 重新执行。\n\n'
+    if [ "$_meta_missing" -gt 0 ]; then
+        printf '> **提交前需补全报告信息：** 系统/业务名称、资产编号、责任部门、检测人员、复核人员中有 %s 项未提供；请补录后复核签署。\n\n' "$_meta_missing"
     fi
 
-    printf '## 二、检测结果概览\n\n'
-    printf '| 指标 | 数量 |\n| --- | --- |\n'
-    printf '| 检测项总数 | %s |\n' "$n_total"
-    printf '| ✅ 合规 | %s |\n' "$n_ok"
-    printf '| ⚠️ 部分合规 | %s |\n' "$n_part"
-    printf '| ❌ 不合规 | %s |\n' "$n_fail"
-    printf '| ❓ 待人工确认 | %s |\n' "$n_manual"
-    printf '| ➖ 不适用 | %s |\n' "$n_na"
-    printf '| 🔒 无法检测 | %s |\n' "$n_noperm"
-    printf '| 主机自动检查参考分（OK=100、PART=50、FAIL=0；不含人工/无法检测/不适用，非测评结论） | %s%% |\n' "$_rate"
-    printf '\n**总体结论：%s**\n\n' "$_concl"
+    printf '## 2. 结论摘要\n\n'
+    printf '**结论：%s。**\n\n' "$_concl"
+    printf '| 指标 | 数量/比例 |\n| --- | ---: |\n'
+    printf '| 本次范围内检查项 | %s |\n' "$n_total"
+    printf '| 主机侧通过 | %s |\n' "$n_ok"
+    printf '| 部分符合/需核验 | %s |\n' "$n_part"
+    printf '| 主机侧发现不符合 | %s |\n' "$n_fail"
+    printf '| 待人工确认 | %s |\n' "$n_manual"
+    printf '| 不适用 | %s |\n' "$n_na"
+    printf '| 无法检测 | %s |\n' "$n_noperm"
+    printf '| 自动判定覆盖率（通过/部分/不符合 ÷ 本次检查项） | %s%% |\n' "$_coverage"
+    printf '| 高风险不符合项 | %s |\n' "$_hf"
+    printf '\n> 覆盖率仅描述本次所选检查项中可由主机脚本自动判定的比例，不是合规率或测评分数。人工确认、无法检测及不适用项均不能据此视为通过。\n\n'
 
-    printf '## 三、高风险不合规项（优先整改）\n\n'
+    printf '## 3. 高风险问题\n\n'
     if [ -s "$HIGH" ]; then
+        printf '| 问题编号 | 检查项 | 风险等级 | 判定 | 检测发现/处置提示 |\n| --- | --- | :---: | :---: | --- |\n'
         cat "$HIGH"
     else
-        printf '本次未发现高风险不合规项。\n'
+        printf '本次范围内未发现由脚本自动判定的高风险不符合项。该结果不覆盖待人工确认或无法检测项目。\n'
     fi
     printf '\n'
 
-    printf '## 四、检测明细\n'
-    cat "$BODY"
+    printf '## 4. 整改跟踪台账\n\n'
+    if [ -s "$FINDINGS" ]; then
+        printf '| 问题编号 | 检查项 | 风险等级 | 判定 | 检测发现/建议 | 整改责任人 | 计划完成日期 | 整改结果及复核证据 |\n| --- | --- | :---: | :---: | --- | --- | --- | --- |\n'
+        cat "$FINDINGS"
+    else
+        printf '本次未生成自动判定为“部分符合”或“不符合”的整改记录。\n'
+    fi
     printf '\n'
 
-    if [ -s "$MANUAL" ]; then
-        printf '## 五、待人工确认项\n\n'
-        printf '以下项目无法通过主机侧文件读取自动判定，需结合管理制度、业务实际与专项工具核查：\n\n'
-        cat "$MANUAL"
-        printf '\n'
+    printf '## 5. 待核验事项与证据清单\n\n'
+    if [ -s "$FOLLOWUP" ]; then
+        printf '| 编号 | 检查项 | 风险等级 | 状态 | 需补充核验的事实/证据 |\n| --- | --- | :---: | :---: | --- |\n'
+        cat "$FOLLOWUP"
+    else
+        printf '本次范围内未生成待人工确认或无法检测项。\n'
+    fi
+    printf '\n'
+
+    printf '## 6. 检测对象与环境\n\n'
+    printf '| 项目 | 内容 |\n| --- | --- |\n'
+    printf '| 主机名 | %s |\n' "$(md_cell "$HOST")"
+    printf '| 操作系统 | %s |\n' "$(md_cell "$OS_PRETTY")"
+    printf '| 发行版标识 | ID=%s，VERSION_ID=%s |\n' "$(md_cell "${OS_ID:-未知}")" "$(md_cell "${OS_VER:-未知}")"
+    printf '| 内核版本 | %s |\n' "$(md_cell "$KERNEL")"
+    printf '| CPU 核数 / 内存 | %s / %s |\n' "$(md_cell "$CPU_NUM")" "$(md_cell "$MEM_TOTAL")"
+    printf '| 运行时长 | %s 天 |\n' "$(md_cell "$UP_DAYS")"
+    printf '| 本机 IP | %s |\n' "$(md_cell "$IPS")"
+    printf '| 执行身份 | %s |\n' "$( [ "$IS_ROOT" = 1 ] && echo 'UID=0（root）' || echo '非 root；部分检查可能受限' )"
+    printf '| 目标系统根目录 | %s |\n' "$_root_display"
+    printf '\n'
+    if [ "$IS_ROOT" != 1 ]; then
+        printf '> **检测权限提示：** 本次未以 root 运行，/etc/shadow、审计数据、SUID 扫描等项目可能无法完整读取。\n\n'
     fi
 
-    printf '## 六、说明\n\n'
-    printf '1. 本报告基于检测时点的系统配置与运行状态，配置变更后需重新检测。\n'
-    printf '2. “部分合规”表示已采取部分措施但未完全满足基线，或需结合环境确认。\n'
-    printf '3. “待人工确认”为管理制度类或需业务上下文判定的项目，建议由测评人员现场核实。\n'
-    printf '4. 弱口令检测仅使用内置小字典进行本地比对，不保证覆盖全部弱口令，建议定期使用专业工具复扫。\n'
-    printf '5. 检测详情中的路径均相对被测系统根目录；离线检测时已在路径前附加 --root 指定目录。\n'
-    printf '\n---\n\n'
-    printf '生成时间：%s　|　脚本版本：v%s　|　主机：%s\n' "$NOW" "$VERSION" "$HOST"
+    printf '## 7. 检测依据与方法\n\n'
+    printf '本脚本以 GB/T 22239-2019 Linux 主机相关控制点作为映射基线。检查项到控制点的关系及限制条件已列入明细。配套依据包括 GB/T 22240-2020、GB/T 25058-2019、GB/T 25070-2019、GB/T 28448-2019、GB/T 28449-2018、GB/T 36627-2018；操作系统安全技术参照 GB/T 20272-2026（2026-11-01 起实施）。所列标准须结合定级对象、适用范围和正式文本判断，不代表本脚本逐项完成了这些标准的测评。\n\n'
+    printf '数据与法规事项应按系统业务场景另行核验，包括《网络安全法》《数据安全法》《个人信息保护法》《网络数据安全管理条例》；可按场景参考 GB/T 43697-2024、GB/T 35273-2020。密码应用、工业控制、物联网等条件适用事项应按范围核验 GB/T 39786-2021、GB/T 40813-2021、GB/T 37980-2019、GB/T 37093-2018。\n\n'
+    printf '本次采用主机侧只读检查，主要读取配置文件及 /proc、/sys 信息；不修改被测系统配置。离线检查仅能反映所提供根目录中的文件证据，不能证明运行时服务状态或外部平台状态。\n\n'
+
+    printf '## 8. 判定口径、限制与使用说明\n\n'
+    printf '| 状态 | 含义 |\n| --- | --- |\n'
+    printf '| 主机侧通过 | 本脚本检查到的主机证据满足该项脚本判定条件，不等同于控制点整体通过。 |\n'
+    printf '| 部分符合 | 发现部分措施或仍需确认其覆盖范围/有效性；应按整改台账处理。 |\n'
+    printf '| 不符合 | 脚本发现不满足其主机侧判定条件的证据；应复核后整改。 |\n'
+    printf '| 待人工确认 | 需结合管理制度、业务上下文、集中平台或现场证据判定。 |\n'
+    printf '| 无法检测 | 受权限、数据源或环境限制，脚本未能取得充分证据；不得当作通过。 |\n'
+    printf '| 不适用 | 本脚本依据当前可见条件判为不适用；最终适用性仍由责任方确认。 |\n\n'
+    printf '本报告仅是 Linux 主机安全检查记录，不是测评机构出具的等级保护测评报告、备案材料或系统整体合规证明。它不覆盖物理环境、网络边界全貌、管理制度、业务应用、集中安全管理、密码测评及数据处理合法性等完整评价内容。配置变更、补丁安装或整改后，应重新检查并保存新报告。\n\n'
+
+    printf '## 9. 复核与签署\n\n'
+    printf '| 角色 | 姓名/意见 | 签字 | 日期 |\n| --- | --- | --- | --- |\n'
+    printf '| 检测人员 | %s |  |  |\n' "$_operator_md"
+    printf '| 复核人员 | %s |  |  |\n' "$_reviewer_md"
+    printf '| 系统责任人确认 | %s |  |  |\n' "$_department_md"
+    printf '| 审批意见 |  |  |  |\n'
+    printf '\n'
+    printf '> 作为正式提交材料前，请确认报告编号、资产与责任信息完整，复核整改台账及待核验事项，并按组织要求完成签字/审批。报告文件权限在支持 POSIX 权限的文件系统上设为 0600。\n\n'
+    printf '%s\n\n' '---'
+    printf '生成时间：%s　|　报告编号：%s　|　脚本版本：v%s\n' "$GENERATED_AT" "$_report_id_md" "$VERSION"
 } > "$REPORT"
 
-printf '\n检测完成：共 %s 项，合规 %s 项，部分合规 %s 项，不合规 %s 项，待人工确认 %s 项，不适用 %s 项，无法检测 %s 项。\n' \
+printf '\n检测完成：共 %s 项，主机侧通过 %s 项，部分合规 %s 项，不合规 %s 项，待人工确认 %s 项，不适用 %s 项，无法检测 %s 项。\n' \
     "$n_total" "$n_ok" "$n_part" "$n_fail" "$n_manual" "$n_na" "$n_noperm"
 printf '报告已生成：%s\n' "$REPORT"
 
