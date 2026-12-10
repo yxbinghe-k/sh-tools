@@ -22,7 +22,7 @@
 #  建议以 root 运行（/etc/shadow、/var/log/audit 等需 root 权限）。
 # =============================================================================
 
-VERSION="1.6.0"
+VERSION="1.7.0"
 
 SYSTEM_NAME=""; ASSET_ID=""; DEPARTMENT=""; OPERATOR=""; REVIEWER=""
 REPORT_ID=""; PURPOSE="Linux 主机安全检查"; INTERACTIVE="auto"
@@ -205,26 +205,167 @@ credentials_menu() {
     printf '\n--- 凭据显示结束；请勿复制到工单、报告或聊天记录。---\n'
 }
 
+reports_menu() {
+    [ -t 0 ] && [ -t 1 ] || { printf '报告浏览需要交互终端。\n' >&2; return 1; }
+    _report_index=$(mktemp "${TMPDIR:-/tmp}/compliance-reports.XXXXXX") || return 1
+    chmod 600 "$_report_index" 2>/dev/null || { rm -f "$_report_index"; return 1; }
+    printf '\n=== 等保检测报告 ===\n'
+    printf '  1) 等保合规检测报告（全部）\n  2) 分级检测报告（按拟参考级别筛选）\n  0) 返回\n'
+    printf '请选择：'; IFS= read -r _report_kind || _report_kind=0
+    case "$_report_kind" in
+        0) rm -f "$_report_index"; return 0 ;;
+        1) ;;
+        2)
+            printf '选择等级 1-5：'; IFS= read -r _report_grade || _report_grade=""
+            case "$_report_grade" in 1|2|3|4|5) ;; *) printf '等级输入无效。\n'; rm -f "$_report_index"; return 2 ;; esac
+            ;;
+        *) printf '无效编号。\n'; rm -f "$_report_index"; return 2 ;;
+    esac
+    if [ "$_report_kind" = 2 ]; then
+        if [ "$_report_grade" = 4 ] || [ "$_report_grade" = 5 ]; then
+            printf '当前脚本尚未完成第%s级映射，不能生成该级报告；仅查找已有的历史文件。\n' "$_report_grade"
+        fi
+        find "$OUTDIR" -maxdepth 1 -type f -name '*.md' -print 2>/dev/null | while IFS= read -r _candidate; do
+            grep -Fq "| 拟参考等保级别 | 第${_report_grade}级" "$_candidate" && printf '%s\n' "$_candidate"
+        done | sort -r > "$_report_index"
+    else
+        find "$OUTDIR" -maxdepth 1 -type f -name '*.md' -print 2>/dev/null | sort -r > "$_report_index"
+    fi
+    if [ ! -s "$_report_index" ]; then
+        printf '目录 %s 下尚无 Markdown 报告。\n' "$OUTDIR"
+        rm -f "$_report_index"
+        return 0
+    fi
+    printf '\n=== 已生成报告（目录：%s）===\n' "$OUTDIR"
+    awk '{printf "  %d) %s\n", NR, $0}' "$_report_index"
+    printf '输入编号查看，0 返回：'
+    IFS= read -r _report_choice || _report_choice=0
+    case "$_report_choice" in 0) rm -f "$_report_index"; return 0 ;; *[!0-9]*|'') printf '无效编号。\n'; rm -f "$_report_index"; return 2 ;; esac
+    _report_file=$(sed -n "${_report_choice}p" "$_report_index")
+    rm -f "$_report_index"
+    case "$_report_file" in "$OUTDIR"/*.md) ;; *) printf '编号无效。\n'; return 2 ;; esac
+    [ -f "$_report_file" ] || { printf '报告文件已不存在。\n'; return 1; }
+    if command -v less >/dev/null 2>&1; then less -R "$_report_file"; else cat "$_report_file"; fi
+}
+
+# 现场安装前只做 SSH、Docker、存储和日志配置预检；此流程不安装、不修改主机。
+deployment_preflight_menu() {
+    [ -t 0 ] && [ -t 1 ] || { printf '部署预检需要交互终端。\n' >&2; return 1; }
+    printf '\n=== 安装部署：现场环境预检 ===\n'
+    printf '选择拟部署组件：\n  1) 基础组件（PAM/auditd/防火墙/fail2ban）\n  2) ClamAV\n  3) SamWaf\n  4) JumpServer（请核实是否对应你提到的 umpServer）\n  5) Graylog\n  6) HFish\n  7) fail2ban\n  8) 查看已部署组件凭据\n  0) 返回\n'
+    printf '组件编号：'
+    IFS= read -r _deploy_component || _deploy_component=0
+    case "$_deploy_component" in
+        0) return 0 ;;
+        1) _deploy_name='基础组件' ;;
+        2) _deploy_name='ClamAV' ;;
+        3) _deploy_name='SamWaf' ;;
+        4) _deploy_name='JumpServer/umpServer（名称待现场确认）' ;;
+        5) _deploy_name='Graylog' ;;
+        6) _deploy_name='HFish' ;;
+        7) _deploy_name='fail2ban' ;;
+        8) credentials_menu; return $? ;;
+        *) printf '无效编号。\n'; return 2 ;;
+    esac
+    printf 'SSH 目标（user@host 或 SSH config 别名；本机输入 local）：'
+    IFS= read -r _deploy_target || _deploy_target=""
+    case "$_deploy_target" in
+        local) _deploy_local=1 ;;
+        ''|*[!A-Za-z0-9_.@:-]*) printf '目标格式无效；未执行连接。\n' >&2; return 2 ;;
+        *) _deploy_local=0 ;;
+    esac
+    _deploy_port=22
+    if [ "$_deploy_local" != 1 ]; then
+        printf 'SSH 端口 [22]：'; IFS= read -r _deploy_port_answer || _deploy_port_answer=""
+        _deploy_port=${_deploy_port_answer:-22}
+        case "$_deploy_port" in *[!0-9]*|'') printf '端口无效。\n' >&2; return 2 ;; esac
+        [ "$_deploy_port" -ge 1 ] 2>/dev/null && [ "$_deploy_port" -le 65535 ] 2>/dev/null || { printf '端口范围无效。\n' >&2; return 2; }
+    fi
+    _deploy_script=$(mktemp "${TMPDIR:-/tmp}/compliance-preflight.XXXXXX") || return 1
+    umask 077
+    cat > "$_deploy_script" <<'PREFLIGHT'
+set +e
+printf 'hostname='; hostname -f 2>/dev/null || hostname 2>/dev/null
+printf 'kernel='; uname -srmo 2>/dev/null || uname -a
+printf 'architecture='; uname -m 2>/dev/null
+if command -v docker >/dev/null 2>&1; then
+    docker version --format 'docker_server={{.Server.Version}}' 2>&1
+    docker compose version 2>&1
+    docker info --format 'docker_default_log_driver={{.LoggingDriver}}' 2>&1
+    docker ps --format 'container={{.Names}} status={{.Status}} image={{.Image}}' 2>&1
+    for _container_id in $(docker ps -aq 2>/dev/null); do
+        docker inspect --format 'container={{.Name}} log_driver={{.HostConfig.LogConfig.Type}} max_size={{index .HostConfig.LogConfig.Config "max-size"}} max_file={{index .HostConfig.LogConfig.Config "max-file"}}' "$_container_id" 2>/dev/null
+    done
+else
+    echo 'docker=missing'
+fi
+printf '%s\n' '--- storage ---'
+df -P / /cdata 2>&1
+printf '%s\n' '--- journal retention (effective config when available) ---'
+if command -v systemd-analyze >/dev/null 2>&1; then
+    _journald_effective=$(systemd-analyze cat-config systemd/journald.conf 2>/dev/null)
+    printf '%s\n' "$_journald_effective" | grep -E '^[[:space:]]*(SystemMaxUse|MaxRetentionSec)=' | tail -n 10
+    _journal_max=$(printf '%s\n' "$_journald_effective" | awk -F= '/^[[:space:]]*SystemMaxUse=/ {v=$2} END {if(v=="") v="未显式设置/使用默认值"; print v}')
+    _journal_age=$(printf '%s\n' "$_journald_effective" | awk -F= '/^[[:space:]]*MaxRetentionSec=/ {v=$2} END {if(v=="") v="未显式设置/使用默认值"; print v}')
+    printf 'effective_SystemMaxUse=%s\neffective_MaxRetentionSec=%s\n' "$_journal_max" "$_journal_age"
+else
+    echo 'systemd-analyze=unavailable'
+fi
+command -v journalctl >/dev/null 2>&1 && journalctl --disk-usage 2>&1
+printf '%s\n' '--- listening ports ---'
+command -v ss >/dev/null 2>&1 && ss -lnt 2>/dev/null | sed -n '1,80p'
+PREFLIGHT
+    _deploy_output="$OUTDIR/deployment_preflight_$(date '+%Y%m%d_%H%M%S')_$$.md"
+    mkdir -p "$OUTDIR" 2>/dev/null || { rm -f "$_deploy_script"; return 1; }
+    if [ "$_deploy_local" = 1 ]; then
+        sh "$_deploy_script" > "${_deploy_output}.raw" 2>&1
+        _deploy_rc=$?
+    else
+        ssh -p "$_deploy_port" -o BatchMode=yes -o ConnectTimeout=8 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 "$_deploy_target" 'sh -s' < "$_deploy_script" > "${_deploy_output}.raw" 2>&1
+        _deploy_rc=$?
+    fi
+    rm -f "$_deploy_script"
+    chmod 600 "${_deploy_output}.raw" 2>/dev/null
+    {
+        printf '# 部署前现场环境预检记录\n\n'
+        printf '| 项目 | 内容 |\n| --- | --- |\n'
+        printf '| 预备部署组件 | %s |\n' "$_deploy_name"
+        printf '| 目标 | %s |\n' "$( [ "$_deploy_local" = 1 ] && printf '本机' || printf '%s:%s' "$_deploy_target" "$_deploy_port" )"
+        printf '| SSH/命令退出状态 | %s |\n' "$_deploy_rc"
+        printf '| 检查时间 | %s |\n' "$(date '+%Y-%m-%d %H:%M:%S %z')"
+        printf '\n## 现场探测结果\n\n```text\n'
+        cat "${_deploy_output}.raw"
+        printf '\n```\n\n'
+        printf '> 本次仅执行只读预检；没有安装软件、拉取镜像、启动容器或修改系统配置。SSH 连接使用 BatchMode、连接超时和 keepalive 限制。后续部署须根据此目标的操作系统、架构、容器日志轮转、journald 有效上限、端口和存储，逐项对照现场已经批准并验证的日志策略；不把另一台主机的参数自动套用过来。\n'
+    } > "$_deploy_output"
+    chmod 600 "$_deploy_output" 2>/dev/null
+    rm -f "${_deploy_output}.raw"
+    printf '\n现场预检完成，记录：%s\n' "$_deploy_output"
+    printf '本版本此菜单只完成现场预检，不会自动安装组件。\n'
+}
+
 if [ "$CREDENTIALS_ONLY" = 1 ]; then
     credentials_menu
     exit $?
 fi
 
-# 主菜单：检测保持只读；整改工作台针对本次真实发现逐项提供处置、验证与回退指引。
+# 主菜单
 if { [ "$INTERACTIVE" = "yes" ] || [ "$INTERACTIVE" = "auto" ]; } && [ -t 0 ]; then
     printf '\n=== Linux 主机安全检查工具 ===\n'
-    printf '  1) 只读检查并生成报告\n'
-    printf '  2) 检查、生成报告并进入问题整改工作台\n'
-    printf '  3) 查看已部署组件凭据（仅 root 本机终端）\n'
+    printf '  1) 等保合规检测\n'
+    printf '  2) 等保检测报告（浏览已生成报告）\n'
+    printf '  3) 系统修复（检测后进入逐项工作台）\n'
+    printf '  4) 安装部署（先做现场环境预检）\n'
     printf '  0) 退出\n'
     printf '请选择 [1]: '
     IFS= read -r _workflow_answer || _workflow_answer=""
     case "$_workflow_answer" in
         ""|1) WORKFLOW="check" ;;
-        2) WORKFLOW="remediate" ;;
-        3) credentials_menu; exit $? ;;
+        2) reports_menu; exit $? ;;
+        3) WORKFLOW="remediate" ;;
+        4) deployment_preflight_menu; exit $? ;;
         0) exit 0 ;;
-        *) printf '错误：请输入 1、2、3 或 0。\n' >&2; exit 2 ;;
+        *) printf '错误：请输入 1、2、3、4 或 0。\n' >&2; exit 2 ;;
     esac
 fi
 

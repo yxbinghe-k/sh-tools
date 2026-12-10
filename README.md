@@ -153,3 +153,14 @@ additional files in `/cdata/.compliance-deploy/credential-files.tsv`, one
 not add passwords to reports, logs, command arguments, or shell history. These
 checks protect against casual disclosure; anyone with root access can still
 read local credentials.
+
+The main menu now separates assessment, report browsing, remediation, and
+deployment preparation. Report browsing can list all reports or filter by the
+recorded reference grade. The deployment menu currently performs a read-only
+SSH/Docker/container-log/storage/journald preflight for one selected component
+and writes a root-only Markdown record; it does not install software or alter
+the target. It records the target's effective log limits for comparison with
+that target's approved policy; it does not blindly copy another host's values.
+The target is entered at runtime so the recorded OS, architecture, Docker
+state, available storage, existing containers/ports, and effective journald
+settings can drive later deployment decisions.
