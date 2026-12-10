@@ -1499,13 +1499,16 @@ yellow(){ echo -e "${YELLOW}$*${PLAIN}"; }
 cyan(){ echo -e "${CYAN}$*${PLAIN}"; }
 
 # ---------- Paths ----------
-BASE_DIR="/opt/unified-stack"
+BASE_DIR="${UNIFIED_STACK_BASE_DIR:-/opt/unified-stack}"
 CONF_DIR="${BASE_DIR}/conf"
 RUNTIME_DIR="${BASE_DIR}/run"
 LOG_DIR="${BASE_DIR}/logs"
 NGX_STREAM_CONF="/etc/nginx/stream.d/unified_stream.conf"
 NGX_HTTPD_DIR="/etc/nginx/http.d"
 STACK_ENV="${CONF_DIR}/stack.env"
+SINGBOX_CONFIG="${CONF_DIR}/sing-box.json"
+SINGBOX_SYSTEM_CONFIG="${UNIFIED_STACK_SINGBOX_SYSTEM_CONFIG:-/etc/sing-box/config.json}"
+STACK_MANIFEST="${CONF_DIR}/config.sha256"
 
 # Cert unify to /root/.acme (per your requirement)
 CERT_DIR="/root/.acme"
@@ -1554,12 +1557,24 @@ detect_os(){
       PKG_REMOVE="yum -y remove"
       PKG_AUTOREMOVE="yum -y autoremove"
       ;;
+    *openeuler*|*rhel*|*red\ hat\ enterprise*)
+      OS="centos"
+      if command -v dnf >/dev/null 2>&1; then
+        PKG_UPDATE="dnf -y makecache"; PKG_INSTALL="dnf -y install"; PKG_REMOVE="dnf -y remove"; PKG_AUTOREMOVE="dnf -y autoremove"
+      else
+        PKG_UPDATE="yum -y makecache"; PKG_INSTALL="yum -y install"; PKG_REMOVE="yum -y remove"; PKG_AUTOREMOVE="yum -y autoremove"
+      fi
+      ;;
     *fedora*)
       OS="fedora"
       PKG_UPDATE="dnf -y update"
       PKG_INSTALL="dnf -y install"
       PKG_REMOVE="dnf -y remove"
       PKG_AUTOREMOVE="dnf -y autoremove"
+      ;;
+    *opensuse*|*suse*|*sles*)
+      OS="suse"
+      PKG_UPDATE="zypper refresh"; PKG_INSTALL="zypper --non-interactive install"; PKG_REMOVE="zypper --non-interactive remove"; PKG_AUTOREMOVE="zypper --non-interactive remove --clean-deps"
       ;;
     *)
       red "不支持的系统：$pretty"; exit 1;;
@@ -1974,14 +1989,30 @@ EOF
 }
 
 render_singbox_systemd_min(){
-  # 官方预编译
+  # 官方发布包：按包管理器与 CPU 架构选择，未知平台安全退出。
   if ! command -v sing-box >/dev/null 2>&1; then
-    VER="$(curl -s https://api.github.com/repos/SagerNet/sing-box/releases/latest | grep tag_name | cut -d\" -f4)"
-    curl -L -o /tmp/sb.deb "https://github.com/SagerNet/sing-box/releases/download/${VER}/sing-box_${VER#v}_linux_amd64.deb"
-    ${PKG_INSTALL} /tmp/sb.deb || dpkg -i /tmp/sb.deb
+    local machine arch suffix version package_file
+    machine="$(uname -m)"
+    case "$machine" in x86_64) arch=amd64 ;; aarch64|arm64) arch=arm64 ;; *) err "sing-box 暂不支持架构：$machine"; return 1 ;; esac
+    case "$OS" in debian) suffix=deb ;; centos|fedora|suse) suffix=rpm ;; *) err "sing-box 自动安装仅支持 Debian/Ubuntu、RPM 与 SUSE 系。"; return 1 ;; esac
+    have curl && have jq || { err "安装 sing-box 需要 curl 和 jq。"; return 1; }
+    version="$(curl -fsSL https://api.github.com/repos/SagerNet/sing-box/releases/latest | jq -er '.tag_name')" || return 1
+    package_file="${RUNTIME_DIR}/sing-box_${version#v}_linux_${arch}.${suffix}"
+    curl -fL --retry 2 -o "$package_file" "https://github.com/SagerNet/sing-box/releases/download/${version}/sing-box_${version#v}_linux_${arch}.${suffix}" || return 1
+    case "$suffix" in
+      deb) dpkg -i "$package_file" || { ${PKG_INSTALL} -f; dpkg -i "$package_file"; } ;;
+      rpm) if command -v dnf >/dev/null 2>&1; then dnf install -y "$package_file"; elif command -v yum >/dev/null 2>&1; then yum install -y "$package_file"; elif command -v zypper >/dev/null 2>&1; then zypper --non-interactive install "$package_file"; else return 1; fi ;;
+    esac || return 1
+    command -v sing-box >/dev/null 2>&1 || { err "sing-box 安装后仍不可用。"; return 1; }
   fi
-  mkdir -p /etc/sing-box
-  cat > /etc/sing-box/config.json <<EOF
+  mkdir -p "$(dirname "$SINGBOX_SYSTEM_CONFIG")"
+  local config_backup="${RUNTIME_DIR}/sing-box-config.$$.bak" system_config_backup="${RUNTIME_DIR}/sing-box-system-config.$$.bak" had_config=0 had_system_config=0
+  if [[ -e "$SINGBOX_CONFIG" || -e "$SINGBOX_SYSTEM_CONFIG" ]]; then
+    confirm "将重新生成 sing-box 配置并备份现有文件，继续？" || { info "已取消，未修改配置或服务。"; return 0; }
+  fi
+  if [[ -e "$SINGBOX_CONFIG" ]]; then cp -a "$SINGBOX_CONFIG" "$config_backup" || return 1; had_config=1; fi
+  if [[ -e "$SINGBOX_SYSTEM_CONFIG" ]]; then cp -a "$SINGBOX_SYSTEM_CONFIG" "$system_config_backup" || return 1; had_system_config=1; fi
+  cat > "$SINGBOX_CONFIG" <<EOF
 {
   "inbounds": [
     { "type":"shadowtls", "tag":"st-in", "listen":"${SING_FRONT_SOCK%:*}", "listen_port": ${SING_FRONT_SOCK##*:}, "version":3,
@@ -2003,7 +2034,24 @@ render_singbox_systemd_min(){
   "outbounds":[{"type":"direct"}]
 }
 EOF
-  systemctl enable sing-box && systemctl restart sing-box
+  if ! sing-box check -c "$SINGBOX_CONFIG"; then
+    (( had_config )) && cp -a "$config_backup" "$SINGBOX_CONFIG" || rm -f "$SINGBOX_CONFIG"
+    (( had_system_config )) && cp -a "$system_config_backup" "$SINGBOX_SYSTEM_CONFIG" || rm -f "$SINGBOX_SYSTEM_CONFIG"
+    err "sing-box 配置校验失败，已恢复原配置。"; return 1
+  fi
+  install -m 0644 "$SINGBOX_CONFIG" "$SINGBOX_SYSTEM_CONFIG" || {
+    (( had_config )) && cp -a "$config_backup" "$SINGBOX_CONFIG" || rm -f "$SINGBOX_CONFIG"
+    (( had_system_config )) && cp -a "$system_config_backup" "$SINGBOX_SYSTEM_CONFIG" || rm -f "$SINGBOX_SYSTEM_CONFIG"
+    return 1
+  }
+  sha256sum "$SINGBOX_CONFIG" "$SINGBOX_SYSTEM_CONFIG" > "$STACK_MANIFEST"
+  chmod 600 "$STACK_MANIFEST"
+  systemctl enable sing-box && systemctl restart sing-box && systemctl is-active --quiet sing-box || {
+    (( had_config )) && cp -a "$config_backup" "$SINGBOX_CONFIG" || rm -f "$SINGBOX_CONFIG"
+    (( had_system_config )) && cp -a "$system_config_backup" "$SINGBOX_SYSTEM_CONFIG" || rm -f "$SINGBOX_SYSTEM_CONFIG"
+    err "sing-box 启动/验证失败，已尝试恢复原配置。"; return 1;
+  }
+  rm -f "$config_backup" "$system_config_backup"
   green "sing-box（ShadowTLS+SNI / HY2 / SS）已启用。"
 }
 
@@ -2103,9 +2151,23 @@ cert_manager_menu(){
 }
 
 status_view(){
+  local repair_sing=0 config_ok=0
   systemctl is-active nginx && echo "Nginx: active" || echo "Nginx: inactive"
   systemctl is-active xray && echo "Xray: active" || echo "Xray: inactive"
-  systemctl is-active sing-box && echo "Sing-box: active" || echo "Sing-box: inactive"
+  systemctl is-active sing-box && echo "Sing-box: active" || { echo "Sing-box: inactive"; repair_sing=1; }
+  if [[ -s "$SINGBOX_CONFIG" && -s "$STACK_MANIFEST" ]] && (cd / && sha256sum -c "$STACK_MANIFEST" >/dev/null 2>&1) && sing-box check -c "$SINGBOX_CONFIG" >/dev/null 2>&1; then
+    config_ok=1
+  else
+    warn "sing-box 配置与已保存校验值不一致或无法验证；为保护手工修改，不自动覆盖/重启。"
+  fi
+  if (( repair_sing && config_ok )); then
+    read -r -p "配置校验通过。是否启动 sing-box 并验证？[y/N]: " repair_answer
+    if [[ "$repair_answer" =~ ^[Yy]$ ]]; then
+      if systemctl start sing-box && systemctl is-active --quiet sing-box; then ok "sing-box 已启动并验证。"; else err "sing-box 启动失败；保留配置和当前状态，请人工检查 journalctl。"; fi
+    else
+      info "未改变服务状态。"
+    fi
+  fi
   docker ps --format 'table {{.Names}}\t{{.Status}}' 2>/dev/null | sed '1s/^/Docker 容器：\n/'
 }
 
