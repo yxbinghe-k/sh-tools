@@ -9,6 +9,25 @@
 | [Xsw-install_v5.sh](./Xsw-install_v5.sh) | 交互式部署 Xray、sing-box、TUIC、Hysteria2、WordPress 与 ACME，并提供状态检查和自愈菜单。 | `sudo bash Xsw-install_v5.sh`；部署会安装软件、写入配置并启动所选服务。详见下文。 |
 | [Xsw-install.sh](./Xsw-install.sh) | 交互式统一部署 Xray、sing-box、TUIC、Hysteria2、WordPress 与 ACME，支持 systemd 或 Docker Compose。 | `sudo bash Xsw-install.sh`；部署会修改系统配置、服务和监听端口。详见下文。 |
 | [oe-bridge-ssh-suite_v3_4.sh](./oe-bridge-ssh-suite_v3_4.sh) | 集成桥接/VLAN、SSH 转发、SELinux、部署辅助与状态报告；包含 sing-box 部署菜单。 | `sudo bash oe-bridge-ssh-suite_v3_4.sh`；具体操作按菜单选择，网络和服务操作可能影响主机。详见下文。 |
+| [wordpress.sh](./wordpress.sh) | WordPress 独立/完整安装菜单，支持多包管理器、数据库选项和可选代理软件包。 | `sudo bash wordpress.sh`；安装前会显示数据库、域名和 HTTPS 证书选项。会安装软件并写入站点/Nginx 配置；不覆盖既有站点或代理配置。详见下文。 |
+
+## wordpress.sh
+
+### 安装选项与安全行为
+
+- 选择仅安装 WordPress，或完整安装并从已配置的软件源选择 sing-box、Mihomo；现有 V2Ray/Xray 配置保持不变。
+- Nginx 作为共享 HTTPS 入口，WordPress 使用同一域名和端口。选用已有 V2Ray/Xray 时，脚本检查其配置中存在仅绑定回环地址的 WebSocket 入站，再按该 path 添加 Nginx 转发；不修改原代理配置。sing-box/Mihomo 目前只提供可选软件包安装，不自动创建入站或开放公网端口。
+- MariaDB/MySQL 会检查 WordPress 推荐版本线（MariaDB 10.11、MySQL 8.4）；不满足时停止站点部署。PostgreSQL 选项通过固定的 PG4WP v3 上游标签创建本机数据库、生成独立账号，并写入 `wp-content/pg4wp` 与 `wp-content/db.php` 以接入 WordPress。该适配器上游只记录了 WordPress 6.5.3/6.4.3 测试，当前 WordPress 兼容性未验证，因此只适合测试或已自行验证的环境。
+- PHP 使用当前系统配置软件源提供的包，不固定旧 PHP 版本、不降级已装组件，也不静默添加第三方软件源；低于 PHP 8.3 时停止站点部署。旧版发行版仓库可能需要升级系统或配置可信的新源。
+- 安装拒绝覆盖同名站点目录和 Nginx 配置；数据库用户只允许 localhost。Nginx 配置通过 `nginx -t` 后才重载，检查菜单比较配置校验值。漂移配置只报告，不覆盖人工改动。
+- 兼容 APT、DNF/YUM、Zypper、APK，并在 systemd/OpenRC 间运行时检测。服务名、PHP-FPM socket 和软件包可用性仍需目标发行版验证。
+- 不提供会删除数据库数据的卸载操作。HTTP 模式不会自动申请 TLS 证书；公网部署前应配置 HTTPS。代理共用 443 需要先有可用证书，现有代理入站必须监听 loopback；非 WebSocket 入站不会自动加入 Nginx 转发。
+
+运行：
+
+```bash
+sudo bash wordpress.sh
+```
 
 ## Xsw-install_v5.sh
 
