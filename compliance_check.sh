@@ -22,7 +22,7 @@
 #  建议以 root 运行（/etc/shadow、/var/log/audit 等需 root 权限）。
 # =============================================================================
 
-VERSION="1.7.0"
+VERSION="1.7.1"
 
 SYSTEM_NAME=""; ASSET_ID=""; DEPARTMENT=""; OPERATOR=""; REVIEWER=""
 REPORT_ID=""; PURPOSE="Linux 主机安全检查"; INTERACTIVE="auto"
@@ -252,12 +252,14 @@ reports_menu() {
 deployment_preflight_menu() {
     [ -t 0 ] && [ -t 1 ] || { printf '部署预检需要交互终端。\n' >&2; return 1; }
     printf '\n=== 安装部署：现场环境预检 ===\n'
-    printf '选择拟部署组件：\n  1) 基础组件（PAM/auditd/防火墙/fail2ban）\n  2) ClamAV\n  3) SamWaf\n  4) JumpServer（请核实是否对应你提到的 umpServer）\n  5) Graylog\n  6) HFish\n  7) fail2ban\n  8) 查看已部署组件凭据\n  0) 返回\n'
+    printf '选择拟部署组件：\n'
+    printf '  1) 基础组件：Docker Engine/Compose、必要系统工具、PAM 口令质量/失败锁定、auditd、单一防火墙、日志与轮转、时间同步、SELinux/AppArmor\n'
+    printf '  2) ClamAV\n  3) SamWaf\n  4) JumpServer（请核实是否对应你提到的 umpServer）\n  5) Graylog\n  6) HFish\n  7) fail2ban（独立部署项）\n  8) 查看已部署组件凭据\n  0) 返回\n'
     printf '组件编号：'
     IFS= read -r _deploy_component || _deploy_component=0
     case "$_deploy_component" in
         0) return 0 ;;
-        1) _deploy_name='基础组件' ;;
+        1) _deploy_name='基础组件：Docker/Compose、PAM、auditd、防火墙、日志/轮转、时间同步、MAC 与基础工具' ;;
         2) _deploy_name='ClamAV' ;;
         3) _deploy_name='SamWaf' ;;
         4) _deploy_name='JumpServer/umpServer（名称待现场确认）' ;;

@@ -164,3 +164,10 @@ that target's approved policy; it does not blindly copy another host's values.
 The target is entered at runtime so the recorded OS, architecture, Docker
 state, available storage, existing containers/ports, and effective journald
 settings can drive later deployment decisions.
+
+The foundational-components entry groups Docker Engine/Compose, required OS
+tools, PAM password quality and lockout support, auditd, one firewall manager,
+logging/rotation, time synchronization, and SELinux/AppArmor. fail2ban appears
+only once as its own deployment entry. Which package or service is needed must
+be detected from the target's OS and existing configuration before any install
+or policy change.
