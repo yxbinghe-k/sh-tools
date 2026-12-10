@@ -11,6 +11,30 @@ Reusable shell utilities for Linux administration and operations.
 Scripts added in the future should be listed here and include clear usage,
 requirements, validation, and rollback guidance.
 
+## GitHub SSH transport (optional)
+
+This repository's `origin` already uses SSH. To rewrite GitHub HTTPS URLs to
+SSH globally on a machine with GitHub SSH authentication configured, run:
+
+```bash
+git config --global url."git@github.com:".insteadOf "https://github.com/"
+```
+
+The trailing slash scopes the rewrite to normal GitHub repository URLs. This
+global rule affects all matching HTTPS GitHub URLs for the current OS user; it
+does not change each repository's stored remote URL. For only one repository,
+set its remote directly instead:
+
+```bash
+git remote set-url origin git@github.com:OWNER/REPOSITORY.git
+```
+
+To remove the global rewrite later:
+
+```bash
+git config --global --unset-all url."git@github.com:".insteadOf
+```
+
 ## journald-retention.sh
 
 A small Bash utility for applying a bounded systemd-journald retention policy
