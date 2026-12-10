@@ -10,6 +10,8 @@
 | [Xsw-install.sh](./Xsw-install.sh) | 交互式统一部署 Xray、sing-box、TUIC、Hysteria2、WordPress 与 ACME，支持 systemd 或 Docker Compose。 | `sudo bash Xsw-install.sh`；部署会修改系统配置、服务和监听端口。详见下文。 |
 | [oe-bridge-ssh-suite_v3_4.sh](./oe-bridge-ssh-suite_v3_4.sh) | 集成桥接/VLAN、SSH 转发、SELinux、部署辅助与状态报告；包含 sing-box 部署菜单。 | `sudo bash oe-bridge-ssh-suite_v3_4.sh`；具体操作按菜单选择，网络和服务操作可能影响主机。详见下文。 |
 | [wordpress.sh](./wordpress.sh) | WordPress 独立/完整安装菜单，支持多包管理器、数据库选项和可选代理软件包。 | `sudo bash wordpress.sh`；安装前会显示数据库、域名和 HTTPS 证书选项。会安装软件并写入站点/Nginx 配置；不覆盖既有站点或代理配置。详见下文。 |
+| [journald-retention.sh](./journald-retention.sh) | 交互式检查、预览和应用 journald 保留策略（4G/90 天）。 | `sudo bash journald-retention.sh`；应用前要求输入 `APPLY`，必要时备份配置、重启 journald 并验证；不清理或删除现有日志。 |
+| [host-ops-menu.sh](./host-ops-menu.sh) | 通过 SSH 交互管理主机连通性与状态，预览/安装 audit/PAM 软件包，并预览/应用 journald 保留策略。 | `bash host-ops-menu.sh`，不带操作参数；可选 `10.100.10.100–170` 全段、ping 响应主机、记录中已完成主机或自定义子集。软件安装支持 Debian/Ubuntu APT，并运行时检测 systemd/OpenRC/SysV 管理 auditd；需要 root SSH 密钥登录。网络检查不自动改路由；缺少明确网关/接口时会提示无法安全自愈并保持现状。 |
 
 ## wordpress.sh
 
@@ -127,3 +129,5 @@ git diff --check
 ```
 
 Xsw 状态自愈、Docker 配置检查及 v3_4 sing-box 状态路径使用临时目录和 mock `systemctl`/`docker` 做了模拟。真实部署仍需在目标发行版隔离环境检查包名、服务单元和上游资产。
+
+主机运维菜单专项测试：`bash tests/host-ops-menu.test.sh`。测试通过本地 mock 覆盖 Debian/Ubuntu APT 预览、Fedora 拒绝、systemd/OpenRC/SysV auditd 路径，以及 journald 预览、应用、备份和失败回滚；不会连接或修改真实主机。

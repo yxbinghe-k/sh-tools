@@ -21,7 +21,8 @@ for the maintenance rules applied to future scripts.
 | --- | --- | --- |
 | **Host checks and reports / 主机检查与报告** |  |  |
 | [`compliance_check.sh`](./compliance_check.sh) | Read-only Linux host security checks mapped to GB/T 22239-2019; produces a Markdown report and supports interactive or selected-area runs.<br><strong>中文：</strong>只读执行 Linux 主机安全检查，按 GB/T 22239-2019 条款映射并生成 Markdown 报告；支持交互式选择检查范围。 | `sh compliance_check.sh --help`; root improves coverage. Writes a report only; it is an aid, not a compliance certification.<br><strong>中文：</strong>`sh compliance_check.sh --help`；root 权限可提高检查覆盖率。只写入报告；结果仅供参考，不构成合规认证。 |
-| [`journald-retention.sh`](./journald-retention.sh) | Set bounded journald retention (`SystemMaxUse=4G`, `MaxRetentionSec=90day`).<br><strong>中文：</strong>设置 journald 日志保留上限（`SystemMaxUse=4G`、`MaxRetentionSec=90day`）。 | `sudo bash journald-retention.sh --dry-run` to preview; applying writes a drop-in and restarts journald.<br><strong>中文：</strong>使用 `sudo bash journald-retention.sh --dry-run` 预览；应用时会写入配置 drop-in 并重启 journald。 |
+| [`journald-retention.sh`](./journald-retention.sh) | Interactive status, preview, and apply menu for bounded journald retention (`SystemMaxUse=4G`, `MaxRetentionSec=90day`).<br><strong>中文：</strong>通过交互菜单检查、预览和应用 journald 日志保留上限（`SystemMaxUse=4G`、`MaxRetentionSec=90day`）。 | `sudo bash journald-retention.sh`; applying backs up an existing managed drop-in, restarts journald, and verifies the result. No operational CLI flags; no journal vacuum/deletion.<br><strong>中文：</strong>运行 `sudo bash journald-retention.sh`；应用时备份已有受管配置、重启 journald 并验证结果。不接受操作参数，不清理或删除日志。 |
+| [`host-ops-menu.sh`](./host-ops-menu.sh) | Interactive SSH fleet menu for checking connectivity and host state, previewing/installing audit/PAM packages, and previewing/applying journald retention.<br><strong>中文：</strong>通过 SSH 交互管理主机连通性与状态，预览/安装 audit/PAM 软件包，并预览/应用 journald 保留策略。 | `bash host-ops-menu.sh` with no operational flags; choose all `10.100.10.100–170`, ping responders, recorded completed hosts, or a custom subset. Package installation supports Debian/Ubuntu APT, detects systemd/OpenRC/SysV for auditd, and requires root key-based SSH. Network checks report unsafe repairs without changing routes.<br><strong>中文：</strong>运行 `bash host-ops-menu.sh`，不带操作参数；可选 `10.100.10.100–170` 全段、ping 响应主机、记录中已完成主机或自定义子集。软件安装支持 Debian/Ubuntu APT，并运行时检测 systemd/OpenRC/SysV 管理 auditd；需要 root SSH 密钥登录。网络检查会报告无法安全修复的项目，不会修改路由。 |
 | [`process.sh`](./process.sh) | Inspect a process by name or PID, including resource use, network sockets, and available cgroup limits.<br><strong>中文：</strong>按进程名或 PID 检查进程，包括资源使用、网络套接字及可用的 cgroup 限制。 | `bash process.sh <name-or-pid>`; primarily diagnostic and read-only; root may reveal more process details.<br><strong>中文：</strong>使用 `bash process.sh <name-or-pid>`；主要用于诊断和只读检查；root 权限可能显示更多进程信息。 |
 | [`proxy-prot-check.sh`](./proxy-prot-check.sh) | Interactive local, LAN, or custom IPv4 port checks; uses nmap when available, otherwise nc/xargs, and saves logs.<br><strong>中文：</strong>交互式检查本机、局域网或自定义 IPv4 端口；优先使用 nmap，否则使用 nc/xargs，并保存日志。 | `bash proxy-prot-check.sh`; scan only authorized targets. Limits a target list/CIDR to 4096 addresses and parallelism to 256.<br><strong>中文：</strong>使用 `bash proxy-prot-check.sh`；仅扫描获准目标。目标列表/CIDR 最多 4096 个地址，并发数最多 256。 |
 | [`nmap_multi_scan.sh`](./nmap_multi_scan.sh) | Run TCP port discovery, service-version detection, and selected HTTP discovery scripts for one IP or hostname.<br><strong>中文：</strong>对单个 IP 或主机名进行 TCP 端口发现、服务版本检测及选定的 HTTP 探测。 | `sudo bash nmap_multi_scan.sh <authorized-IP-or-hostname>`; requires nmap and writes multiple formats under `./nmap_results/`.<br><strong>中文：</strong>使用 `sudo bash nmap_multi_scan.sh <authorized-IP-or-hostname>`；需要 nmap，并在 `./nmap_results/` 写入多种格式的结果。 |
@@ -117,17 +118,15 @@ full 90 days of logs.
 
 ## Use
 
-Copy `journald-retention.sh` to the target host, then preview the action:
-
-```bash
-sudo bash journald-retention.sh --dry-run
-```
-
-Apply the policy:
+Copy `journald-retention.sh` to the target host, then use the interactive menu:
 
 ```bash
 sudo bash journald-retention.sh
 ```
+
+Choose status, preview, or apply from the menu. Applying requires typing
+`APPLY` at the confirmation prompt and restarts `systemd-journald` only when
+the effective settings differ from the desired policy.
 
 The script writes `/etc/systemd/journald.conf.d/90-local-retention.conf`,
 backs up an existing file at that path, restarts `systemd-journald`, and checks
@@ -244,3 +243,13 @@ For PostgreSQL deployments, `wordpress.sh` offers WordPress 6.5.3 and 6.4.3
 The two historical versions require an extra confirmation and are intended only
 for isolated compatibility testing; use the current release for production,
 though PG4WP has not verified that version upstream.
+
+## Focused shell tests / Shell 脚本专项测试
+
+Run `bash tests/host-ops-menu.test.sh` to exercise the fleet menu with local
+mock commands. It covers Debian/Ubuntu APT previews, Fedora rejection,
+systemd/OpenRC/SysV auditd paths, journald preview, successful apply, backup,
+and rollback after a simulated restart failure. The test does not connect to
+or modify real hosts.
+
+运行 `bash tests/host-ops-menu.test.sh`，通过本地模拟命令测试主机运维菜单。覆盖 Debian/Ubuntu APT 预览、拒绝 Fedora、systemd/OpenRC/SysV 的 auditd 路径、journald 预览、成功应用、备份及模拟重启失败后的回滚；不会连接或修改真实主机。
