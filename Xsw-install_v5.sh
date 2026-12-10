@@ -246,7 +246,12 @@ save_env(){
 }
 
 load_env_if_exists(){
-  [[ -f "${STACK_ENV}" ]] && source "${STACK_ENV}"
+  [[ -f "${STACK_ENV}" && ! -L "${STACK_ENV}" ]] || { yellow "保存的配置不是普通文件；拒绝读取。"; return 1; }
+  local metadata owner mode
+  metadata="$(stat -c '%u %a' -- "${STACK_ENV}" 2>/dev/null)" || { yellow "无法验证保存配置的权限；拒绝读取。"; return 1; }
+  read -r owner mode <<< "$metadata"
+  [[ "$owner" == 0 && "$mode" == 600 ]] || { yellow "保存配置必须由 root 所有且权限为 600；拒绝读取。"; return 1; }
+  source "${STACK_ENV}"
 }
 
 # ---------- ACME Manager (integrated) ----------
@@ -864,7 +869,7 @@ cert_manager_menu(){
 
 deployed_info(){
   if [[ ! -f "$STACK_ENV" ]]; then yellow "尚无已保存的部署配置。"; return 0; fi
-  load_env_if_exists
+  load_env_if_exists || return 0
   echo "=== 已部署参数（密钥已隐藏）==="
   sed -E 's/^(WP_DB_PASS|CF_API_KEY|CF_API_TOKEN)=.*/\1=<已隐藏>/' "$STACK_ENV"
 }
@@ -916,7 +921,7 @@ check_config_manifest(){
 
 status_view(){
   if [[ ! -f "$STACK_ENV" ]]; then yellow "尚无已保存配置；没有自愈目标。"; return 0; fi
-  load_env_if_exists
+  load_env_if_exists || return 0
   echo "期望组件：${DEPLOYED_COMPONENTS:-未记录}"
   if command -v systemctl >/dev/null 2>&1; then
     local service
@@ -935,7 +940,7 @@ status_view(){
 
 check_repair(){
   [[ -f "$STACK_ENV" ]] || { yellow "没有已保存的配置意图；不会自愈。"; return 0; }
-  load_env_if_exists
+  load_env_if_exists || return 0
   local intended="${DEPLOYED_COMPONENTS:-}" service component
   [[ -n "$intended" ]] || { yellow "没有 DEPLOYED_COMPONENTS 意图记录；不会猜测要启动什么。"; return 0; }
   check_config_manifest || return 0
@@ -983,6 +988,7 @@ check_repair(){
       else
         red "启动/验证失败：$service；回滚本次已启动的 systemd 服务。"
         local rollback
+        systemctl stop "$service" >/dev/null 2>&1 || true
         for rollback in "${started_services[@]}"; do systemctl stop "$rollback" || true; done
         return 1
       fi

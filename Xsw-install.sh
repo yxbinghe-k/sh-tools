@@ -235,8 +235,18 @@ validate_deployment_configs(){
 
 status_and_repair(){
   [[ -s "$INTENT_FILE" ]] || { yellow "没有已保存的部署意图；只显示当前状态，不会猜测修复目标。"; return 0; }
-  # Root-owned mode-600 file; shell escaping is written by record_stack_state.
+  local metadata owner mode
+  [[ -f "$INTENT_FILE" && ! -L "$INTENT_FILE" ]] || { yellow "部署意图不是普通文件；为安全起见不读取或修复。"; return 0; }
+  metadata="$(stat -c '%u %a' -- "$INTENT_FILE" 2>/dev/null)" || { yellow "无法验证部署意图的权限；不读取或修复。"; return 0; }
+  read -r owner mode <<< "$metadata"
+  [[ "$owner" == 0 && "$mode" == 600 ]] || { yellow "部署意图必须由 root 所有且权限为 600；不读取或修复。"; return 0; }
+  # This file is shell-escaped by record_stack_state and only sourced after trust checks.
   source "$INTENT_FILE"
+  case "$STACK_MODE" in systemd|docker) ;; *) yellow "部署意图中的模式无效；不执行自愈。"; return 0 ;; esac
+  local allowed_components=" xray singbox nginx tuic hysteria mariadb php "
+  for component in $DEPLOYED_COMPONENTS; do
+    [[ "$allowed_components" == *" $component "* ]] || { yellow "部署意图包含未知组件；不执行自愈。"; return 0; }
+  done
   local component service
   local config_ok=1
   local -a missing=() started=() docker_missing=() docker_started=()
@@ -273,6 +283,7 @@ status_and_repair(){
       if systemctl start "$service" && systemctl is-active --quiet "$service"; then started+=("$service"); green "已启动并验证 $service";
       else
         red "$service 启动或验证失败，回滚本次启动的服务。"
+        systemctl stop "$service" >/dev/null 2>&1 || true
         for component in "${started[@]}"; do systemctl stop "$component" || true; done
         return 1
       fi

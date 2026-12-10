@@ -1633,54 +1633,46 @@ auto_pick_ports(){
 
 # ---------- Save ENV ----------
 save_env(){
-  cat > "${STACK_ENV}" <<EOF
-STACK_TLS_MODE=${STACK_TLS_MODE}
-DEPLOY_MODE=${DEPLOY_MODE}   # systemd|docker
-CERT_DIR=${CERT_DIR}
-CERT_FULLCHAIN=${CERT_FULLCHAIN}
-CERT_KEY=${CERT_KEY}
-
-# Domains (SNI)
-WP_DOMAIN=${WP_DOMAIN}
-XRAY_VLESS_DOMAIN=${XRAY_VLESS_DOMAIN}
-XRAY_REALITY_DOMAIN=${XRAY_REALITY_DOMAIN}
-XRAY_WS_DOMAIN=${XRAY_WS_DOMAIN}
-XRAY_GRPC_DOMAIN=${XRAY_GRPC_DOMAIN}
-TROJAN_DOMAIN=${TROJAN_DOMAIN}
-TROJAN_WS_DOMAIN=${TROJAN_WS_DOMAIN}
-TROJAN_GRPC_DOMAIN=${TROJAN_GRPC_DOMAIN}
-SING_DOMAIN=${SING_DOMAIN}
-
-# Local backends
-WP_HTTPS_UPSTREAM=${WP_HTTPS_UPSTREAM}
-XRAY_VLESS_SOCK=${XRAY_VLESS_SOCK}
-XRAY_REALITY_SOCK=${XRAY_REALITY_SOCK}
-XRAY_WS_SOCK=${XRAY_WS_SOCK}
-XRAY_GRPC_SOCK=${XRAY_GRPC_SOCK}
-TROJAN_TLS_SOCK=${TROJAN_TLS_SOCK}
-TROJAN_WS_SOCK=${TROJAN_WS_SOCK}
-TROJAN_GRPC_SOCK=${TROJAN_GRPC_SOCK}
-SING_FRONT_SOCK=${SING_FRONT_SOCK}
-
-HY2_PORT=${HY2_PORT}
-TUIC_PORT=${TUIC_PORT}
-REALITY_ALT_PORT=${REALITY_ALT_PORT}
-
-# DB (WordPress)
-WP_DB_NAME=${WP_DB_NAME}
-WP_DB_USER=${WP_DB_USER}
-WP_DB_PASS=${WP_DB_PASS}
-
-CF_API_KEY=${CF_API_KEY}
-CF_API_TOKEN=${CF_API_TOKEN}
-CF_EMAIL=${CF_EMAIL}
-EOF
+  local key value
+  umask 077
+  {
+    printf '# Unified Stack saved configuration. Values are shell-escaped.\n'
+    printf '# Deployment mode: systemd|docker\n'
+    printf '# Domains (SNI)\n'
+    for key in STACK_TLS_MODE DEPLOY_MODE DEPLOYED_COMPONENTS CERT_DIR CERT_FULLCHAIN CERT_KEY PHP_FPM_SERVICE \
+      WP_DOMAIN XRAY_VLESS_DOMAIN XRAY_REALITY_DOMAIN XRAY_WS_DOMAIN XRAY_GRPC_DOMAIN \
+      TROJAN_DOMAIN TROJAN_WS_DOMAIN TROJAN_GRPC_DOMAIN SING_DOMAIN; do
+      printf -v value '%q' "${!key:-}"
+      printf '%s=%s\n' "$key" "$value"
+    done
+    printf '\n# Local backends\n'
+    for key in WP_HTTPS_UPSTREAM XRAY_VLESS_SOCK XRAY_REALITY_SOCK XRAY_WS_SOCK XRAY_GRPC_SOCK \
+      TROJAN_TLS_SOCK TROJAN_WS_SOCK TROJAN_GRPC_SOCK SING_FRONT_SOCK HY2_PORT TUIC_PORT REALITY_ALT_PORT; do
+      printf -v value '%q' "${!key:-}"
+      printf '%s=%s\n' "$key" "$value"
+    done
+    printf '\n# DB (WordPress)\n'
+    for key in WP_DB_NAME WP_DB_USER WP_DB_PASS; do
+      printf -v value '%q' "${!key:-}"
+      printf '%s=%s\n' "$key" "$value"
+    done
+    printf '\n# Cloudflare credentials\n'
+    for key in CF_API_KEY CF_API_TOKEN CF_EMAIL; do
+      printf -v value '%q' "${!key:-}"
+      printf '%s=%s\n' "$key" "$value"
+    done
+  } > "${STACK_ENV}"
   chmod 600 "${STACK_ENV}"
   green "配置已保存到 ${STACK_ENV}"
 }
 
 load_env_if_exists(){
-  [[ -f "${STACK_ENV}" ]] && source "${STACK_ENV}" || true
+  [[ -f "${STACK_ENV}" && ! -L "${STACK_ENV}" ]] || { warn "保存的配置不是普通文件；拒绝读取。"; return 1; }
+  local metadata owner mode
+  metadata="$(stat -c '%u %a' -- "${STACK_ENV}" 2>/dev/null)" || { warn "无法验证保存配置的权限；拒绝读取。"; return 1; }
+  read -r owner mode <<< "$metadata"
+  [[ "$owner" == 0 && "$mode" == 600 ]] || { warn "保存配置必须由 root 所有且权限为 600；拒绝读取。"; return 1; }
+  source "${STACK_ENV}"
 }
 
 # ---------- ACME Manager (integrated) ----------
@@ -2152,6 +2144,7 @@ cert_manager_menu(){
 
 status_view(){
   local repair_sing=0 config_ok=0
+  if [[ -f "$STACK_ENV" ]]; then load_env_if_exists || return 0; fi
   systemctl is-active nginx && echo "Nginx: active" || echo "Nginx: inactive"
   systemctl is-active xray && echo "Xray: active" || echo "Xray: inactive"
   systemctl is-active sing-box && echo "Sing-box: active" || { echo "Sing-box: inactive"; repair_sing=1; }
@@ -2163,7 +2156,7 @@ status_view(){
   if (( repair_sing && config_ok )); then
     read -r -p "配置校验通过。是否启动 sing-box 并验证？[y/N]: " repair_answer
     if [[ "$repair_answer" =~ ^[Yy]$ ]]; then
-      if systemctl start sing-box && systemctl is-active --quiet sing-box; then ok "sing-box 已启动并验证。"; else err "sing-box 启动失败；保留配置和当前状态，请人工检查 journalctl。"; fi
+      if systemctl start sing-box && systemctl is-active --quiet sing-box; then ok "sing-box 已启动并验证。"; else systemctl stop sing-box >/dev/null 2>&1 || true; err "sing-box 启动失败；已尝试停止本次启动的服务，保留配置，请人工检查 journalctl。"; fi
     else
       info "未改变服务状态。"
     fi
