@@ -17,7 +17,7 @@
 
 - 选择仅安装 WordPress，或完整安装并从已配置的软件源选择 sing-box、Mihomo；现有 V2Ray/Xray 配置保持不变。
 - Nginx 作为共享 HTTPS 入口，WordPress 使用同一域名和端口。选用已有 V2Ray/Xray 时，脚本检查其配置中存在仅绑定回环地址的 WebSocket 入站，再按该 path 添加 Nginx 转发；不修改原代理配置。sing-box/Mihomo 目前只提供可选软件包安装，不自动创建入站或开放公网端口。
-- MariaDB/MySQL 会检查 WordPress 推荐版本线（MariaDB 10.11、MySQL 8.4）；不满足时停止站点部署。PostgreSQL 选项通过固定的 PG4WP v3 上游标签创建本机数据库、生成独立账号，并写入 `wp-content/pg4wp` 与 `wp-content/db.php` 以接入 WordPress。该适配器上游只记录了 WordPress 6.5.3/6.4.3 测试，当前 WordPress 兼容性未验证，因此只适合测试或已自行验证的环境。
+- MariaDB/MySQL 会检查 WordPress 推荐版本线（MariaDB 10.11、MySQL 8.4）；不满足时停止站点部署。PostgreSQL 通过固定的 PG4WP v3 上游标签接入，并提供 WordPress 6.5.3、6.4.3（PG4WP 上游测试版本）及当前最新版三个选项。两个旧版需额外确认，仅建议隔离兼容性测试，不建议公网生产；当前最新版兼容性尚未获 PG4WP 上游验证。脚本会创建本机数据库和独立账号，并写入 `wp-content/pg4wp` 与 `wp-content/db.php`。
 - PHP 使用当前系统配置软件源提供的包，不固定旧 PHP 版本、不降级已装组件，也不静默添加第三方软件源；低于 PHP 8.3 时停止站点部署。旧版发行版仓库可能需要升级系统或配置可信的新源。
 - 安装拒绝覆盖同名站点目录和 Nginx 配置；数据库用户只允许 localhost。Nginx 配置通过 `nginx -t` 后才重载，检查菜单比较配置校验值。漂移配置只报告，不覆盖人工改动。
 - 兼容 APT、DNF/YUM、Zypper、APK，并在 systemd/OpenRC 间运行时检测。服务名、PHP-FPM socket 和软件包可用性仍需目标发行版验证。

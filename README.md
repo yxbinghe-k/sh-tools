@@ -238,3 +238,9 @@ logging/rotation, time synchronization, and SELinux/AppArmor. fail2ban appears
 only once as its own deployment entry. Which package or service is needed must
 be detected from the target's OS and existing configuration before any install
 or policy change.
+
+For PostgreSQL deployments, `wordpress.sh` offers WordPress 6.5.3 and 6.4.3
+(the versions PG4WP v3 lists as tested) plus the current WordPress release.
+The two historical versions require an extra confirmation and are intended only
+for isolated compatibility testing; use the current release for production,
+though PG4WP has not verified that version upstream.

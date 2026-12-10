@@ -66,7 +66,7 @@ find_fpm_socket() {
 }
 
 install_wordpress() {
-    local mode=$1 domain root dbtype proxy_items dbname dbuser dbpass fpm_unit socket web_user stage conf conf_dir tls_cert tls_key db_unit item proxy_location proxy_config proxy_data proxy_port proxy_path proxy_listen proxy_upstream
+    local mode=$1 domain root dbtype proxy_items dbname dbuser dbpass fpm_unit socket web_user stage conf conf_dir tls_cert tls_key db_unit item proxy_location proxy_config proxy_data proxy_port proxy_path proxy_listen proxy_upstream wp_version wp_url
     local -a selected_proxy=()
     proxy_items='' proxy_location='' proxy_config='' proxy_data='' proxy_port='' proxy_path='' proxy_listen='' proxy_upstream='' stage=''
     read -r -p '站点域名：' domain
@@ -76,9 +76,26 @@ install_wordpress() {
     read -r -p '选择数据库 [1-3]：' dbtype
     case "$dbtype" in
       1) dbtype=mariadb;; 2) dbtype=mysql;;
-      3) dbtype=postgres; say "$YELLOW" 'PostgreSQL 通过 PG4WP v3 社区适配层接入。上游只明确测试 WordPress 6.5.3/6.4.3；当前 WordPress 最新版未获其兼容保证，请仅用于测试/已验证环境。'; confirm '继续安装 PostgreSQL + PG4WP 实验性 WordPress？' || return 0;;
+      3)
+        dbtype=postgres
+        say "$YELLOW" 'PostgreSQL 通过 PG4WP v3 社区适配层接入。上游测试记录为 WordPress 6.5.3/6.4.3；当前最新版兼容性未验证。'
+        confirm '继续使用实验性的 PostgreSQL + PG4WP 接入？' || return 0
+        printf '\nWordPress 版本：1) 6.5.3（PG4WP 测试版本）  2) 6.4.3（PG4WP 测试版本）  3) 当前最新版（推荐）\n'
+        read -r -p '选择版本 [1-3]：' wp_version
+        case "$wp_version" in
+          1) wp_version=6.5.3; wp_url=https://wordpress.org/wordpress-6.5.3.tar.gz;;
+          2) wp_version=6.4.3; wp_url=https://wordpress.org/wordpress-6.4.3.tar.gz;;
+          3) wp_version=latest; wp_url=https://wordpress.org/latest.tar.gz;;
+          *) die '无效 WordPress 版本选项。';;
+        esac
+        if [[ "$wp_version" != latest ]]; then
+          say "$RED" "WordPress $wp_version 是旧版，安全更新已由后续分支版本提供；此选项仅建议隔离兼容性测试，不能直接用于公网生产。"
+          confirm "确认继续安装旧版 WordPress $wp_version？" || return 0
+        fi
+        ;;
       *) die '无效数据库选择。';;
     esac
+    [[ "$dbtype" == postgres ]] || { wp_version=latest; wp_url=https://wordpress.org/latest.tar.gz; }
     proxy_items=''
     if [[ "$mode" == full ]]; then
       printf '\n代理组件（可多选）：1)复用现有 V2Ray/Xray WebSocket 入站并共享 HTTPS 端口 2)安装 sing-box 3)安装 Mihomo\n'
@@ -169,7 +186,7 @@ SQL
     else install -o root -g root -m 600 /dev/null "$STATE_DIR/managed-sites"; fi
     stage=$(mktemp -d "$WEB_ROOT/.wordpress-stage.XXXXXX")
     trap '[[ -n "$stage" && -d "$stage" ]] && rm -rf -- "$stage"' EXIT
-    curl --fail --location --proto '=https' --tlsv1.2 --retry 3 -o "$stage/wp.tar.gz" https://wordpress.org/latest.tar.gz
+    curl --fail --location --proto '=https' --tlsv1.2 --retry 3 -o "$stage/wp.tar.gz" "$wp_url"
     tar -tzf "$stage/wp.tar.gz" >/dev/null || die 'WordPress 压缩包校验失败。'
     if tar -tzf "$stage/wp.tar.gz" | awk '/^\// || /(^|\/)\.\.(\/|$)/ { bad=1 } END { exit bad }'; then :; else die 'WordPress 压缩包包含不安全路径。'; fi
     tar -xzf "$stage/wp.tar.gz" -C "$stage"; [[ -f "$stage/wordpress/wp-config-sample.php" ]] || die 'WordPress 包结构异常。'
@@ -277,7 +294,7 @@ help_text() {
     cat <<'HELP'
 兼容包管理器：APT、DNF/YUM、Zypper、APK；服务管理器：systemd、OpenRC。
 PHP 使用当前配置软件源中的候选版本，不钉死旧版本、不降级、不静默添加第三方源；部署会拒绝低于 PHP 8.3、MariaDB 10.11 或 MySQL 8.4 的版本。
-MariaDB/MySQL 是原生支持数据库；PostgreSQL 通过固定 PG4WP v3 标签接入，但上游只声明测试过 WordPress 6.5.3/6.4.3，最新版兼容性未获保证，属于实验选项。
+MariaDB/MySQL 是原生支持数据库；PostgreSQL 通过 PG4WP v3 接入时可选上游测试过的 WordPress 6.5.3、6.4.3 或当前最新版。旧版仅建议隔离测试，不应直接用于公网生产；最新版兼容性尚未获上游验证。
 Nginx :443 是共享 HTTPS 入口设计；本版不会改写现有 V2Ray/Xray/sing-box 入站配置。Mihomo 不会配置成公网服务。
 脚本不会删除既有站点、数据库或代理配置。仅现有回环监听的 V2Ray/Xray WebSocket 可自动按路径接入 Nginx；新装 sing-box/Mihomo 不会自动生成公网入站。
 HELP
