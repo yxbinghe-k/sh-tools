@@ -1,19 +1,18 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-# Interactive fleet helper for the audit/PAM package set and journald policy.
+# Interactive fleet helper for approved packages and journald policy.
 readonly FIRST_HOST=100
 readonly LAST_HOST=170
 readonly NETWORK_PREFIX="10.100.10"
-readonly ALL_PACKAGES="auditd libaudit1 libaudit-common libauparse0 libpam-pwquality"
-readonly AUDIT_PACKAGES="auditd libaudit1 libaudit-common libauparse0"
-readonly PAM_PACKAGES="libpam-pwquality"
+readonly DEFAULT_PACKAGE_IDS="audit pam_quality"
+readonly ALL_PACKAGE_IDS="audit pam_quality neofetch tcpdump traceroute arping cron nmap netdiscover"
 readonly JOURNAL_SCRIPT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/journald-retention.sh"
 readonly SSH_CONNECT_TIMEOUT=6
 
 HOSTS=()
 readonly SSH_USER=root
-PACKAGE_ARGS="$ALL_PACKAGES"
+PACKAGE_IDS="$DEFAULT_PACKAGE_IDS"
 
 die() { printf 'ERROR: %s\n' "$*" >&2; }
 contains_host() {
@@ -95,18 +94,147 @@ select_targets() {
 }
 
 select_package_group() {
-    local choice
-    printf '\nPackage selection\n1) All audit and PAM packages\n2) auditd and audit libraries\n3) libpam-pwquality only\n0) Cancel\nSelect [current]: '
+    local choice token normalized="" id
+    printf '\nPackage selection (comma-separated numbers; 11 selects all)\n1) All audit and PAM packages\n2) auditd and audit libraries\n3) PAM password-quality module\n4) neofetch\n5) tcpdump\n6) traceroute\n7) arping\n8) cron\n9) nmap\n10) netdiscover\n11) All listed packages\n0) Cancel\nCurrent IDs: %s\nSelect: ' "$PACKAGE_IDS"
     IFS= read -r choice || return 1
-    case "$choice" in
-        1) PACKAGE_ARGS="$ALL_PACKAGES" ;;
-        2) PACKAGE_ARGS="$AUDIT_PACKAGES" ;;
-        3) PACKAGE_ARGS="$PAM_PACKAGES" ;;
-        '') ;;
-        0) return 1 ;;
-        *) die "Invalid package selection."; return 1 ;;
-    esac
-    printf 'Selected packages: %s\n' "$PACKAGE_ARGS"
+    if [[ -z "$choice" ]]; then printf 'Keeping current package selection.\n'; return 0; fi
+    [[ "$choice" != 0 ]] || return 1
+    choice=${choice//,/ }
+    for token in $choice; do
+        case "$token" in
+            1) normalized="audit pam_quality"; continue ;;
+            2) id=audit ;;
+            3) id=pam_quality ;;
+            4) id=neofetch ;;
+            5) id=tcpdump ;;
+            6) id=traceroute ;;
+            7) id=arping ;;
+            8) id=cron ;;
+            9) id=nmap ;;
+            10) id=netdiscover ;;
+            11) normalized="$ALL_PACKAGE_IDS"; break ;;
+            *) die "Invalid package selection: $token"; return 1 ;;
+        esac
+        case " $normalized " in *" $id "*) ;; *) normalized="${normalized:+$normalized }$id" ;; esac
+    done
+    [[ -n "$normalized" ]] || { die "No packages selected."; return 1; }
+    PACKAGE_IDS="$normalized"
+    printf 'Selected package groups: %s\n' "$PACKAGE_IDS"
+}
+
+package_remote_script() {
+    local action="$1" selected
+    selected=${PACKAGE_IDS// /$'\n'}
+    cat <<REMOTE
+set -eu
+selected_ids=$(printf '%q' "$selected")
+. /etc/os-release
+if command -v apt-get >/dev/null 2>&1; then manager=apt
+elif command -v dnf >/dev/null 2>&1; then manager=dnf
+elif command -v yum >/dev/null 2>&1; then manager=yum
+elif command -v zypper >/dev/null 2>&1; then manager=zypper
+elif command -v apk >/dev/null 2>&1; then manager=apk
+else echo 'No supported package manager found.' >&2; exit 40
+fi
+case "\$manager:\${ID:-}" in
+  apt:debian|apt:ubuntu|apt:linuxmint|apt:raspbian|dnf:*|yum:*|zypper:*|apk:alpine) ;;
+  *) echo "Unsupported package manager/distribution: \$manager / \${PRETTY_NAME:-\${ID:-unknown}}" >&2; exit 41 ;;
+esac
+packages=()
+needs_auditd=no
+needs_arping=no
+while IFS= read -r id; do
+  [[ -n "\$id" ]] || continue
+  case "\$id" in
+    audit)
+      needs_auditd=yes
+      case "\$manager" in
+        apt) packages+=(auditd libaudit1 libaudit-common libauparse0) ;;
+        dnf|yum|zypper) packages+=(audit audit-libs) ;;
+        apk) echo 'No validated Alpine mapping for audit package set.' >&2; exit 42 ;;
+      esac ;;
+    pam_quality)
+      case "\$manager" in
+        apt) packages+=(libpam-pwquality) ;;
+        dnf|yum) packages+=(libpwquality) ;;
+        zypper) packages+=(pam_pwquality) ;;
+        apk) echo 'No validated Alpine mapping for PAM password-quality package.' >&2; exit 43 ;;
+      esac ;;
+    neofetch) packages+=(neofetch) ;;
+    tcpdump) packages+=(tcpdump) ;;
+    traceroute) packages+=(traceroute) ;;
+    nmap) packages+=(nmap) ;;
+    netdiscover) packages+=(netdiscover) ;;
+    arping)
+      needs_arping=yes
+      case "\$manager" in apt) packages+=(iputils-arping) ;; *) packages+=(iputils) ;; esac ;;
+    cron)
+      case "\$manager" in
+        apt) packages+=(cron) ;;
+        dnf|yum) packages+=(cronie) ;;
+        zypper) packages+=(cron) ;;
+        apk) packages+=(dcron) ;;
+      esac ;;
+    *) echo "Unknown package catalog ID: \$id" >&2; exit 44 ;;
+  esac
+done <<< "\$selected_ids"
+if ((\${#packages[@]} == 0)); then echo 'No mapped packages.' >&2; exit 45; fi
+printf 'Resolved package list (%s):\\n' "\$manager"
+printf '  %s\\n' "\${packages[@]}"
+REMOTE
+    if [[ "$action" == preview ]]; then
+        cat <<'REMOTE'
+case "$manager" in
+  apt) apt-get -s install "${packages[@]}" ;;
+  dnf) dnf --assumeno install "${packages[@]}" ;;
+  yum) yum --assumeno install "${packages[@]}" ;;
+  zypper) zypper --non-interactive install --dry-run "${packages[@]}" ;;
+  apk) apk add --simulate "${packages[@]}" ;;
+esac
+REMOTE
+    else
+        cat <<'REMOTE'
+case "$manager" in
+  apt) DEBIAN_FRONTEND=noninteractive apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y "${packages[@]}" ;;
+  dnf) dnf install -y "${packages[@]}" ;;
+  yum) yum install -y "${packages[@]}" ;;
+  zypper) zypper --non-interactive refresh && zypper --non-interactive install "${packages[@]}" ;;
+  apk) apk update && apk add "${packages[@]}" ;;
+esac
+if [[ "$needs_arping" == yes ]] && ! command -v arping >/dev/null 2>&1; then
+  echo 'Install completed, but arping binary was not found; verify package contents.' >&2; exit 46
+fi
+if [[ "$needs_auditd" == yes ]]; then
+  if [[ -d /run/systemd/system ]] && command -v systemctl >/dev/null 2>&1; then
+    systemctl enable --now auditd
+    systemctl is-active auditd
+    systemctl is-enabled auditd
+  elif command -v rc-service >/dev/null 2>&1 && command -v rc-update >/dev/null 2>&1; then
+    rc-update add auditd default
+    rc-service auditd start
+    rc-service auditd status
+  elif command -v service >/dev/null 2>&1; then
+    if command -v chkconfig >/dev/null 2>&1; then chkconfig auditd on
+    elif command -v update-rc.d >/dev/null 2>&1; then update-rc.d auditd defaults
+    else echo 'No SysV enable helper found for auditd.' >&2; exit 47; fi
+    service auditd start
+    service auditd status
+  else echo 'No supported service manager found for auditd.' >&2; exit 48
+  fi
+fi
+printf 'Installed package verification (%s):\n' "$manager"
+case "$manager" in
+  apt) dpkg-query -W -f='${binary:Package}\t${Version}\n' "${packages[@]}" ;;
+  dnf|yum|zypper) rpm -q "${packages[@]}" ;;
+  apk) for package in "${packages[@]}"; do apk info -e "$package"; done ;;
+esac
+for binary in neofetch tcpdump traceroute nmap netdiscover; do
+  if printf '%s\n' "$selected_ids" | grep -qx "$binary"; then
+    command -v "$binary" >/dev/null 2>&1 || { echo "Expected binary missing after install: $binary" >&2; exit 49; }
+  fi
+done
+REMOTE
+    fi
 }
 
 network_check() {
@@ -137,7 +265,7 @@ status_check() {
     local last success=0 failed=0
     for last in "${HOSTS[@]}"; do
         printf '\n===== %s =====\n' "$(host_ip "$last")"
-        if ssh_run "$last" 'printf "OS: "; . /etc/os-release 2>/dev/null; printf "%s\n" "${PRETTY_NAME:-unknown}"; printf "Packages:\n"; dpkg-query -W auditd libaudit1 libaudit-common libauparse0 libpam-pwquality 2>&1 || true; printf "Services:\n"; if command -v systemctl >/dev/null 2>&1; then for unit in auditd systemd-journald; do printf "%s: " "$unit"; systemctl is-active "$unit" 2>&1 || true; done; printf "Audit enabled: "; systemctl is-enabled auditd 2>&1 || true; elif command -v rc-service >/dev/null 2>&1; then rc-service auditd status 2>&1 || true; else service auditd status 2>&1 || true; fi; printf "Journal policy:\n"; if command -v systemd-analyze >/dev/null 2>&1; then systemd-analyze cat-config systemd/journald.conf 2>/dev/null | grep -E "^(SystemMaxUse|MaxRetentionSec)=" || true; fi; if command -v journalctl >/dev/null 2>&1; then journalctl --disk-usage 2>&1; fi; df -h / | tail -1'; then
+        if ssh_run "$last" 'printf "OS: "; . /etc/os-release 2>/dev/null; printf "%s\n" "${PRETTY_NAME:-unknown}"; printf "Packages:\n"; if command -v dpkg-query >/dev/null 2>&1; then dpkg-query -W auditd libaudit1 libaudit-common libauparse0 libpam-pwquality neofetch tcpdump traceroute iputils-arping cron 2>&1 || true; elif command -v rpm >/dev/null 2>&1; then rpm -q audit audit-libs libpwquality neofetch tcpdump traceroute iputils cronie 2>&1 || true; elif command -v apk >/dev/null 2>&1; then apk info -v audit audit-libs libpwquality neofetch tcpdump traceroute iputils dcron 2>&1 || true; else echo "No package query tool found."; fi; printf "Services:\n"; if command -v systemctl >/dev/null 2>&1; then for unit in auditd systemd-journald; do printf "%s: " "$unit"; systemctl is-active "$unit" 2>&1 || true; done; printf "Audit enabled: "; systemctl is-enabled auditd 2>&1 || true; elif command -v rc-service >/dev/null 2>&1; then rc-service auditd status 2>&1 || true; else service auditd status 2>&1 || true; fi; printf "Journal policy:\n"; if command -v systemd-analyze >/dev/null 2>&1; then systemd-analyze cat-config systemd/journald.conf 2>/dev/null | grep -E "^(SystemMaxUse|MaxRetentionSec)=" || true; fi; if command -v journalctl >/dev/null 2>&1; then journalctl --disk-usage 2>&1; fi; df -h / | tail -1'; then
             success=$((success+1))
         else
             printf 'SSH failed or host is unavailable.\n'
@@ -149,10 +277,11 @@ status_check() {
 
 preview_packages() {
     require_tools || return 1
-    local last success=0 failed=0
+    local last success=0 failed=0 remote_command
     for last in "${HOSTS[@]}"; do
         printf '\n===== %s package preview =====\n' "$(host_ip "$last")"
-        if ssh_run "$last" "set -eu; . /etc/os-release; case \"\${ID:-}\" in ubuntu|debian) ;; *) echo \"Unsupported OS for this package set: \${PRETTY_NAME:-unknown}\"; exit 40;; esac; export DEBIAN_FRONTEND=noninteractive; apt-get -s install --allow-change-held-packages ${PACKAGE_ARGS}"; then
+        remote_command=$(package_remote_script preview)
+        if ssh_run "$last" 'bash -s' <<<"$remote_command"; then
             success=$((success+1))
         else
             failed=$((failed+1))
@@ -171,47 +300,12 @@ confirm() {
 install_packages() {
     require_tools || return 1
     local last success=0 failed=0 remote_command
-    printf 'Packages selected: %s\n' "$PACKAGE_ARGS"
+    printf 'Package groups selected: %s\n' "$PACKAGE_IDS"
     confirm INSTALL || { printf 'Cancelled.\n'; return 0; }
     for last in "${HOSTS[@]}"; do
         printf '\n===== %s install =====\n' "$(host_ip "$last")"
-        remote_command=$(cat <<REMOTE
-set -eu
-. /etc/os-release
-case "\${ID:-}" in ubuntu|debian) ;; *) echo "Unsupported OS for this package set: \${PRETTY_NAME:-unknown}"; exit 40;; esac
-export DEBIAN_FRONTEND=noninteractive
-apt-get update
-apt-get install -y --allow-change-held-packages ${PACKAGE_ARGS}
-if [[ '${PACKAGE_ARGS}' == *auditd* ]]; then
-    if [[ -d /run/systemd/system ]] && command -v systemctl >/dev/null 2>&1; then
-        systemctl enable --now auditd
-    elif command -v rc-service >/dev/null 2>&1 && command -v rc-update >/dev/null 2>&1; then
-        rc-update add auditd default
-        rc-service auditd start
-    elif command -v service >/dev/null 2>&1; then
-        command -v update-rc.d >/dev/null 2>&1 || { echo "SysV startup helper update-rc.d is unavailable." >&2; exit 42; }
-        update-rc.d auditd defaults
-        service auditd start
-    else
-        echo "No supported service manager found for auditd." >&2
-        exit 41
-    fi
-fi
-dpkg-query -W ${PACKAGE_ARGS}
-if [[ '${PACKAGE_ARGS}' == *auditd* ]]; then
-    if [[ -d /run/systemd/system ]] && command -v systemctl >/dev/null 2>&1; then
-        systemctl is-active auditd
-        systemctl is-enabled auditd
-    elif command -v rc-service >/dev/null 2>&1; then
-        rc-service auditd status
-        rc-update show default | grep -q auditd
-    else
-        service auditd status
-    fi
-fi
-REMOTE
-)
-        if ssh_run "$last" "$remote_command"; then
+        remote_command=$(package_remote_script install)
+        if ssh_run "$last" 'bash -s' <<<"$remote_command"; then
             success=$((success+1))
         else
             printf 'Install failed or host is unavailable; see output above.\n'
@@ -253,8 +347,8 @@ Host operations menu
 1) Select targets
 2) Check network route, ICMP, and SSH; assess safe self-heal (no blind network changes)
 3) Check packages, services, journald policy, and disk usage
-4) Select package set and preview installation
-5) Select package set, install, and enable auditd when included
+4) Select packages and preview installation (APT/DNF/YUM/Zypper/APK)
+5) Select packages, install, and enable auditd when included
 6) Preview journald retention policy
 7) Apply journald retention policy (4G / 90 days)
 0) Exit
@@ -270,7 +364,7 @@ require_tools || exit 1
 while true; do
     printf '\nCurrent SSH user: %s\n' "$SSH_USER"
     if ((${#HOSTS[@]})); then printf 'Selected hosts (%s): ' "${#HOSTS[@]}"; printf '%s ' "${HOSTS[@]}"; printf '\n'; else printf 'No targets selected.\n'; fi
-    printf 'Selected packages: %s\n' "$PACKAGE_ARGS"
+    printf 'Selected package groups: %s\n' "$PACKAGE_IDS"
     show_menu
     printf 'Select an option: '
     IFS= read -r option || exit 0

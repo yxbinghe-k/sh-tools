@@ -8,13 +8,28 @@ MOCK="$TMP/bin"
 mkdir -p "$MOCK"
 
 fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
-assert_contains() { grep -Fq -- "$2" "$1" || fail "Expected '$2' in $1"; }
+assert_contains() { grep -Fq -- "$2" "$1" || { cat "$1" >&2; fail "Expected '$2' in $1"; }; }
 assert_not_contains() { ! grep -Fq -- "$2" "$1" || fail "Unexpected '$2' in $1"; }
 
 cat >"$MOCK/ssh" <<'MOCKSSH'
 #!/usr/bin/env bash
 printf '%s\n' "$*" >>"$MOCK_LOG"
 cmd="${*: -1}"
+if [[ "$cmd" == 'bash -s' ]]; then
+  script=$(cat)
+  script=${script//. \/etc\/os-release/ID=${MOCK_OS:-ubuntu}; PRETTY_NAME=${MOCK_OS:-ubuntu}}
+  script=$(printf '%s\n' "$script" | sed 's|\[\[ -d /run/systemd/system \]\]|[[ "${MOCK_SERVICE_MODE:-systemd}" == systemd ]]|' | sed '/^if command -v apt-get/,/^fi$/c\\manager=${MOCK_MANAGER:-apt}')
+  function command() {
+    if [[ "${1:-}" == -v && "${2:-}" =~ ^(apt-get|dnf|yum|zypper|apk)$ ]]; then
+      [[ "${2}" == "${MOCK_MANAGER:-apt}" ]]
+      return
+    fi
+    builtin command "$@"
+  }
+  export -f command
+  bash <<<"$script"
+  exit $?
+fi
 if [[ "$cmd" == *"/etc/os-release"* ]]; then
   cmd=${cmd//. \/etc\/os-release/ID=${MOCK_OS:-ubuntu}; PRETTY_NAME=${MOCK_OS:-ubuntu}}
   cmd=${cmd//\/run\/systemd\/system/$MOCK_SYSTEMD_DIR}
@@ -45,6 +60,20 @@ cat >"$MOCK/dpkg-query" <<'MOCKDPKG'
 #!/usr/bin/env bash
 printf 'pkg\t1.0\n'
 MOCKDPKG
+for tool in dnf yum zypper apk rpm; do
+  cat >"$MOCK/$tool" <<MOCKPKG
+#!/usr/bin/env bash
+printf '$tool %s\\n' "\$*" >>"\$MOCK_APT_LOG"
+MOCKPKG
+done
+cat >"$MOCK/rpm" <<'MOCKRPM'
+#!/usr/bin/env bash
+printf 'rpm %s\n' "$*"
+MOCKRPM
+cat >"$MOCK/apk" <<'MOCKAPK'
+#!/usr/bin/env bash
+printf 'apk %s\n' "$*" >>"$MOCK_APT_LOG"
+MOCKAPK
 cat >"$MOCK/systemctl" <<'MOCKSYSTEMCTL'
 #!/usr/bin/env bash
 printf 'systemctl %s\n' "$*" >>"$MOCK_LOG"
@@ -89,26 +118,43 @@ assert_contains "$TMP/network" 'no gateway or interface is configured'
 # APT preview and supported OS gate.
 printf '1\n4\n155\n4\n3\n0\n' | bash "$ROOT/host-ops-menu.sh" >"$TMP/preview" 2>&1
 assert_contains "$TMP/preview" 'libpam-pwquality'
-assert_contains "$MOCK_LOG" 'apt-get -s install --allow-change-held-packages libpam-pwquality'
+assert_contains "$MOCK_APT_LOG" 'apt-get -s install libpam-pwquality'
 : >"$MOCK_APT_LOG"
 export MOCK_OS=debian
 printf '1\n4\n155\n4\n3\n0\n' | bash "$ROOT/host-ops-menu.sh" >"$TMP/debian" 2>&1
-assert_contains "$MOCK_APT_LOG" 'apt-get -s install --allow-change-held-packages libpam-pwquality'
+assert_contains "$MOCK_APT_LOG" 'apt-get -s install libpam-pwquality'
 : >"$MOCK_LOG"
 : >"$MOCK_APT_LOG"
 export MOCK_OS=fedora
 printf '1\n4\n155\n4\n2\n0\n' | bash "$ROOT/host-ops-menu.sh" >"$TMP/os" 2>&1
-assert_contains "$TMP/os" 'Unsupported OS'
+assert_contains "$TMP/os" 'Unsupported package manager/distribution'
 assert_not_contains "$MOCK_APT_LOG" 'apt-get -s'
 export MOCK_OS=ubuntu
 
 # Auditd installation branches for systemd, OpenRC, and SysV.
 for manager in systemd openrc sysv; do
   : >"$MOCK_LOG"
+  export MOCK_SERVICE_MODE="$manager"
   case "$manager" in
     systemd) mkdir -p "$MOCK_SYSTEMD_DIR" ;;
-    openrc) rm -rf "$MOCK_SYSTEMD_DIR"; for t in rc-service rc-update; do printf '#!/usr/bin/env bash\nprintf "%s %s\\n" "${0##*/}" "$*" >>"$MOCK_LOG"\n' >"$MOCK/$t"; chmod +x "$MOCK/$t"; done ;;
-    sysv) rm -rf "$MOCK_SYSTEMD_DIR" "$MOCK/rc-service" "$MOCK/rc-update"; for t in service update-rc.d; do printf '#!/usr/bin/env bash\nprintf "%s %s\\n" "${0##*/}" "$*" >>"$MOCK_LOG"\n' >"$MOCK/$t"; chmod +x "$MOCK/$t"; done ;;
+    openrc)
+      rm -rf "$MOCK_SYSTEMD_DIR"
+      for t in rc-service rc-update; do
+        cat >"$MOCK/$t" <<'MOCKSERVICE'
+#!/usr/bin/env bash
+printf '%s %s\n' "${0##*/}" "$*" >>"$MOCK_LOG"
+MOCKSERVICE
+        chmod +x "$MOCK/$t"
+      done ;;
+    sysv)
+      rm -rf "$MOCK_SYSTEMD_DIR" "$MOCK/rc-service" "$MOCK/rc-update"
+      for t in service update-rc.d; do
+        cat >"$MOCK/$t" <<'MOCKSERVICE'
+#!/usr/bin/env bash
+printf '%s %s\n' "${0##*/}" "$*" >>"$MOCK_LOG"
+MOCKSERVICE
+        chmod +x "$MOCK/$t"
+      done ;;
   esac
   printf '1\n4\n155\n5\n2\nINSTALL\n0\n' | bash "$ROOT/host-ops-menu.sh" >"$TMP/out-$manager" 2>&1
   assert_contains "$MOCK_APT_LOG" 'apt-get update'
@@ -118,6 +164,39 @@ for manager in systemd openrc sysv; do
     sysv) assert_contains "$MOCK_LOG" 'update-rc.d auditd defaults'; assert_contains "$MOCK_LOG" 'service auditd start' ;;
   esac
 done
+
+# Package-name compatibility simulations. These execute only mocked package
+# managers and never contact a host or repository.
+for backend in apt dnf yum zypper apk; do
+  : >"$MOCK_APT_LOG"
+  export MOCK_MANAGER="$backend"
+  case "$backend" in apk) export MOCK_OS=alpine ;; *) export MOCK_OS=ubuntu ;; esac
+  printf '1\n4\n155\n4\n9,10\n0\n' | bash "$ROOT/host-ops-menu.sh" >"$TMP/backend-$backend" 2>&1
+  assert_contains "$TMP/backend-$backend" 'Resolved package list'
+  case "$backend" in
+    apt) assert_contains "$MOCK_APT_LOG" 'apt-get -s install nmap netdiscover' ;;
+    dnf) assert_contains "$MOCK_APT_LOG" 'dnf --assumeno install nmap netdiscover' ;;
+    yum) assert_contains "$MOCK_APT_LOG" 'yum --assumeno install nmap netdiscover' ;;
+    zypper) assert_contains "$MOCK_APT_LOG" 'zypper --non-interactive install --dry-run nmap netdiscover' ;;
+    apk) assert_contains "$MOCK_APT_LOG" 'apk add --simulate nmap netdiscover' ;;
+  esac
+  if [[ "$backend" != apk ]]; then
+    : >"$MOCK_APT_LOG"
+    printf '1\n4\n155\n4\n2,3\n0\n' | bash "$ROOT/host-ops-menu.sh" >"$TMP/audit-pam-$backend" 2>&1
+    case "$backend" in
+      apt) assert_contains "$MOCK_APT_LOG" 'apt-get -s install auditd libaudit1 libaudit-common libauparse0 libpam-pwquality' ;;
+      dnf) assert_contains "$MOCK_APT_LOG" 'dnf --assumeno install audit audit-libs libpwquality' ;;
+      yum) assert_contains "$MOCK_APT_LOG" 'yum --assumeno install audit audit-libs libpwquality' ;;
+      zypper) assert_contains "$MOCK_APT_LOG" 'zypper --non-interactive install --dry-run audit audit-libs pam_pwquality' ;;
+    esac
+  fi
+done
+export MOCK_MANAGER=apk MOCK_OS=alpine
+: >"$MOCK_APT_LOG"
+printf '1\n4\n155\n4\n3\n0\n' | bash "$ROOT/host-ops-menu.sh" >"$TMP/pam-alpine" 2>&1
+assert_contains "$TMP/pam-alpine" 'No validated Alpine mapping'
+assert_not_contains "$MOCK_APT_LOG" 'apk update'
+export MOCK_MANAGER=apt MOCK_OS=ubuntu
 
 # Journald preview must not restart; apply verifies and preserves the old file on failure.
 MOCK_JOURNAL_ROOT="$TMP/remote"
