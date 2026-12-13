@@ -1,0 +1,6 @@
+--- a/kexsm2.c
++++ b/kexsm2.c
+@@ -587,1 +587,1 @@
+-	if (!EC_POINT_is_on_curve(group, Rp, ctx))
++	if (EC_POINT_is_on_curve(group, Rp, ctx) != 1)
+ 		goto err;

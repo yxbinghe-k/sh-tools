@@ -26,12 +26,21 @@ The compatibility delta is kept separate from the upstream patch so its
 behavior and provenance stay visible. Do not replace either file with an
 unreviewed newer version.
 
+`gmputty` is a normal client application, not a daemon. Install its GUI app
+on desktop systems; the command-line tools can be offered separately for
+headless systems.
+
 The upstream `Add opt-in SM2/SM3/SM4 support` patch is an additive feature
 patch, not a GM-only mode switch: its new algorithms are registered but are
 not added to OpenSSH's default proposals. Ordinary OpenSSH peers can continue
 to negotiate standard algorithms. The separate KAP UID delta is the
 gmputty-specific interoperability adjustment; it is not what preserves
 ordinary SSH compatibility.
+
+The SMx patch is applied to the pinned OpenSSH 10.6p2 source tree before
+configuration and compilation. The menu verifies the source archive revision
+and patch hashes, then applies the upstream patch and the separately identified
+KAP compatibility delta.
 
 ## Build and test
 
@@ -41,9 +50,33 @@ Run the script without arguments:
 bash build.sh
 ```
 
-Use its menu to inspect dependencies, optionally install build packages,
-fetch and verify the pinned sources, build both programs, run their available
-unit tests, or run isolated loopback tests. The SMx test binds only to
+The interactive menu follows the requested six-part deployment outline and is
+bilingual (English/中文). The release bundle includes checksummed source
+archives for the pinned OpenSSH and GMPutty commits, so build and application
+installation can run without network access when the target already has its
+development dependencies. The dependency installer supports online APT,
+DNF/YUM, Zypper, and Pacman, and includes offline repositories for the exact
+Ubuntu 22.04 ARM64 and openEuler 24.03 x86_64 builds. Option 2.3 applies the
+bundled patch set to the pinned 10.6p2 source.
+Option 4 stages a separate systemd unit and switches from the detected native
+SSH service only after a configuration check, a saved state record, and
+interactive confirmation of an independent login. Option 5 restores the
+saved native service state. Neither option changes the SSH config, host keys,
+firewall, or port. Service switching refuses to run inside an SSH session
+because stopping sshd may terminate the installer; use a local or out-of-band
+console. It also refuses masked native units and runs the same rollback routine
+if the replacement listener check fails, including disabling and removing the
+temporary unit when recovery succeeds. It still requires end-to-end recovery
+verification on each target OS.
+
+This same-port switch is not seamless: the old daemon must release the
+listening port before the new daemon can bind it, so new connections may see a
+brief interruption, and stopping the old service may terminate existing
+sessions. This release verifies and rolls back the transition; it does not
+promise zero downtime. A true no-drop handover requires a separately engineered
+stable socket-activation or proxy front end and per-connection daemon lifecycle,
+which are outside this release.
+The SMx test binds only to
 `127.0.0.1`, uses temporary SM2 keys, tests public-key login, then forces rekey
 during a 1 MiB transfer and compares the received bytes. The standard SSH test
 checks stock-client to patched-server and patched-client to stock-server using
@@ -52,21 +85,44 @@ Neither test modifies firewall rules, routes, system SSH configuration, or
 system service units. Temporary servers and files are cleaned up on success,
 failure, or interruption.
 
-Supported dependency installers are APT, DNF/YUM, Zypper, and Pacman. Building
-is native to the current architecture; the kit does not cross-compile or
-install OpenSSH as the system SSH service. The build output stays under this
-directory's `build/` subdirectory.
+This is a locally buildable deployment kit, not a claim of GM/T 0129-2023
+conformance or a signed production release. See
+[UPGRADE-DEPLOYMENT.md](./UPGRADE-DEPLOYMENT.md) for release status and the
+requirements that remain before production deployment.
+
+The source review found that the current patch set implements opt-in SMx
+algorithms inside ordinary OpenSSH transport and a gmputty-specific KAP
+profile; it does not implement the GM/T 0129-2023 wire protocol. See
+[PATCH-REVIEW.md](./PATCH-REVIEW.md) for findings and the required redesign.
+
+Online dependency installers are APT, DNF/YUM, Zypper, and Pacman. Offline
+dependency repositories are bundled for Ubuntu 22.04 ARM64 (157 package files,
+about 124 MB download size) and openEuler 24.03 x86_64 (426 RPMs, about 254 MB).
+The installer accepts those exact OS/version/architecture combinations only,
+checks every bundled file, disables external repositories for local install,
+shows the package plan, refuses removals, and asks before applying it. The
+Ubuntu closure was acquired in download-only mode; package acquisition made no
+installation changes. Native compilation uses the host architecture; the kit
+does not cross-compile.
+OpenSSH is staged in this directory's `build/` subdirectory and can then be
+activated as a side-by-side systemd service through option 4. Keep the release
+directory in a root-owned, non-writable location if using the service switch.
 
 ## Validation recorded for this revision
 
 OpenSSH portable 10.6p2 was subsequently validated on both requested devices:
 Ubuntu 22.04 ARM64 at `192.168.100.231` and openEuler 24.03 x86_64 at
-`192.168.100.253`. The pinned source and both patches passed checks; builds,
+`192.168.100.253`. The pinned source and original interoperability patches passed checks; builds,
 486 OpenSSH KEX tests, 96 gmputty tests, and isolated SM2 loopback tests passed
 on each host. Standard SSH client/server interoperability also passed in both
 directions on each host. See
-[DEVICE-VALIDATION-10.6P2.md](./DEVICE-VALIDATION-10.6P2.md).
+[DEVICE-VALIDATION-10.6P2.md](./dist/DEVICE-VALIDATION-10.6P2.md).
 The historical 10.6p1 device records below are retained separately.
+
+The reviewed peer-point hardening patch was added after those device tests.
+It was compiled in the isolated local validation tree and the OpenSSH KEX
+unit suite passed again (486 tests). The devices have not yet been retested
+with this hardening patch.
 
 Tested in the isolated Kali Linux 2026.3 x86_64 environment with GCC 16.2.0,
 OpenSSL 3.6.4, and CMake 4.3.4:
@@ -113,11 +169,11 @@ snapshots are retained beside this README for deployment planning. Ubuntu 231's
 before/after APT policies, package status, and captured test logs are in
 [`231-logs-20261213/`](./231-logs-20261213/).
 
-The reproducible menu, patches, install instructions, validation reports, and
-retained policy/test evidence are bundled in
-[`dist/openssh-gmt0129-build-kit-10.6p2-20261213.tar.gz`](./dist/openssh-gmt0129-build-kit-10.6p2-20261213.tar.gz).
-Verify it with the neighboring `.sha256` file before transferring it. The
-earlier unversioned archive remains the historical 10.6p1 kit.
+The reproducible menu, patches, install instructions, patch review, production
+deployment status, validation reports, and retained policy/test evidence are bundled in
+the 10.6p2 build kit. GitHub stores the kit as five parts under `dist/`; follow
+[`dist/TRANSFER.md`](./dist/TRANSFER.md) to reassemble and verify the archive.
+The earlier unversioned archive remains the historical 10.6p1 kit.
 
 ## Source and licensing
 

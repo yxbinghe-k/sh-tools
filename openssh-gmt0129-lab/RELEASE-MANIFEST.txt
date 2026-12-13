@@ -1,0 +1,38 @@
+OpenSSH 10.6p2 SMx build and offline dependency kit
+Release date: 2026-12-13
+
+Pinned source revisions
+- OpenSSH portable V_10_6_P2: d449e662b6b8b8cb20e852d8084c269af1c5e8f1
+- GMPutty: c3c0d2d2da124c78d7d3d7cc07fd7c67b11da32e
+
+Source archive checksums are in sources/SHA256SUMS.
+Patch checksums:
+- openssh-shangmi.patch: 61234a017b276ce4d084275ddeaa32ae58af791aa42c89828f5575a2f39e0ae2
+- openssh-kap-point-check.patch: 47d177afd99502d74683f8a568a7e41a9de935e1aa2ea3633f671e35004c6064
+- gmputty-kap-compat.patch: 864000412f2e257c8825b03d16d21752bce5c86290e1bd6944b975a974e6c648
+
+Included
+- Checksummed source archives and source/patch verification in build.sh.
+- Bilingual interactive menu, build workflow, GMPutty client installation,
+  systemd side-by-side service activation, saved-state rollback, and logs.
+- Ubuntu 22.04 ARM64 local APT repository: 157 Debian package files, about
+  124 MB downloaded; package and repository index checksums are included.
+- openEuler 24.03 x86_64 local DNF repository: 426 signed RPMs, about 254 MB,
+  with DNF repository metadata and per-file checksums. RPM signature checks
+  remain enabled and all signatures verified with the openEuler reference key.
+- Offline installer strict-matches OS version and CPU architecture, displays
+  the local package plan, refuses removals, and asks before installation.
+- Review, installation, and device-validation records.
+
+Not included
+- Offline dependency repositories for operating systems or CPU architectures
+  other than the two listed above. Option 1.2 can install online after plan
+  review, or matching vendor media can be used.
+- Prebuilt multi-architecture binaries. Builds are native to the host.
+- GM/T 0129-2023 conformance certification or independent cryptographic audit.
+
+APT and DNF local-repository simulations passed without installing packages.
+All bundled openEuler RPM signatures were verified on the authorized openEuler
+test host. No service switch was run. The same-port transition can briefly
+interrupt new connections and may end existing sessions; it is not a seamless
+handover. See UPGRADE-DEPLOYMENT.md for release limits.
