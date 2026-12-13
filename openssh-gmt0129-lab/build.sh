@@ -319,6 +319,22 @@ install_dependencies() {
                 printf 'APT plan would remove packages; refusing to apply it. Review: %s\n' "$apt_plan" >&2
                 return 1
             fi
+            # APT's summary may say "0 upgraded, 0 newly installed" while
+            # the package database contains many unrelated held packages.
+            # Do not run a write transaction or hold-restoration logic when
+            # the resolver produced no package actions at all.
+            if ! grep -qE '^(Inst|Remv|Conf) ' "$apt_plan"; then
+                printf 'APT plan contains no package actions; skipping the install transaction and hold changes.\n'
+                : >"$LOG_DIR/apt-install.log"
+                cp "$LOG_DIR/apt-holds-before-install.txt" "$LOG_DIR/apt-holds-after-install.txt"
+                apt-cache policy "${apt_policy_packages[@]}" \
+                    >"$LOG_DIR/apt-cache-policy-after-install.log" 2>&1 || {
+                    printf 'Could not capture post-check APT policy; dependencies were not changed.\n' >&2
+                    return 1
+                }
+                check_build_prerequisites
+                return $?
+            fi
             cat "$apt_plan"
             confirm 'Apply the displayed APT dependency and upgrade plan?' || return 0
             plan_rc=0
@@ -527,6 +543,7 @@ clone_or_verify() {
 }
 
 build_sources() {
+    local ssh_version sshd_version
     if [[ -x "$PREFIX/sbin/sshd" && -x "$PUTTY_DIR/build/plink" && -x "$PUTTY_DIR/build/puttygen" ]]; then
         printf 'Build outputs already exist under %s. Rebuilding requires removing that build directory manually.\n' "$WORK_DIR"
         return 1
@@ -564,6 +581,20 @@ build_sources() {
             tail -n 60 "$LOG_DIR/gmputty-build.log" >&2
             return 1
         }
+    ssh_version=$("$PREFIX/bin/ssh" -V 2>&1) || {
+        printf 'The staged OpenSSH client could not run; see %s/openssh-build-install.log.\n' "$LOG_DIR" >&2
+        return 1
+    }
+    sshd_version=$("$PREFIX/sbin/sshd" -V 2>&1) || {
+        printf 'The staged OpenSSH server could not run; see %s/openssh-build-install.log.\n' "$LOG_DIR" >&2
+        return 1
+    }
+    [[ "$ssh_version" == *OpenSSH_10.6p2* && "$sshd_version" == *OpenSSH_10.6p2* ]] || {
+        printf 'Staged version check failed. ssh: %s; sshd: %s\n' "$ssh_version" "$sshd_version" >&2
+        return 1
+    }
+    printf 'PASS: staged ssh and sshd both report OpenSSH 10.6p2. / 已验证暂存的 ssh 与 sshd 均为 OpenSSH 10.6p2。\n'
+    printf 'System PATH and native sshd are unchanged; option 4 switches only the SSH daemon. / 系统 PATH 与原 sshd 未更改；选项 4 才切换 SSH 服务端。\n'
     printf 'Build complete. OpenSSH prefix: %s\n' "$PREFIX"
     printf 'gmputty tools: %s/build/{plink,puttygen}; GUI: %s\n' \
         "$PUTTY_DIR" "$([[ -x "$PUTTY_DIR/build/puttyapp" ]] && printf '%s' "$PUTTY_DIR/build/puttyapp" || printf 'not built (GTK 3 unavailable)')"

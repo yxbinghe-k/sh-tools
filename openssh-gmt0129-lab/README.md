@@ -108,9 +108,13 @@ shows the package plan, refuses removals, and asks before applying it. The
 Ubuntu closure was acquired in download-only mode; package acquisition made no
 installation changes. Native compilation uses the host architecture; the kit
 does not cross-compile.
-OpenSSH is staged in this directory's `build/` subdirectory and can then be
-activated as a side-by-side systemd service through option 4. Keep the release
-directory in a root-owned, non-writable location if using the service switch.
+OpenSSH is staged in this directory's `build/` subdirectory. The build step
+checks that the staged `ssh` and `sshd` both report 10.6p2; use
+`build/openssh-prefix/bin/ssh -V` to inspect the staged client. It does not
+replace `/usr/bin/ssh`, so plain `ssh -V` continues to report the OS package.
+Option 4 separately activates the staged daemon as a side-by-side systemd
+service. Keep the release directory in a root-owned, non-writable location if
+using the service switch.
 
 ## Validation recorded for this revision
 
@@ -162,7 +166,9 @@ only within that transaction; it never clears holds globally and refuses any
 plan that removes packages. It captures the original hold list and restores any
 hold markers that APT changes during the approved package transaction. If APT
 cannot resolve the plan, it stops before installing anything and saves the
-output under `build/logs/`.
+output under `build/logs/`. When the resolver reports no package actions, the
+menu skips the write transaction and hold restoration entirely, then checks
+whether the build prerequisites are already available.
 
 The openEuler 24.03 LTS x86_64 validation on `192.168.100.253` is recorded in
 [DEVICE-VALIDATION-253.md](./DEVICE-VALIDATION-253.md), including its DNF policy

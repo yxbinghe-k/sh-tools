@@ -32,6 +32,10 @@ service's active/enabled state and listener. The service switch does not edit
 firewall rules, SSH configuration, or host keys. It has not been performed on
 either host; testing so far has used read-only checks and package-manager
 simulations. See [INSTALL.md](./INSTALL.md) for the interactive workflow.
+After option 2, inspect the staged client with `build/openssh-prefix/bin/ssh
+-V`; the script now checks both staged `ssh` and `sshd` for 10.6p2. Plain
+`ssh -V` reports the operating system's client because the build does not
+replace `/usr/bin/ssh`. Option 4 controls the server daemon separately.
 
 The archive contains checksummed offline dependency repositories for Ubuntu
 22.04 ARM64 (157 `.deb` files, about 124 MB downloaded) and openEuler 24.03
