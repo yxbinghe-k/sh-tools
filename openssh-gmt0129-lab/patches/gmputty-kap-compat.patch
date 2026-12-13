@@ -1,0 +1,77 @@
+--- a/kexsm2.c
++++ b/kexsm2.c
+@@ -343,63 +343,24 @@
+ }
+ 
+ /*
+- * Derive the SM2 KAP user identity from the SSH session.  During the
+- * initial key exchange the session ID has not been established yet (it is
+- * set from the exchange hash once the shared secret is known), so bind the
+- * identity to the KEXINIT exchange instead.  Both peers compute the same
+- * value: client version, server version, client KEXINIT and server KEXINIT,
+- * in that order.
++ * Use the fixed SM2 KAP identity used by the pinned gmputty revision. This
++ * compatibility choice is distinct from the transcript-derived identity in
++ * the upstream OpenSSH patch and must be assessed against GM/T 0129.
+  */
+-#define SM2_KAP_UID_LABEL	"SM2-KAP-UID"
+-#define SM2_KAP_UID_LEN		32
++#define SM2_KAP_UID_LEN		16
+ 
+ static int
+ sm2_kap_uid(u_char *uid, size_t uidlen, const struct kex *kex)
+ {
+-	EVP_MD_CTX *ctx = NULL;
+-	const struct sshbuf *ic, *is;
+-	u_char dgst[EVP_MAX_MD_SIZE];
+-	unsigned int dlen = 0;
+-	int ret = -1;
++	static const u_char gmputty_id[SM2_KAP_UID_LEN] = {
++		1, 2, 3, 4, 5, 6, 7, 8, 1, 2, 3, 4, 5, 6, 7, 8
++	};
+ 
+-	if (uid == NULL || uidlen == 0 || kex == NULL ||
+-	    kex->my == NULL || kex->peer == NULL)
++	(void)kex;
++	if (uid == NULL || uidlen != sizeof(gmputty_id))
+ 		return -1;
+-	if ((ctx = EVP_MD_CTX_new()) == NULL)
+-		return -1;
+-	if (!EVP_DigestInit(ctx, EVP_sm3()) ||
+-	    !EVP_DigestUpdate(ctx, SM2_KAP_UID_LABEL,
+-	    sizeof(SM2_KAP_UID_LABEL) - 1))
+-		goto out;
+-	if (kex->session_id != NULL && sshbuf_len(kex->session_id) != 0) {
+-		/* Rekey: both peers already share the initial session ID. */
+-		if (!EVP_DigestUpdate(ctx, sshbuf_ptr(kex->session_id),
+-		    sshbuf_len(kex->session_id)))
+-			goto out;
+-	} else {
+-		/*
+-		 * Initial KEX: session_id is still empty.  Bind to the
+-		 * KEXINIT exchange in a direction-independent order.
+-		 */
+-		ic = kex->server ? kex->peer : kex->my;
+-		is = kex->server ? kex->my : kex->peer;
+-		if (kex->client_version == NULL || kex->server_version == NULL ||
+-		    !EVP_DigestUpdate(ctx, sshbuf_ptr(kex->client_version),
+-		    sshbuf_len(kex->client_version)) ||
+-		    !EVP_DigestUpdate(ctx, sshbuf_ptr(kex->server_version),
+-		    sshbuf_len(kex->server_version)) ||
+-		    !EVP_DigestUpdate(ctx, sshbuf_ptr(ic), sshbuf_len(ic)) ||
+-		    !EVP_DigestUpdate(ctx, sshbuf_ptr(is), sshbuf_len(is)))
+-			goto out;
+-	}
+-	if (!EVP_DigestFinal(ctx, dgst, &dlen) || dlen < uidlen)
+-		goto out;
+-	memcpy(uid, dgst, uidlen);
+-	ret = 0;
+- out:
+-	explicit_bzero(dgst, sizeof(dgst));
+-	EVP_MD_CTX_free(ctx);
+-	return ret;
++	memcpy(uid, gmputty_id, sizeof(gmputty_id));
++	return 0;
+ }
+ 
+ int

@@ -1,0 +1,30 @@
+Last metadata expiration check: 0:06:25 ago on 2026年12月13日 星期日 15时39分23秒.
+Package gcc-12.3.1-38.oe2403.x86_64 is already installed.
+Package make-1:4.4.1-2.oe2403.x86_64 is already installed.
+Package autoconf-2.71-5.oe2403.noarch is already installed.
+Package automake-1.16.5-8.oe2403.noarch is already installed.
+Package libtool-2.4.7-3.oe2403.x86_64 is already installed.
+Package pkgconf-1.9.5-1.oe2403.x86_64 is already installed.
+Package openssl-devel-1:3.0.12-47.oe2403.x86_64 is already installed.
+Package zlib-devel-1.2.13-5.oe2403.x86_64 is already installed.
+Package python3-3.11.6-26.oe2403.x86_64 is already installed.
+Package git-2.43.0-11.oe2403.x86_64 is already installed.
+Package iproute-1:6.6.0-9.oe2403.x86_64 is already installed.
+Dependencies resolved.
+================================================================================
+ Package                Architecture Version                 Repository    Size
+================================================================================
+Installing:
+ cmake                  x86_64       3.27.9-7.oe2403         update        15 M
+Installing dependencies:
+ cmake-data             noarch       3.27.9-7.oe2403         update       1.9 M
+ cmake-rpm-macros       noarch       3.27.9-7.oe2403         update       9.7 k
+ jsoncpp                x86_64       1.9.5-5.oe2403          OS            91 k
+
+Transaction Summary
+================================================================================
+Install  4 Packages
+
+Total download size: 17 M
+Installed size: 53 M
+Operation aborted.

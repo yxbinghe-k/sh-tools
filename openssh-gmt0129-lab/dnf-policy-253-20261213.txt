@@ -1,0 +1,152 @@
+2026-12-13T15:42:16+08:00
+Dev253
+x86_64
+--- installed package set ---
+gcc-12.3.1-38.oe2403.x86_64
+gcc-c++-12.3.1-38.oe2403.x86_64
+make-4.4.1-2.oe2403.x86_64
+未安装软件包 cmake 
+autoconf-2.71-5.oe2403.noarch
+automake-1.16.5-8.oe2403.noarch
+libtool-2.4.7-3.oe2403.x86_64
+pkgconf-1.9.5-1.oe2403.x86_64
+openssl-devel-3.0.12-47.oe2403.x86_64
+zlib-devel-1.2.13-5.oe2403.x86_64
+python3-3.11.6-26.oe2403.x86_64
+git-2.43.0-11.oe2403.x86_64
+iproute-6.6.0-9.oe2403.x86_64
+--- DNF available versions ---
+Last metadata expiration check: 0:02:53 ago on 2026年12月13日 星期日 15时39分23秒.
+Installed Packages
+autoconf.noarch                   2.71-5.oe2403                    @anaconda    
+automake.noarch                   1.16.5-8.oe2403                  @anaconda    
+gcc.x86_64                        12.3.1-38.oe2403                 @update      
+gcc-c++.x86_64                    12.3.1-38.oe2403                 @update      
+git.x86_64                        2.43.0-11.oe2403                 @update      
+iproute.x86_64                    1:6.6.0-9.oe2403                 @update      
+libtool.x86_64                    2.4.7-3.oe2403                   @anaconda    
+make.x86_64                       1:4.4.1-2.oe2403                 @update      
+openssl-devel.x86_64              1:3.0.12-47.oe2403               @update      
+pkgconf.x86_64                    1.9.5-1.oe2403                   @anaconda    
+python3.x86_64                    3.11.6-26.oe2403                 @update      
+zlib-devel.x86_64                 1.2.13-5.oe2403                  @update      
+Available Packages
+autoconf.noarch                   2.71-5.oe2403                    OS           
+autoconf.noarch                   2.71-5.oe2403                    everything   
+autoconf.src                      2.71-5.oe2403                    source       
+automake.noarch                   1.16.5-8.oe2403                  OS           
+automake.noarch                   1.16.5-8.oe2403                  everything   
+automake.src                      1.16.5-8.oe2403                  source       
+cmake.src                         3.27.9-3.oe2403                  source       
+cmake.x86_64                      3.27.9-3.oe2403                  OS           
+cmake.x86_64                      3.27.9-3.oe2403                  everything   
+cmake.src                         3.27.9-7.oe2403                  update-source
+cmake.x86_64                      3.27.9-7.oe2403                  update       
+gcc.src                           12.3.1-30.oe2403                 source       
+gcc.x86_64                        12.3.1-30.oe2403                 OS           
+gcc.x86_64                        12.3.1-30.oe2403                 everything   
+gcc.src                           12.3.1-36.oe2403                 update-source
+gcc.x86_64                        12.3.1-36.oe2403                 update       
+gcc.src                           12.3.1-38.oe2403                 update-source
+gcc.x86_64                        12.3.1-38.oe2403                 update       
+gcc-c++.x86_64                    12.3.1-30.oe2403                 OS           
+gcc-c++.x86_64                    12.3.1-30.oe2403                 everything   
+gcc-c++.x86_64                    12.3.1-36.oe2403                 update       
+gcc-c++.x86_64                    12.3.1-38.oe2403                 update       
+git.src                           2.43.0-4.oe2403                  source       
+git.x86_64                        2.43.0-4.oe2403                  OS           
+git.x86_64                        2.43.0-4.oe2403                  everything   
+git.src                           2.43.0-6.oe2403                  update-source
+git.x86_64                        2.43.0-6.oe2403                  update       
+git.src                           2.43.0-9.oe2403                  update-source
+git.x86_64                        2.43.0-9.oe2403                  update       
+git.src                           2.43.0-11.oe2403                 update-source
+git.x86_64                        2.43.0-11.oe2403                 update       
+iproute.src                       1:6.6.0-3.oe2403                 source       
+iproute.x86_64                    1:6.6.0-3.oe2403                 OS           
+iproute.x86_64                    1:6.6.0-3.oe2403                 everything   
+iproute.src                       1:6.6.0-4.oe2403                 update-source
+iproute.x86_64                    1:6.6.0-4.oe2403                 update       
+iproute.src                       1:6.6.0-5.oe2403                 update-source
+iproute.x86_64                    1:6.6.0-5.oe2403                 update       
+iproute.src                       1:6.6.0-6.oe2403                 update-source
+iproute.x86_64                    1:6.6.0-6.oe2403                 update       
+iproute.src                       1:6.6.0-9.oe2403                 update-source
+iproute.x86_64                    1:6.6.0-9.oe2403                 update       
+libtool.src                       2.4.7-3.oe2403                   source       
+libtool.x86_64                    2.4.7-3.oe2403                   OS           
+libtool.x86_64                    2.4.7-3.oe2403                   everything   
+make.src                          1:4.4.1-1.oe2403                 source       
+make.x86_64                       1:4.4.1-1.oe2403                 OS           
+make.x86_64                       1:4.4.1-1.oe2403                 everything   
+make.src                          1:4.4.1-2.oe2403                 update-source
+make.x86_64                       1:4.4.1-2.oe2403                 update       
+openssl-devel.x86_64              1:3.0.12-5.oe2403                OS           
+openssl-devel.x86_64              1:3.0.12-5.oe2403                everything   
+openssl-devel.x86_64              1:3.0.12-6.oe2403                update       
+openssl-devel.x86_64              1:3.0.12-9.oe2403                update       
+openssl-devel.x86_64              1:3.0.12-10.oe2403               update       
+openssl-devel.x86_64              1:3.0.12-11.oe2403               update       
+openssl-devel.x86_64              1:3.0.12-12.oe2403               update       
+openssl-devel.x86_64              1:3.0.12-15.oe2403               update       
+openssl-devel.x86_64              1:3.0.12-22.oe2403               update       
+openssl-devel.x86_64              1:3.0.12-23.oe2403               update       
+openssl-devel.x86_64              1:3.0.12-24.oe2403               update       
+openssl-devel.x86_64              1:3.0.12-25.oe2403               update       
+openssl-devel.x86_64              1:3.0.12-47.oe2403               update       
+pkgconf.src                       1.9.5-1.oe2403                   source       
+pkgconf.x86_64                    1.9.5-1.oe2403                   OS           
+pkgconf.x86_64                    1.9.5-1.oe2403                   everything   
+pkgconf.x86_64                    1.9.5-1.oe2403                   debuginfo    
+python3.src                       3.11.6-2.oe2403                  source       
+python3.x86_64                    3.11.6-2.oe2403                  OS           
+python3.x86_64                    3.11.6-2.oe2403                  everything   
+python3.src                       3.11.6-4.oe2403                  update-source
+python3.x86_64                    3.11.6-4.oe2403                  update       
+python3.src                       3.11.6-5.oe2403                  update-source
+python3.x86_64                    3.11.6-5.oe2403                  update       
+python3.src                       3.11.6-6.oe2403                  update-source
+python3.x86_64                    3.11.6-6.oe2403                  update       
+python3.src                       3.11.6-7.oe2403                  update-source
+python3.x86_64                    3.11.6-7.oe2403                  update       
+python3.src                       3.11.6-8.oe2403                  update-source
+python3.x86_64                    3.11.6-8.oe2403                  update       
+python3.src                       3.11.6-10.oe2403                 update-source
+python3.x86_64                    3.11.6-10.oe2403                 update       
+python3.src                       3.11.6-11.oe2403                 update-source
+python3.x86_64                    3.11.6-11.oe2403                 update       
+python3.src                       3.11.6-14.oe2403                 update-source
+python3.x86_64                    3.11.6-14.oe2403                 update       
+python3.src                       3.11.6-15.oe2403                 update-source
+python3.x86_64                    3.11.6-15.oe2403                 update       
+python3.src                       3.11.6-16.oe2403                 update-source
+python3.x86_64                    3.11.6-16.oe2403                 update       
+python3.src                       3.11.6-18.oe2403                 update-source
+python3.x86_64                    3.11.6-18.oe2403                 update       
+python3.src                       3.11.6-20.oe2403                 update-source
+python3.x86_64                    3.11.6-20.oe2403                 update       
+python3.src                       3.11.6-21.oe2403                 update-source
+python3.x86_64                    3.11.6-21.oe2403                 update       
+python3.src                       3.11.6-23.oe2403                 update-source
+python3.x86_64                    3.11.6-23.oe2403                 update       
+python3.src                       3.11.6-24.oe2403                 update-source
+python3.x86_64                    3.11.6-24.oe2403                 update       
+python3.src                       3.11.6-25.oe2403                 update-source
+python3.x86_64                    3.11.6-25.oe2403                 update       
+python3.src                       3.11.6-26.oe2403                 update-source
+python3.x86_64                    3.11.6-26.oe2403                 update       
+zlib-devel.x86_64                 1.2.13-2.oe2403                  OS           
+zlib-devel.x86_64                 1.2.13-2.oe2403                  everything   
+zlib-devel.x86_64                 1.2.13-5.oe2403                  update       
+--- repo status ---
+repo id                                 repo name
+EPOL                                    EPOL
+EPOL-update                             EPOL-update
+OS                                      OS
+debuginfo                               debuginfo
+docker-ce-stable                        Docker CE Stable - x86_64
+everything                              everything
+packages-microsoft-com-prod             packages-microsoft-com-prod
+source                                  source
+update                                  update
+update-source                           update-source

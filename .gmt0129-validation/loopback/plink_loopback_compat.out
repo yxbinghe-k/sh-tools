@@ -1,0 +1,30 @@
+Looking up host "127.0.0.1" for SSH connection
+Connecting to 127.0.0.1 port 22222
+Connected to 127.0.0.1 (from 127.0.0.1:58809)
+We claim version: SSH-2.0-PuTTY_Release_0.85
+Remote version: SSH-2.0-OpenSSH_10.6
+Using SSH protocol version 2
+Enabling strict key exchange semantics
+Doing SM2 key exchange, using hash SM3
+Host key fingerprint is:
+sm2 256 SHA256:+6fR5INlOl8JUKZZfMydTLE83bqNnKrO0O9i69xYTAg
+Initialised SM4 CTR outbound encryption
+Initialised HMAC-SM3 outbound MAC algorithm
+Initialised SM4 CTR inbound encryption
+Initialised HMAC-SM3 inbound MAC algorithm
+Reading key file "/root/java_test/.gmt0129-validation/loopback/client_loopback.ppk"
+Using username "root".
+Offered public key
+Offer of public key accepted
+Authenticating with public key "root@wise"
+Sent public key signature
+Access granted
+Opening main session channel
+Remote debug message: /root/java_test/.gmt0129-validation/loopback/authorized_loopback_keys:1: key options: agent-forwarding port-forwarding pty user-rc x11-forwarding
+Remote debug message: /root/java_test/.gmt0129-validation/loopback/authorized_loopback_keys:1: key options: agent-forwarding port-forwarding pty user-rc x11-forwarding
+Opened main channel
+Started a shell/command
+debug1: permanently_set_uid: 0/0
+Session sent command exit status 0
+Main session channel closed
+All channels closed

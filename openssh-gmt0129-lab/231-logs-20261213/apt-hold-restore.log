@@ -1,0 +1,5 @@
+APT initially changed the hold selection on these 13 upgraded packages:
+gcc-11-base cpp-11 gcc-12-base libatomic1 libgcc-s1 libgfortran5 libgomp1 libstdc++6 libssl3 python3-minimal libpython3-stdlib python3 iproute2
+Restored each original hold with apt-mark hold after the approved transaction.
+Verified the 1,187 originally held installed package selections match the saved baseline.
+The 14-upgrade, 26-install transaction removed no packages.

@@ -1,0 +1,130 @@
+{
+  "device_defaults": {
+    "timezone": "Asia/Tokyo",
+    "initial_hostname_patterns": [
+      "teamhd"
+    ]
+  },
+  "software_catalog": [
+    {
+      "id": "neofetch",
+      "name": "neofetch",
+      "enabled": true,
+      "packages": {
+        "apt": "neofetch",
+        "dnf": "neofetch",
+        "yum": "neofetch",
+        "zypper": "neofetch",
+        "apk": "neofetch"
+      },
+      "binaries": {
+        "default": [
+          "neofetch"
+        ]
+      },
+      "uninstall_supported": true
+    },
+    {
+      "id": "tcpdump",
+      "name": "tcpdump",
+      "enabled": true,
+      "packages": {
+        "apt": "tcpdump",
+        "dnf": "tcpdump",
+        "yum": "tcpdump",
+        "zypper": "tcpdump",
+        "apk": "tcpdump"
+      },
+      "binaries": {
+        "default": [
+          "tcpdump"
+        ]
+      },
+      "uninstall_supported": true
+    },
+    {
+      "id": "traceroute",
+      "name": "traceroute",
+      "enabled": true,
+      "packages": {
+        "apt": "traceroute",
+        "dnf": "traceroute",
+        "yum": "traceroute",
+        "zypper": "traceroute",
+        "apk": "traceroute"
+      },
+      "binaries": {
+        "default": [
+          "traceroute"
+        ]
+      },
+      "uninstall_supported": true
+    },
+    {
+      "id": "arping",
+      "name": "arping",
+      "enabled": true,
+      "packages": {
+        "apt": "iputils-arping",
+        "dnf": "iputils",
+        "yum": "iputils",
+        "zypper": "iputils",
+        "apk": "iputils"
+      },
+      "binaries": {
+        "default": [
+          "arping"
+        ]
+      },
+      "uninstall_supported": true,
+      "uninstall_blocked_managers": [
+        "dnf",
+        "yum",
+        "zypper",
+        "apk"
+      ]
+    },
+    {
+      "id": "cron",
+      "name": "cron 定时任务服务",
+      "enabled": true,
+      "packages": {
+        "apt": "cron",
+        "dnf": "cronie",
+        "yum": "cronie",
+        "zypper": "cron",
+        "apk": "dcron"
+      },
+      "binaries": {
+        "apt": [
+          "crontab",
+          "cron"
+        ],
+        "dnf": [
+          "crontab",
+          "crond"
+        ],
+        "yum": [
+          "crontab",
+          "crond"
+        ],
+        "zypper": [
+          "crontab",
+          "cron"
+        ],
+        "apk": [
+          "crontab",
+          "crond"
+        ]
+      },
+      "services": {
+        "apt": "cron",
+        "dnf": "crond",
+        "yum": "crond",
+        "zypper": "cron",
+        "apk": "crond"
+      },
+      "uninstall_supported": true
+    }
+  ]
+}

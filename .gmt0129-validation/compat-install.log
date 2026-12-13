@@ -1,0 +1,44 @@
+Makefile:769: warning: ignoring prerequisites on suffix rule definition
+(cd openbsd-compat && make)
+make[1]: Entering directory '/root/java_test/.gmt0129-validation/openssh-10_6-gmputty-compat/openbsd-compat'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/root/java_test/.gmt0129-validation/openssh-10_6-gmputty-compat/openbsd-compat'
+/usr/bin/mkdir -p /root/java_test/.gmt0129-validation/compat-install/bin
+/usr/bin/mkdir -p /root/java_test/.gmt0129-validation/compat-install/sbin
+/usr/bin/mkdir -p /root/java_test/.gmt0129-validation/compat-install/share/man/man1
+/usr/bin/mkdir -p /root/java_test/.gmt0129-validation/compat-install/share/man/man5
+/usr/bin/mkdir -p /root/java_test/.gmt0129-validation/compat-install/share/man/man8
+/usr/bin/mkdir -p /root/java_test/.gmt0129-validation/compat-install/libexec
+/usr/bin/mkdir -p -m 0755 /root/java_test/.gmt0129-validation/compat-var/empty
+/usr/bin/install -c -m 0755 -s ssh /root/java_test/.gmt0129-validation/compat-install/bin/ssh
+/usr/bin/install -c -m 0755 -s scp /root/java_test/.gmt0129-validation/compat-install/bin/scp
+/usr/bin/install -c -m 0755 -s ssh-add /root/java_test/.gmt0129-validation/compat-install/bin/ssh-add
+/usr/bin/install -c -m 0755 -s ssh-agent /root/java_test/.gmt0129-validation/compat-install/bin/ssh-agent
+/usr/bin/install -c -m 0755 -s ssh-keygen /root/java_test/.gmt0129-validation/compat-install/bin/ssh-keygen
+/usr/bin/install -c -m 0755 -s ssh-keyscan /root/java_test/.gmt0129-validation/compat-install/bin/ssh-keyscan
+/usr/bin/install -c -m 0755 -s sshd /root/java_test/.gmt0129-validation/compat-install/sbin/sshd
+/usr/bin/install -c -m 0755 -s sshd-session /root/java_test/.gmt0129-validation/compat-install/libexec/sshd-session
+/usr/bin/install -c -m 0755 -s sshd-auth /root/java_test/.gmt0129-validation/compat-install/libexec/sshd-auth
+/usr/bin/install -c -m 4711 -s ssh-keysign /root/java_test/.gmt0129-validation/compat-install/libexec/ssh-keysign
+/usr/bin/install -c -m 0755 -s ssh-pkcs11-helper /root/java_test/.gmt0129-validation/compat-install/libexec/ssh-pkcs11-helper
+/usr/bin/install -c -m 0755 -s ssh-sk-helper /root/java_test/.gmt0129-validation/compat-install/libexec/ssh-sk-helper
+/usr/bin/install -c -m 0755 -s sftp /root/java_test/.gmt0129-validation/compat-install/bin/sftp
+/usr/bin/install -c -m 0755 -s sftp-server /root/java_test/.gmt0129-validation/compat-install/libexec/sftp-server
+/usr/bin/install -c -m 644 ssh.1.out /root/java_test/.gmt0129-validation/compat-install/share/man/man1/ssh.1
+/usr/bin/install -c -m 644 scp.1.out /root/java_test/.gmt0129-validation/compat-install/share/man/man1/scp.1
+/usr/bin/install -c -m 644 ssh-add.1.out /root/java_test/.gmt0129-validation/compat-install/share/man/man1/ssh-add.1
+/usr/bin/install -c -m 644 ssh-agent.1.out /root/java_test/.gmt0129-validation/compat-install/share/man/man1/ssh-agent.1
+/usr/bin/install -c -m 644 ssh-keygen.1.out /root/java_test/.gmt0129-validation/compat-install/share/man/man1/ssh-keygen.1
+/usr/bin/install -c -m 644 ssh-keyscan.1.out /root/java_test/.gmt0129-validation/compat-install/share/man/man1/ssh-keyscan.1
+/usr/bin/install -c -m 644 moduli.5.out /root/java_test/.gmt0129-validation/compat-install/share/man/man5/moduli.5
+/usr/bin/install -c -m 644 sshd_config.5.out /root/java_test/.gmt0129-validation/compat-install/share/man/man5/sshd_config.5
+/usr/bin/install -c -m 644 ssh_config.5.out /root/java_test/.gmt0129-validation/compat-install/share/man/man5/ssh_config.5
+/usr/bin/install -c -m 644 sshd.8.out /root/java_test/.gmt0129-validation/compat-install/share/man/man8/sshd.8
+/usr/bin/install -c -m 644 sftp.1.out /root/java_test/.gmt0129-validation/compat-install/share/man/man1/sftp.1
+/usr/bin/install -c -m 644 sftp-server.8.out /root/java_test/.gmt0129-validation/compat-install/share/man/man8/sftp-server.8
+/usr/bin/install -c -m 644 ssh-keysign.8.out /root/java_test/.gmt0129-validation/compat-install/share/man/man8/ssh-keysign.8
+/usr/bin/install -c -m 644 ssh-pkcs11-helper.8.out /root/java_test/.gmt0129-validation/compat-install/share/man/man8/ssh-pkcs11-helper.8
+/usr/bin/install -c -m 644 ssh-sk-helper.8.out /root/java_test/.gmt0129-validation/compat-install/share/man/man8/ssh-sk-helper.8
+/usr/bin/mkdir -p /root/java_test/.gmt0129-validation/compat-etc
+ssh-keygen: generating new host keys: RSA ECDSA ED25519 MLDSA44-ED25519 
+/root/java_test/.gmt0129-validation/compat-install/sbin/sshd -t -f /root/java_test/.gmt0129-validation/compat-etc/sshd_config

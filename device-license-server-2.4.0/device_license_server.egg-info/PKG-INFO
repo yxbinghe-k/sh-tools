@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: device-license-server
+Version: 2.4.0.dev11
+Summary: Cross-architecture SSH device authorization and production registration server
+Requires-Python: >=3.8
+Requires-Dist: cryptography>=3.4.8
+Requires-Dist: paramiko<5,>=3.4

@@ -1,0 +1,24 @@
+脚本启动于 2026-12-13 15:57:20+08:00 [COMMAND="bash build.sh" <not executed on terminal>]
+5
+
+y
+
+
+
+0
+
+OpenSSH ShangMi SSH interoperability lab
+1) Check build environment
+2) Install build dependencies
+3) Fetch pinned sources and build
+4) Run OpenSSH and gmputty unit tests
+5) Run isolated loopback interoperability/rekey test
+0) Exit
+Select: Temporary loopback port [22222]: The test will bind a temporary OpenSSH server only to 127.0.0.1:22222.
+It creates temporary SM2 keys, performs public-key login, and transfers 1 MiB while forcing rekeys.
+Start this local-only test? [y/N] Enter passphrase to save key: 
+Re-enter passphrase to verify: 
+PASS: loopback SM2 public-key login, 1 MiB byte comparison, and 64 server rekey event(s).
+
+Press Enter to return to the menu.
+脚本完成于 2026-12-13 16:42:17+08:00 [COMMAND_EXIT_CODE="130"]

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "device-license-server"
+version = "2.4.0.dev13"
+description = "Cross-architecture SSH device authorization and production registration server"
+requires-python = ">=3.8"
+dependencies = ["cryptography>=3.4.8", "paramiko>=3.4,<5"]
+
+[project.scripts]
+dls = "license_server.cli:main"
+
+[tool.setuptools]
+packages = ["license_server"]
+
+[tool.setuptools.package-data]
+license_server = ["countries.json", "software_catalog.json"]

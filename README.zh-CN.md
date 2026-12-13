@@ -12,6 +12,7 @@
 | [wordpress.sh](./wordpress.sh) | WordPress 独立/完整安装菜单，支持多包管理器、数据库选项和可选代理软件包。 | `sudo bash wordpress.sh`；安装前会显示数据库、域名和 HTTPS 证书选项。会安装软件并写入站点/Nginx 配置；不覆盖既有站点或代理配置。详见下文。 |
 | [journald-retention.sh](./journald-retention.sh) | 交互式检查、预览和应用 journald 保留策略（4G/90 天）。 | `sudo bash journald-retention.sh`；应用前要求输入 `APPLY`，必要时备份配置、重启 journald 并验证；不清理或删除现有日志。 |
 | [host-ops-menu.sh](./host-ops-menu.sh) | 通过 SSH 交互管理主机连通性与状态，预览/安装 audit/PAM 软件包，并预览/应用 journald 保留策略。 | `bash host-ops-menu.sh`，不带操作参数；可选 `10.100.10.100–170` 全段、ping 响应主机、记录中已完成主机或自定义子集。软件安装支持 Debian/Ubuntu APT，并运行时检测 systemd/OpenRC/SysV 管理 auditd；需要 root SSH 密钥登录。网络检查不自动改路由；缺少明确网关/接口时会提示无法安全自愈并保持现状。 |
+| [openssh-gmt0129-lab.sh](./openssh-gmt0129-lab.sh) | Debian/Ubuntu 交互式国密 SSH 实验准备脚本：检查系统状态、经确认安装编译依赖、验证上游 OpenSSH 发布签名，并将原版基线隔离安装到 `/opt/openssh-gmt0129-lab`。 | `sudo bash openssh-gmt0129-lab.sh`，不带参数。当前只构建隔离的上游基线，不实现或启用 GM/T 0129；选定并审查协议实现后，才能进入国密 SSH 服务端/客户端测试。不会替换系统 SSH、创建服务或修改防火墙。 |
 | [disk-setup-menu.sh](./disk-setup-menu.sh) | 交互菜单整合三个流程：LUKS1 加密磁盘初始化、加密磁盘恢复和普通 ext4 磁盘初始化；默认磁盘可确认或手动改选，兼容常见 Linux 包管理器及 SATA/NVMe/MMC 分区名，并检查 `mkfs.ext4` 结果。 | `sudo bash disk-setup-menu.sh`，不带参数。格式化会清除所选磁盘数据；确认前检查设备。自动解锁依赖系统的 crypttab/initramfs 集成。 |
 
 ## wordpress.sh
@@ -132,3 +133,7 @@ git diff --check
 Xsw 状态自愈、Docker 配置检查及 v3_4 sing-box 状态路径使用临时目录和 mock `systemctl`/`docker` 做了模拟。真实部署仍需在目标发行版隔离环境检查包名、服务单元和上游资产。
 
 主机运维菜单专项测试：`bash tests/host-ops-menu.test.sh`。测试通过本地 mock 覆盖 Debian/Ubuntu APT 预览、Fedora 拒绝、systemd/OpenRC/SysV auditd 路径，以及 journald 预览、应用、备份和失败回滚；不会连接或修改真实主机。
+
+## GM/T 0129 SSH 互通验证实验
+
+[`openssh-gmt0129-lab/`](./openssh-gmt0129-lab/) 提供固定版本、交互式的 OpenSSH 国密补丁与 gmputty 构建环境，并包含仅回环地址的互通及强制重协商测试。当前结果是实验性互通原型，不代表符合 GM/T 0129；尚未在设备或 ARM64 上验证。运行构建菜单前请先阅读该目录的 [README](./openssh-gmt0129-lab/README.md)。
