@@ -98,6 +98,10 @@ profile; it does not implement the GM/T 0129-2023 wire protocol. See
 Online dependency installers are APT, DNF/YUM, Zypper, and Pacman. Offline
 dependency repositories are bundled for Ubuntu 22.04 ARM64 (157 package files,
 about 124 MB download size) and openEuler 24.03 x86_64 (426 RPMs, about 254 MB).
+The uncompressed, checksummed inputs are also available in this repository:
+[`sources/`](./sources/), [`patches/`](./patches/), and the validated target
+repositories under [`offline/`](./offline/). The offline tree contains only the
+complete Ubuntu 22.04 ARM64 and openEuler 24.03 x86_64 dependency sets.
 The installer accepts those exact OS/version/architecture combinations only,
 checks every bundled file, disables external repositories for local install,
 shows the package plan, refuses removals, and asks before applying it. The

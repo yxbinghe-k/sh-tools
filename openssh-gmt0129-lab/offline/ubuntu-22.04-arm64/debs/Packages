@@ -1,0 +1,4194 @@
+Package: autoconf
+Version: 2.71-2
+Architecture: all
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 2032
+Depends: perl (>> 5.005), m4 (>= 1.4.13), debianutils (>= 1.8)
+Recommends: automake | automaken
+Suggests: autoconf-archive, gnu-standards, autoconf-doc, libtool, gettext
+Breaks: gettext (<< 0.10.39), pkg-config (<< 0.25-1.1)
+Filename: ./autoconf_2.71-2_all.deb
+Size: 337608
+MD5sum: a5c1029062b287f8df7b37dc43c9264f
+SHA1: f8eeb30ce97e0b41f14feb86bd0e02a600efcded
+SHA256: 96b528889794c4134015a63c75050f93d8aecdf5e3f2a20993c1433f4c61b80e
+Section: devel
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.gnu.org/software/autoconf/
+Description: automatic configure script builder
+ The standard for FSF source packages.  This is only useful if you
+ write your own programs or if you extensively modify other people's
+ programs.
+ .
+ For an extensive library of additional Autoconf macros, install the
+ `autoconf-archive' package.
+ .
+ This version of autoconf is not compatible with scripts meant for
+ Autoconf 2.13 or earlier.
+Original-Maintainer: Debian QA Group <packages@qa.debian.org>
+
+Package: automake
+Source: automake-1.16
+Version: 1:1.16.5-1.3
+Architecture: all
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 1581
+Depends: autoconf, autotools-dev
+Suggests: autoconf-doc, gnu-standards
+Provides: automake-1.16, automaken
+Filename: ./automake_1%3a1.16.5-1.3_all.deb
+Size: 557936
+MD5sum: eeea4b7cf5024babf73a4dd96a6f5790
+SHA1: 0950f7e15117bd6f7167b11bcd12801a98111fbf
+SHA256: 59e3890fc8407bcf8ccc9f709d6513156346d5c942e8c624dc90435e58f6f978
+Section: devel
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.gnu.org/software/automake/
+Description: Tool for generating GNU Standards-compliant Makefiles
+ Automake is a tool for automatically generating `Makefile.in's from
+ files called `Makefile.am'.
+ .
+ The goal of Automake is to remove the burden of Makefile maintenance
+ from the back of the individual GNU maintainer (and put it on the back
+ of the Automake maintainer).
+ .
+ The `Makefile.am' is basically a series of `make' macro definitions
+ (with rules being thrown in occasionally).  The generated
+ `Makefile.in's are compliant with the GNU Makefile standards.
+ .
+ Automake 1.16 fails to work in a number of situations that Automake
+ 1.11, and 1.15 did, so some previous versions are available as separate
+ packages.
+Original-Maintainer: Eric Dorland <eric@debian.org>
+
+Package: autotools-dev
+Version: 20220109.1
+Architecture: all
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 134
+Enhances: cdbs, debhelper
+Breaks: autoconf (<< 2.70~)
+Replaces: autoconf (<< 2.70~)
+Filename: ./autotools-dev_20220109.1_all.deb
+Size: 44886
+MD5sum: 554dc72dc46c7ebd3caf852031a94fe8
+SHA1: 2899e7c9989ee14a2be5a5a431a49498e1494084
+SHA256: d909f0327b09d9a9136239caca975df89782fa28efd721c4eb4caea422d3fc5a
+Section: devel
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://savannah.gnu.org/projects/config/
+Description: Update infrastructure for config.{guess,sub} files
+ This package installs an up-to-date version of config.guess and
+ config.sub, used by the automake and libtool packages.  It provides
+ the canonical copy of those files for other packages as well.
+ .
+ It also documents in /usr/share/doc/autotools-dev/README.Debian.gz
+ best practices and guidelines for using autoconf, automake and
+ friends on Debian packages.  This is a must-read for any developers
+ packaging software that uses the GNU autotools, or GNU gettext.
+ .
+ Additionally this package provides seamless integration into Debhelper
+ or CDBS, allowing maintainers to easily update config.{guess,sub} files
+ in their packages.
+Original-Maintainer: Henrique de Moraes Holschuh <hmh@debian.org>
+
+Package: binutils
+Version: 2.38-4ubuntu2.14
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 115
+Depends: binutils-common (= 2.38-4ubuntu2.14), libbinutils (= 2.38-4ubuntu2.14), binutils-aarch64-linux-gnu (= 2.38-4ubuntu2.14)
+Suggests: binutils-doc (>= 2.38-4ubuntu2.14)
+Conflicts: binutils-multiarch (<< 2.27-8), modutils (<< 2.4.19-1)
+Provides: binutils-gold, elf-binutils
+Filename: ./binutils_2.38-4ubuntu2.14_arm64.deb
+Size: 3160
+MD5sum: e27bcc8cacb02120de1c04116e84734f
+SHA1: d899bca5fb6ee9f219ba9e313b2ffcd1b66cee55
+SHA256: f9a89d4806b2eec9e7628571934f7f063831188636a02e3a71e7297077c57349
+Section: devel
+Priority: optional
+Homepage: https://www.gnu.org/software/binutils/
+Description: GNU assembler, linker and binary utilities
+ The programs in this package are used to assemble, link and manipulate
+ binary and object files.  They may be used in conjunction with a compiler
+ and various libraries to build programs.
+Original-Maintainer: Matthias Klose <doko@debian.org>
+
+Package: binutils-aarch64-linux-gnu
+Source: binutils
+Version: 2.38-4ubuntu2.14
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 13531
+Depends: binutils-common (= 2.38-4ubuntu2.14), libbinutils (= 2.38-4ubuntu2.14), libc6 (>= 2.34), libctf-nobfd0 (>= 2.36), libctf0 (>= 2.36), libgcc-s1 (>= 4.2), zlib1g (>= 1:1.1.4)
+Suggests: binutils-doc (= 2.38-4ubuntu2.14)
+Breaks: binutils (<< 2.29-6)
+Replaces: binutils (<< 2.29-6)
+Filename: ./binutils-aarch64-linux-gnu_2.38-4ubuntu2.14_arm64.deb
+Size: 3223942
+MD5sum: 6fd661653776411e02f10fa8f63fa1b9
+SHA1: e351d284fe0e0c089854021a11d4290a2190502b
+SHA256: b632b1104959bf1d2b158332682f24e4cc2c7c4583394486fc0e908258a6a521
+Section: devel
+Priority: optional
+Multi-Arch: allowed
+Homepage: https://www.gnu.org/software/binutils/
+Description: GNU binary utilities, for aarch64-linux-gnu target
+ This package provides GNU assembler, linker and binary utilities
+ for the aarch64-linux-gnu target.
+ .
+ You don't need this package unless you plan to cross-compile programs
+ for aarch64-linux-gnu and aarch64-linux-gnu is not your native platform.
+Original-Maintainer: Matthias Klose <doko@debian.org>
+
+Package: binutils-common
+Source: binutils
+Version: 2.38-4ubuntu2.14
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 508
+Breaks: binutils (<< 2.29.1-3.1~)
+Replaces: binutils (<< 2.29.1-3.1~)
+Filename: ./binutils-common_2.38-4ubuntu2.14_arm64.deb
+Size: 223142
+MD5sum: 0431757aeb8deef49d583df7fbac93db
+SHA1: 690a8e1eb33c2fdf2e317f95589e80d594de5efd
+SHA256: d8ae09135ef8499fdfc8ecc4e1327d112418ccb4ee7833e4aaf4cf383a1be029
+Section: devel
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.gnu.org/software/binutils/
+Description: Common files for the GNU assembler, linker and binary utilities
+ This package contains the localization files used by binutils packages for
+ various target architectures and parts of the binutils documentation. It is
+ not useful on its own.
+Original-Maintainer: Matthias Klose <doko@debian.org>
+
+Package: build-essential
+Version: 12.9ubuntu3
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 21
+Depends: libc6-dev | libc-dev, gcc (>= 4:10.2), g++ (>= 4:10.2), make, dpkg-dev (>= 1.17.11)
+Filename: ./build-essential_12.9ubuntu3_arm64.deb
+Size: 4740
+MD5sum: c370636e4ed05be9e12f4463244b7038
+SHA1: 3fd4d6633bc7b9a959349de64456ab47d7ca999f
+SHA256: 0cb2889ab95f48d9017d3c6dfcab7bd2bc598a7940294164c6ff4b413c8ff194
+Section: devel
+Priority: optional
+Description: Informational list of build-essential packages
+ If you do not plan to build Debian packages, you don't need this
+ package.  Starting with dpkg (>= 1.14.18) this package is required
+ for building Debian packages.
+ .
+ This package contains an informational list of packages which are
+ considered essential for building Debian packages.  This package also
+ depends on the packages on that list, to make it easy to have the
+ build-essential packages installed.
+ .
+ If you have this package installed, you only need to install whatever
+ a package specifies as its build-time dependencies to build the
+ package.  Conversely, if you are determining what your package needs
+ to build-depend on, you can always leave out the packages this
+ package depends on.
+ .
+ This package is NOT the definition of what packages are
+ build-essential; the real definition is in the Debian Policy Manual.
+ This package contains merely an informational list, which is all
+ most people need.   However, if this package and the manual disagree,
+ the manual is correct.
+Original-Maintainer: Matthias Klose <doko@debian.org>
+
+Package: bzip2
+Version: 1.0.8-5ubuntu0.1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 110
+Depends: libbz2-1.0 (= 1.0.8-5ubuntu0.1), libc6 (>= 2.34)
+Suggests: bzip2-doc
+Replaces: libbz2 (<< 0.9.5d-3)
+Filename: ./bzip2_1.0.8-5ubuntu0.1_arm64.deb
+Size: 34510
+MD5sum: 1da3ffa3a23132e35765b675c9d010ec
+SHA1: 64b5141b565195029e8e109ef72428495b2d1199
+SHA256: 53fb4391fec82257625dcce48b98117a151431bdd48598536ffb05d3df2e6518
+Section: utils
+Priority: standard
+Multi-Arch: foreign
+Homepage: https://sourceware.org/bzip2/
+Description: high-quality block-sorting file compressor - utilities
+ bzip2 is a freely available, patent free, data compressor.
+ .
+ bzip2 compresses files using the Burrows-Wheeler block-sorting text
+ compression algorithm, and Huffman coding.  Compression is generally
+ considerably better than that achieved by more conventional
+ LZ77/LZ78-based compressors, and approaches the performance of the PPM
+ family of statistical compressors.
+ .
+ The archive file format of bzip2 (.bz2) is incompatible with that of its
+ predecessor, bzip (.bz).
+Original-Maintainer: Anibal Monsalve Salazar <anibal@debian.org>
+
+Package: cmake
+Version: 3.22.1-1ubuntu1.22.04.2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 17347
+Depends: libarchive13 (>= 3.3.3), libc6 (>= 2.34), libcurl4 (>= 7.16.2), libexpat1 (>= 2.0.1), libgcc-s1 (>= 3.3.1), libjsoncpp25 (>= 1.9.5), librhash0 (>= 1.2.6), libstdc++6 (>= 12), libuv1 (>= 1.38.0), zlib1g (>= 1:1.1.4), cmake-data (= 3.22.1-1ubuntu1.22.04.2), procps
+Recommends: gcc, make
+Suggests: cmake-doc, ninja-build, cmake-format
+Filename: ./cmake_3.22.1-1ubuntu1.22.04.2_arm64.deb
+Size: 4645686
+MD5sum: b8568cc7baa3a468a51cf78a019178c1
+SHA1: 9ea25925e985375f78facfd60a61725ae9a01647
+SHA256: 085811d534b9997a1f72d354120fd4aa29090cceb5f8800df84725cdb73400aa
+Section: devel
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://cmake.org/
+Description: cross-platform, open-source make system
+ CMake is used to control the software compilation process using
+ simple platform and compiler independent configuration files. CMake
+ generates native makefiles and workspaces that can be used in the
+ compiler environment of your choice. CMake is quite sophisticated: it
+ is possible to support complex environments requiring system
+ configuration, pre-processor generation, code generation, and template
+ instantiation.
+ .
+ CMake was developed by Kitware as part of the NLM Insight
+ Segmentation and Registration Toolkit project. The ASCI VIEWS project
+ also provided support in the context of their parallel computation
+ environment. Other sponsors include the Insight, VTK, and VXL open
+ source software communities.
+Original-Maintainer: Debian CMake Team <pkg-cmake-team@lists.alioth.debian.org>
+
+Package: cmake-data
+Source: cmake
+Version: 3.22.1-1ubuntu1.22.04.2
+Architecture: all
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 9866
+Depends: dh-elpa-helper, emacsen-common
+Filename: ./cmake-data_3.22.1-1ubuntu1.22.04.2_all.deb
+Size: 1912796
+MD5sum: 9061d3550596bebce2a353672b702948
+SHA1: c152efa9dd58981c5d074aa50cc33d8562d79ae3
+SHA256: 0009fa5659c702cb654f868a6d1e7ebd4f8d230092df2f086a32aab2fa00b9ba
+Section: devel
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://cmake.org/
+Description: CMake data files (modules, templates and documentation)
+ This package provides CMake architecture independent data files (modules,
+ templates, documentation etc.). Unless you have cmake installed, you probably
+ do not need this package.
+Original-Maintainer: Debian CMake Team <pkg-cmake-team@lists.alioth.debian.org>
+
+Package: cpp
+Source: gcc-defaults (1.193ubuntu1)
+Version: 4:11.2.0-1ubuntu1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 67
+Depends: cpp-11 (>= 11.2.0-1~)
+Suggests: cpp-doc
+Conflicts: cpp-doc (<< 1:2.95.3)
+Filename: ./cpp_4%3a11.2.0-1ubuntu1_arm64.deb
+Size: 27708
+MD5sum: 7256c56244071bfb531583f5f36e766a
+SHA1: 8ded2fcea4d0ea680685afcb3e0e8d8d1283b57d
+SHA256: 6be683387ebdfe8dfc7c7a983d3d4458ff0c9d02c7ee7247d0252afc87bffd1b
+Section: interpreters
+Priority: optional
+Multi-Arch: allowed
+Description: GNU C preprocessor (cpp)
+ The GNU C preprocessor is a macro processor that is used automatically
+ by the GNU C compiler to transform programs before actual compilation.
+ .
+ This package has been separated from gcc for the benefit of those who
+ require the preprocessor but not the compiler.
+ .
+ This is a dependency package providing the default GNU C preprocessor.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: cpp-11
+Source: gcc-11
+Version: 11.4.0-1ubuntu1~22.04.4
+Architecture: arm64
+Maintainer: Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 24396
+Depends: gcc-11-base (= 11.4.0-1ubuntu1~22.04.4), libc6 (>= 2.34), libgmp10 (>= 2:6.2.1+dfsg), libisl23 (>= 0.15), libmpc3 (>= 1.1.0), libmpfr6 (>= 3.1.3), libzstd1 (>= 1.4.0), zlib1g (>= 1:1.1.4)
+Suggests: gcc-11-locales (>= 11)
+Breaks: hardening-wrapper (<< 2.8+nmu3), libmagics++-dev (<< 2.28.0-4)
+Filename: ./cpp-11_11.4.0-1ubuntu1~22.04.4_arm64.deb
+Size: 9761078
+MD5sum: d649b347fa09e0fb7630e89c7d4a6216
+SHA1: 64affa56fbac20fe5b0ed8e25d4687c1f078e0a2
+SHA256: 11f1bcd9f5069d5660c0bdd3609397fc520608aebb75ecf083f848a81af3fb23
+Section: interpreters
+Priority: optional
+Homepage: http://gcc.gnu.org/
+Description: GNU C preprocessor
+ A macro processor that is used automatically by the GNU C compiler
+ to transform programs before actual compilation.
+ .
+ This package has been separated from gcc for the benefit of those who
+ require the preprocessor but not the compiler.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: debconf
+Version: 1.5.79ubuntu1
+Architecture: all
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 512
+Pre-Depends: perl-base (>= 5.20.1-3~)
+Recommends: apt-utils (>= 0.5.1), debconf-i18n
+Suggests: debconf-doc, debconf-utils, whiptail | dialog, libterm-readline-gnu-perl, libgtk3-perl, libnet-ldap-perl, perl, debconf-kde-helper (>= 0.1+git20110702)
+Conflicts: apt (<< 0.3.12.1), cdebconf (<< 0.96), debconf-tiny, debconf-utils (<< 1.3.22), dialog (<< 0.9b-20020814-1), menu (<= 2.1.3-1), whiptail (<< 0.51.4-11), whiptail-utf8 (<= 0.50.17-13)
+Breaks: apt-listchanges (<< 3.14), ubiquity (<< 17.10.2), update-notifier-common (<< 3.187~)
+Replaces: debconf-tiny
+Provides: debconf-2.0
+Filename: ./debconf_1.5.79ubuntu1_all.deb
+Size: 126202
+MD5sum: 31e3a570528e7f9361223abe7a201639
+SHA1: d57a7725642580ef1e747cd2f40623084b72e8fa
+SHA256: 395a65b3a9539304391456d4d0e5531f4249f297b6e67eb0fcaf2ff77ddc3dc3
+Section: admin
+Priority: important
+Multi-Arch: foreign
+Description: Debian configuration management system
+ Debconf is a configuration management system for debian packages. Packages
+ use Debconf to ask questions when they are installed.
+Original-Maintainer: Debconf Developers <debconf-devel@lists.alioth.debian.org>
+
+Package: debianutils
+Version: 5.5-1ubuntu2
+Architecture: arm64
+Essential: yes
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 230
+Pre-Depends: libc6 (>= 2.34)
+Breaks: ifupdown (<< 0.8.36+nmu1), printer-driver-pnm2ppa (<< 1.13-12), x11-common (<< 1:7.7+23~)
+Filename: ./debianutils_5.5-1ubuntu2_arm64.deb
+Size: 106468
+MD5sum: 6ebfb0d80e364ec7b98372f108d07250
+SHA1: ed14f8bcfff23ab3fac1c42681eabd0daf6180c7
+SHA256: 829460c98c24183696042b201cbe2f813421c1d3d5d3f6e1cf819b392e4920d1
+Section: utils
+Priority: required
+Multi-Arch: foreign
+Description: Miscellaneous utilities specific to Debian
+ This package provides a number of small utilities which are used
+ primarily by the installation scripts of Debian packages, although
+ you may use them directly.
+ .
+ The specific utilities included are:
+ add-shell installkernel ischroot remove-shell run-parts savelog
+ tempfile update-shells which
+Original-Maintainer: Clint Adams <clint@debian.org>
+
+Package: dh-elpa-helper
+Source: dh-elpa
+Version: 2.0.9ubuntu1
+Architecture: all
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 27
+Filename: ./dh-elpa-helper_2.0.9ubuntu1_all.deb
+Size: 7610
+MD5sum: 10ca80c1a74cb6acd01874bd1552d935
+SHA1: 2ae605012049c392c7b3f8f677e2176b0f000d34
+SHA256: 2caffe232c1264fa384665c73f00959c01b5498a9a668fd903c8020a4d94c773
+Section: devel
+Priority: optional
+Description: helper package for emacs lisp extensions
+ This package provides the helper scripts needed by packages built
+ with dh-elpa (>= 2.0). This allows dh-elpa using binary packages to
+ receive bug fixes without rebuilding.
+Original-Maintainer: Debian Emacsen team <debian-emacsen@lists.debian.org>
+
+Package: dpkg
+Version: 1.21.1ubuntu2.6
+Architecture: arm64
+Essential: yes
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 6677
+Pre-Depends: libbz2-1.0, libc6 (>= 2.34), liblzma5 (>= 5.2.2), libselinux1 (>= 3.1~), libzstd1 (>= 1.4.0), zlib1g (>= 1:1.1.4)
+Depends: tar (>= 1.28-1)
+Suggests: apt, debsig-verify
+Breaks: libapt-pkg5.0 (<< 1.7~b), lsb-base (<< 10.2019031300)
+Filename: ./dpkg_1.21.1ubuntu2.6_arm64.deb
+Size: 1218220
+MD5sum: 3e2002aefc8b60af6713daa35eece43d
+SHA1: 7312c1c6ce180d18565220f284212d1ac106223e
+SHA256: 5ddd0d969425aa8876e13aa5262894125a619e049194eeefaee17acaee5188a5
+Section: admin
+Priority: required
+Multi-Arch: foreign
+Homepage: https://wiki.debian.org/Teams/Dpkg
+Description: Debian package management system
+ This package provides the low-level infrastructure for handling the
+ installation and removal of Debian software packages.
+ .
+ For Debian package development tools, install dpkg-dev.
+Original-Maintainer: Dpkg Developers <debian-dpkg@lists.debian.org>
+
+Package: dpkg-dev
+Source: dpkg
+Version: 1.21.1ubuntu2.6
+Architecture: all
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 2488
+Depends: perl:any, libdpkg-perl (= 1.21.1ubuntu2.6), tar (>= 1.28-1), bzip2, xz-utils, patch (>= 2.7), make, binutils, lto-disabled-list
+Recommends: build-essential, gcc | c-compiler, fakeroot, gnupg, gpgv, libalgorithm-merge-perl
+Suggests: debian-keyring
+Breaks: debhelper (<< 10.10.1~)
+Filename: ./dpkg-dev_1.21.1ubuntu2.6_all.deb
+Size: 921736
+MD5sum: 0810f292f4ae8b95d7b2354e2212828a
+SHA1: 1506bed21b96a35cac132ba6be1f1abd1d090fef
+SHA256: 02d16cdbb018aad5d829f65ff2d6faac90ea1d9dece91ce0b435bd8510481c75
+Section: utils
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://wiki.debian.org/Teams/Dpkg
+Description: Debian package development tools
+ This package provides the development tools (including dpkg-source)
+ required to unpack, build and upload Debian source packages.
+ .
+ Most Debian source packages will require additional tools to build;
+ for example, most packages need make and the C compiler gcc.
+Original-Maintainer: Dpkg Developers <debian-dpkg@lists.debian.org>
+
+Package: emacsen-common
+Version: 3.0.4
+Architecture: all
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 62
+Conflicts: emacs19, emacs20, emacs21-common, emacs22-common, emacs23-common, emacs24-common, emacs25-common, xemacs21-support (<< 21.4.24-6~)
+Filename: ./emacsen-common_3.0.4_all.deb
+Size: 14892
+MD5sum: 911ab52384eee80f3420d78c7f38a223
+SHA1: 81352536234edf783635c3b8ee1b07e2ff143f84
+SHA256: 3563c905c330851ebe707ec3ed0604b681e9e76e6c31b86fd913155ab138f98d
+Section: editors
+Priority: optional
+Description: Common facilities for all emacsen
+ This package contains code that is needed by all the (x)emacs
+ packages.  It will be automatically installed when needed.
+Original-Maintainer: Rob Browning <rlb@defaultvalue.org>
+
+Package: file
+Version: 1:5.41-3ubuntu0.1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 80
+Depends: libc6 (>= 2.34), libmagic1 (= 1:5.41-3ubuntu0.1)
+Breaks: debhelper (<< 12.2~)
+Filename: ./file_1%3a5.41-3ubuntu0.1_arm64.deb
+Size: 21646
+MD5sum: 0130ed6e0e66a848c907d905cbef23ca
+SHA1: ef5ecaea0e6e2367ce88c6df5c3b57577eba6dc7
+SHA256: e3e6ff11f1f1f323d664d829e2c8d05a38f55c4e56f597110be99c325337e099
+Section: utils
+Priority: standard
+Multi-Arch: foreign
+Homepage: https://www.darwinsys.com/file/
+Description: Recognize the type of data in a file using "magic" numbers
+ The file command is "a file type guesser", a command-line tool that
+ tells you in words what kind of data a file contains.
+ .
+ This package contains the file program itself.
+Original-Maintainer: Christoph Biedl <debian.axhn@manchmal.in-ulm.de>
+
+Package: g++
+Source: gcc-defaults (1.193ubuntu1)
+Version: 4:11.2.0-1ubuntu1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 16
+Depends: cpp (= 4:11.2.0-1ubuntu1), gcc (= 4:11.2.0-1ubuntu1), g++-11 (>= 11.2.0-1~), gcc-11 (>= 11.2.0-1~)
+Provides: c++-compiler, g++-aarch64-linux-gnu (= 4:11.2.0-1ubuntu1)
+Filename: ./g++_4%3a11.2.0-1ubuntu1_arm64.deb
+Size: 1394
+MD5sum: 3f4be5f35f73ddd7f05037c7d91e1298
+SHA1: 21e6f91c2f0574c879c3be37f68739af7f06b4be
+SHA256: 43ae21a89a37094b4f744196b8650da39aa69cee1fa881232db36d06d5c18ad7
+Section: devel
+Priority: optional
+Description: GNU C++ compiler
+ This is the GNU C++ compiler, a fairly portable optimizing compiler for C++.
+ .
+ This is a dependency package providing the default GNU C++ compiler.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: g++-11
+Source: gcc-11
+Version: 11.4.0-1ubuntu1~22.04.4
+Architecture: arm64
+Maintainer: Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 26899
+Depends: gcc-11-base (= 11.4.0-1ubuntu1~22.04.4), gcc-11 (= 11.4.0-1ubuntu1~22.04.4), libstdc++-11-dev (= 11.4.0-1ubuntu1~22.04.4), libc6 (>= 2.34), libgmp10 (>= 2:6.2.1+dfsg), libisl23 (>= 0.15), libmpc3 (>= 1.1.0), libmpfr6 (>= 3.1.3), libzstd1 (>= 1.4.0), zlib1g (>= 1:1.1.4)
+Suggests: gcc-11-doc (>= 11)
+Provides: c++-compiler, c++abi2-dev
+Filename: ./g++-11_11.4.0-1ubuntu1~22.04.4_arm64.deb
+Size: 11145594
+MD5sum: d608af723d43e222be6a9713c220e8d0
+SHA1: 024343a381b8b3ef0d31a83acff50ae83fe350df
+SHA256: 5357e857a9742f613025906c93dde985a03472f9685059c22919e2d4a1f7dfea
+Section: devel
+Priority: optional
+Homepage: http://gcc.gnu.org/
+Description: GNU C++ compiler
+ This is the GNU C++ compiler, a fairly portable optimizing compiler for C++.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: gcc
+Source: gcc-defaults (1.193ubuntu1)
+Version: 4:11.2.0-1ubuntu1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 50
+Depends: cpp (= 4:11.2.0-1ubuntu1), gcc-11 (>= 11.2.0-1~)
+Recommends: libc6-dev | libc-dev
+Suggests: gcc-multilib, make, manpages-dev, autoconf, automake, libtool, flex, bison, gdb, gcc-doc
+Conflicts: gcc-doc (<< 1:2.95.3)
+Provides: c-compiler, gcc-aarch64-linux-gnu (= 4:11.2.0-1ubuntu1)
+Filename: ./gcc_4%3a11.2.0-1ubuntu1_arm64.deb
+Size: 5128
+MD5sum: 2ec2c9fcec3deb45052f307f85f37f7f
+SHA1: 19491fe4fb89a6cbd389f573bf3abf46e841f3d6
+SHA256: 426deed543cc32f388ad8336354e312fb76a47450194d2d775d855ad5878f82e
+Section: devel
+Priority: optional
+Description: GNU C compiler
+ This is the GNU C compiler, a fairly portable optimizing compiler for C.
+ .
+ This is a dependency package providing the default GNU C compiler.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: gcc-11
+Version: 11.4.0-1ubuntu1~22.04.4
+Architecture: arm64
+Maintainer: Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 49010
+Depends: cpp-11 (= 11.4.0-1ubuntu1~22.04.4), gcc-11-base (= 11.4.0-1ubuntu1~22.04.4), libcc1-0 (>= 11.4.0-1ubuntu1~22.04.4), binutils (>= 2.38), libgcc-11-dev (= 11.4.0-1ubuntu1~22.04.4), libc6 (>= 2.34), libgcc-s1 (>= 3.0), libgmp10 (>= 2:6.2.1+dfsg), libisl23 (>= 0.15), libmpc3 (>= 1.1.0), libmpfr6 (>= 3.1.3), libstdc++6 (>= 5), libzstd1 (>= 1.4.0), zlib1g (>= 1:1.1.4)
+Recommends: libc6-dev (>= 2.13-0ubuntu6)
+Suggests: gcc-11-doc (>= 11), gcc-11-locales (>= 11)
+Replaces: cpp-11 (<< 7.1.1-8)
+Provides: c-compiler
+Filename: ./gcc-11_11.4.0-1ubuntu1~22.04.4_arm64.deb
+Size: 19553638
+MD5sum: d25d71d6ed0e53f56431689687cfe26c
+SHA1: 6dcb8848a45380c18010737022e6f089052cf6e3
+SHA256: 56e67f0c706ffd685d09c7afa99284af7306e11312e5ae7dea1a7aa4446d269d
+Section: devel
+Priority: optional
+Homepage: http://gcc.gnu.org/
+Description: GNU C compiler
+ This is the GNU C compiler, a fairly portable optimizing compiler for C.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: gcc-11-base
+Source: gcc-11
+Version: 11.4.0-1ubuntu1~22.04.4
+Architecture: arm64
+Maintainer: Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 274
+Breaks: gnat (<< 7)
+Filename: ./gcc-11-base_11.4.0-1ubuntu1~22.04.4_arm64.deb
+Size: 20456
+MD5sum: d13e5b48bfe2a6ed05dbaeaaed6b83bd
+SHA1: 66739293a1e57cc18911f2c25c11880de40cdd2e
+SHA256: 6e18bc43a5cd14063c50905e955b772ae25e936be9c8d80fac4f35b783f358c1
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://gcc.gnu.org/
+Description: GCC, the GNU Compiler Collection (base package)
+ This package contains files common to all languages and libraries
+ contained in the GNU Compiler Collection (GCC).
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: gcc-12-base
+Source: gcc-12
+Version: 12.3.0-1ubuntu1~22.04.4
+Architecture: arm64
+Maintainer: Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 272
+Breaks: gnat (<< 7)
+Filename: ./gcc-12-base_12.3.0-1ubuntu1~22.04.4_arm64.deb
+Size: 20702
+MD5sum: fcf20fdd1aa9bf1d392f265ca9b626f0
+SHA1: 37b71401b2f0c2ffde9a47d10fe8e638e633a465
+SHA256: 031b58c8f1856d8809edbed56baba5bf12156108bf37491205519ff0167a4d48
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://gcc.gnu.org/
+Description: GCC, the GNU Compiler Collection (base package)
+ This package contains files common to all languages and libraries
+ contained in the GNU Compiler Collection (GCC).
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: git
+Version: 1:2.34.1-1ubuntu1.20
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 18104
+Depends: libc6 (>= 2.34), libcurl3-gnutls (>= 7.63.0), libexpat1 (>= 2.0.1), libpcre2-8-0 (>= 10.34), zlib1g (>= 1:1.2.0), perl, liberror-perl, git-man (>> 1:2.34.1), git-man (<< 1:2.34.1-.)
+Recommends: ca-certificates, patch, less, ssh-client
+Suggests: gettext-base, git-daemon-run | git-daemon-sysvinit, git-doc, git-email, git-gui, gitk, gitweb, git-cvs, git-mediawiki, git-svn
+Breaks: bash-completion (<< 1:1.90-1), cogito (<= 0.18.2+), dgit (<< 5.1~), git-buildpackage (<< 0.6.5), git-el (<< 1:2.32.0~rc2-1~), gitosis (<< 0.2+20090917-7), gitpkg (<< 0.15), guilt (<< 0.33), openssh-client (<< 1:6.8), stgit (<< 0.15), stgit-contrib (<< 0.15)
+Provides: git-completion, git-core
+Filename: ./git_1%3a2.34.1-1ubuntu1.20_arm64.deb
+Size: 3231726
+MD5sum: bcb0d2aebe9bf0178244181c912663ab
+SHA1: 55410f029da706bd6cd64bc2ad113ed3ec48b76d
+SHA256: a4dca7af29d5e8d94d45258e003da6747c454355de77e31849e8e41e467728c1
+Section: vcs
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://git-scm.com/
+Description: fast, scalable, distributed revision control system
+ Git is popular version control system designed to handle very large
+ projects with speed and efficiency; it is used for many high profile
+ open source projects, most notably the Linux kernel.
+ .
+ Git falls in the category of distributed source code management tools.
+ Every Git working directory is a full-fledged repository with full
+ revision tracking capabilities, not dependent on network access or a
+ central server.
+ .
+ This package provides the git main components with minimal dependencies.
+ Additional functionality, e.g. a graphical user interface and revision
+ tree visualizer, tools for interoperating with other VCS's, or a web
+ interface, is provided as separate git* packages.
+Original-Maintainer: Jonathan Nieder <jrnieder@gmail.com>
+
+Package: git-man
+Source: git
+Version: 1:2.34.1-1ubuntu1.20
+Architecture: all
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 1961
+Filename: ./git-man_1%3a2.34.1-1ubuntu1.20_all.deb
+Size: 953962
+MD5sum: 2b0b09317b87520fde368d34b9eec7f1
+SHA1: 6da23aa86254ffac30a088b6956f46841cb67fcc
+SHA256: 71f20696e4c7655137b8e1077439da5a17327137e77348618e4bbde214fa1260
+Section: doc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://git-scm.com/
+Description: fast, scalable, distributed revision control system (manual pages)
+ Git is popular version control system designed to handle very large
+ projects with speed and efficiency; it is used for many high profile
+ open source projects, most notably the Linux kernel.
+ .
+ Git falls in the category of distributed source code management tools.
+ Every Git working directory is a full-fledged repository with full
+ revision tracking capabilities, not dependent on network access or a
+ central server.
+ .
+ This package provides reference documentation for use by the 'man'
+ utility and the 'git help' command.
+Original-Maintainer: Jonathan Nieder <jrnieder@gmail.com>
+
+Package: init-system-helpers
+Version: 1.62
+Architecture: all
+Essential: yes
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 133
+Depends: perl-base (>= 5.20.1-3)
+Conflicts: file-rc (<< 0.8.17~)
+Filename: ./init-system-helpers_1.62_all.deb
+Size: 38498
+MD5sum: 9d78714dc834a0b4c267c980d6e92e73
+SHA1: 269fe7398efd7d781cc107443487d285ae380ae7
+SHA256: 810bc27b9b3cecab056d80d726de535ca68f00fcd955683bf46674d779f4e710
+Section: admin
+Priority: required
+Multi-Arch: foreign
+Description: helper tools for all init systems
+ This package contains helper tools that are necessary for switching between
+ the various init systems that Debian contains (e. g. sysvinit or
+ systemd). An example is deb-systemd-helper, a script that enables systemd unit
+ files without depending on a running systemd.
+ .
+ It also includes the "service", "invoke-rc.d", and "update-rc.d" scripts which
+ provide an abstraction for enabling, disabling, starting, and stopping
+ services for all supported Debian init systems as specified by the policy.
+ .
+ While this package is maintained by pkg-systemd-maintainers, it is NOT
+ specific to systemd at all. Maintainers of other init systems are welcome to
+ include their helpers in this package.
+Original-Maintainer: Debian systemd Maintainers <pkg-systemd-maintainers@lists.alioth.debian.org>
+
+Package: iproute2
+Version: 5.15.0-1ubuntu2.2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 2800
+Depends: debconf (>= 0.5) | debconf-2.0, libbpf0 (>= 1:0.2), libbsd0 (>= 0.0), libc6 (>= 2.34), libcap2 (>= 1:2.10), libdb5.3, libelf1 (>= 0.131), libmnl0 (>= 1.0.3-4~), libselinux1 (>= 3.1~), libxtables12 (>= 1.6.0+snapshot20161117), libcap2-bin
+Recommends: libatm1 (>= 2.4.1-17~)
+Suggests: iproute2-doc
+Conflicts: arpd, iproute (<< 20130000-1)
+Replaces: iproute
+Provides: arpd
+Filename: ./iproute2_5.15.0-1ubuntu2.2_arm64.deb
+Size: 1082504
+MD5sum: a5fe28133710c0b37f7a06d9d4e146fe
+SHA1: 7ed49216bb8deedc8353e9432a3cdd834053af62
+SHA256: 41e9e6853de7ab859e1fb7a7662e717a0a328bd2f78988ab38a737fb2017ae74
+Section: net
+Priority: important
+Multi-Arch: foreign
+Homepage: https://wiki.linuxfoundation.org/networking/iproute2
+Description: networking and traffic control tools
+ The iproute2 suite is a collection of utilities for networking and
+ traffic control.
+ .
+ These tools communicate with the Linux kernel via the (rt)netlink
+ interface, providing advanced features not available through the
+ legacy net-tools commands 'ifconfig' and 'route'.
+Original-Maintainer: Alexander Wirt <formorer@debian.org>
+
+Package: libacl1
+Source: acl
+Version: 2.3.1-1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 62
+Depends: libc6 (>= 2.33)
+Filename: ./libacl1_2.3.1-1_arm64.deb
+Size: 16088
+MD5sum: bb6a23c3234026b29d4cab7f97787d55
+SHA1: d260030138bb48ed60e083c453dfff20bf070ded
+SHA256: 328e91b2d6e8ee44ad669fc7276b74f208bc781baf1ecdd7dbf5f092f8b41712
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://savannah.nongnu.org/projects/acl/
+Description: access control list - shared library
+ This package contains the shared library containing the POSIX 1003.1e
+ draft standard 17 functions for manipulating access control lists.
+Original-Maintainer: Guillem Jover <guillem@debian.org>
+
+Package: libarchive13
+Source: libarchive
+Version: 3.6.0-1ubuntu1.9
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 848
+Depends: libacl1 (>= 2.2.23), libbz2-1.0, libc6 (>= 2.33), liblz4-1 (>= 0.0~r130), liblzma5 (>= 5.2.2), libnettle8, libxml2 (>= 2.7.4), libzstd1 (>= 1.4.0), zlib1g (>= 1:1.1.4)
+Suggests: lrzip
+Filename: ./libarchive13_3.6.0-1ubuntu1.9_arm64.deb
+Size: 367274
+MD5sum: df3414f1aaa2aafe7e7cada6b9af5e3c
+SHA1: 648c5ba3260d233a921b4693ba7431e5a6f99031
+SHA256: 7d9ae5695c1d405ccfda327a611ed832acd998c188b30640a130a0e18e18e7a7
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.libarchive.org/
+Description: Multi-format archive and compression library (shared library)
+ The libarchive library provides a flexible interface for reading and writing
+ archives in various formats such as tar and cpio. libarchive also supports
+ reading and writing archives compressed using various compression filters such
+ as gzip and bzip2. The library is inherently stream-oriented; readers serially
+ iterate through the archive, writers serially add things to the archive.
+ .
+ Archive formats supported are:
+ .
+    * tar (read and write, including GNU extensions)
+    * pax (read and write, including GNU and star extensions)
+    * cpio (read and write, including odc and newc variants)
+    * iso9660 (read and write, including Joliet and Rockridge extensions, with
+      some limitations)
+    * zip (read only, with some limitations, uses zlib)
+    * mtree (read and write)
+    * shar (write only)
+    * ar (read and write, including BSD and GNU/SysV variants)
+    * empty (read only; in particular, note that no other format will accept an
+      empty file)
+    * raw (read only)
+    * xar (read only)
+    * rar (read only, with some limitations)
+    * 7zip (read and write, with some limitations)
+ .
+ Filters supported are:
+ .
+    * gzip (read and write, uses zlib)
+    * bzip2 (read and write, uses bzlib)
+    * compress (read and write, uses an internal implementation)
+    * uudecode (read only)
+    * separate command-line compressors with fixed-signature auto-detection
+    * xz and lzma (read and write using liblzma)
+    * zstandard (read and write using libzstd)
+ .
+ This package provides the libarchive shared library.
+Original-Maintainer: Peter Pentchev <roam@debian.org>
+
+Package: libasan6
+Source: gcc-11
+Version: 11.4.0-1ubuntu1~22.04.4
+Architecture: arm64
+Maintainer: Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 7642
+Depends: gcc-11-base (= 11.4.0-1ubuntu1~22.04.4), libc6 (>= 2.34), libgcc-s1
+Filename: ./libasan6_11.4.0-1ubuntu1~22.04.4_arm64.deb
+Size: 2235022
+MD5sum: 9a382858233b5f68e8744186b3a150fc
+SHA1: 2da7c8ddd76e5dfcdfc55e0976ad8240c59b57de
+SHA256: aa7071efcc3508c8eea010ccca3883e2359c35399c45aae7575bf652f165a33c
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://gcc.gnu.org/
+Description: AddressSanitizer -- a fast memory error detector
+ AddressSanitizer (ASan) is a fast memory error detector.  It finds
+ use-after-free and {heap,stack,global}-buffer overflow bugs in C/C++ programs.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: libatomic1
+Source: gcc-12
+Version: 12.3.0-1ubuntu1~22.04.4
+Architecture: arm64
+Maintainer: Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 48
+Depends: gcc-12-base (= 12.3.0-1ubuntu1~22.04.4), libc6 (>= 2.17)
+Filename: ./libatomic1_12.3.0-1ubuntu1~22.04.4_arm64.deb
+Size: 10770
+MD5sum: 2387d66a10be98baade09adeb1d17aa5
+SHA1: 2523e5686c654106a40b98567473f2fc62d56bd8
+SHA256: d0065d96041e8827540a55ff277587354ad4397dc44b5fe37936ba172260052b
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://gcc.gnu.org/
+Description: support library providing __atomic built-in functions
+ library providing __atomic built-in functions. When an atomic call cannot
+ be turned into lock-free instructions, GCC will make calls into this library.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: libbinutils
+Source: binutils
+Version: 2.38-4ubuntu2.14
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 2564
+Depends: libc6 (>= 2.34), zlib1g (>= 1:1.2.0), binutils-common (= 2.38-4ubuntu2.14)
+Breaks: binutils (<< 2.29-6)
+Replaces: binutils (<< 2.29-6)
+Filename: ./libbinutils_2.38-4ubuntu2.14_arm64.deb
+Size: 825494
+MD5sum: dec85543d78f8de43bce847ecbc18353
+SHA1: 1a67f8436f0bcf785b01958370ce399c039ed21a
+SHA256: c4b87ce3a01c5bd15123378f3fdf46c2827d9d6f5dccc98d33803c341f584356
+Section: devel
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.gnu.org/software/binutils/
+Description: GNU binary utilities (private shared library)
+ This package includes the private shared libraries libbfd and libopcodes.
+Original-Maintainer: Matthias Klose <doko@debian.org>
+
+Package: libblkid1
+Source: util-linux
+Version: 2.37.2-4ubuntu3.6
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 319
+Depends: libc6 (>= 2.33)
+Filename: ./libblkid1_2.37.2-4ubuntu3.6_arm64.deb
+Size: 103394
+MD5sum: 0985320e7f5f1340032713ff1516935e
+SHA1: f9155f2b4ec2b3936d8d380cf2f76e8dc8507848
+SHA256: 2682e7f03f3d0a991e06bd2cb69a69c4cc80b3cdfc12a9a64b6f343b1cc056a3
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.kernel.org/pub/linux/utils/util-linux/
+Description: block device ID library
+ The blkid library allows system programs such as fsck and mount to
+ quickly and easily find block devices by filesystem UUID or label.
+ This allows system administrators to avoid specifying filesystems by
+ hard-coded device names and use a logical naming system instead.
+Original-Maintainer: util-linux packagers <util-linux@packages.debian.org>
+
+Package: libbpf0
+Source: libbpf (0.5.0-1ubuntu22.04.1)
+Version: 1:0.5.0-1ubuntu22.04.1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 340
+Depends: libc6 (>= 2.22), libelf1 (>= 0.142), zlib1g (>= 1:1.2.3.3)
+Filename: ./libbpf0_1%3a0.5.0-1ubuntu22.04.1_arm64.deb
+Size: 140268
+MD5sum: f918962853c6f9aea7ae2e183a983626
+SHA1: 7a35ae333673dc5a8503088a1662f1d4c9f5ce1a
+SHA256: f5af5e4e32d29c2dce882374bffe2d10e6b3b1d2332085d1a4dc8676b0cf40e7
+Section: libs
+Priority: optional
+Multi-Arch: same
+Description: eBPF helper library (shared library)
+ libbpf is a library for loading eBPF programs and reading and
+ manipulating eBPF objects from user-space.
+ .
+ This package contains the shared library.
+Original-Maintainer: Sudip Mukherjee <sudipm.mukherjee@gmail.com>
+
+Package: libbrotli1
+Source: brotli
+Version: 1.0.9-2ubuntu0.1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 727
+Depends: libc6 (>= 2.29)
+Filename: ./libbrotli1_1.0.9-2ubuntu0.1_arm64.deb
+Size: 313690
+MD5sum: 4aace454c6ba156e0746630de50cf257
+SHA1: e28978c16493e0d818a42165f4efb83ba8dde3bc
+SHA256: 0075f476b18224d11d4643ffc353905343b74768995b4ad311b3e2bec5cf0455
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/google/brotli
+Description: library implementing brotli encoder and decoder (shared libraries)
+ Brotli is a generic-purpose lossless compression algorithm
+ that compresses data using a combination of a modern variant
+ of the LZ77 algorithm, Huffman coding and 2nd order context modeling,
+ with a compression ratio comparable to the best currently available
+ general-purpose compression methods. It is similar in speed with
+ deflate but offers more dense compression.
+ .
+ This package installs shared libraries.
+Original-Maintainer: Tomasz Buchert <tomasz@debian.org>
+
+Package: libbsd0
+Source: libbsd
+Version: 0.11.5-1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 127
+Depends: libc6 (>= 2.33), libmd0 (>= 1.0.3-2)
+Filename: ./libbsd0_0.11.5-1_arm64.deb
+Size: 43662
+MD5sum: b7bed6ea13d5614ed7190ce4c0575b3f
+SHA1: 6a812a55dff2d7274d88a9e4dbdc5f9a3ed56da4
+SHA256: 19703bfe6fde9a161e42f5107451a46cc182a62dd0621a55d06aec7dc372991d
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://libbsd.freedesktop.org/
+Description: utility functions from BSD systems - shared library
+ This library provides some C functions such as strlcpy() that are commonly
+ available on BSD systems but not on others like GNU systems.
+ .
+ For a detailed list of the provided functions, please see the libbsd-dev
+ package description.
+Original-Maintainer: Guillem Jover <guillem@debian.org>
+
+Package: libbz2-1.0
+Source: bzip2
+Version: 1.0.8-5ubuntu0.1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 95
+Depends: libc6 (>= 2.17)
+Filename: ./libbz2-1.0_1.0.8-5ubuntu0.1_arm64.deb
+Size: 36102
+MD5sum: b6679546875b8334e8fa6d168b48237c
+SHA1: 7084d3ae9bf3db961203f126b3a3d42ca0463e25
+SHA256: facd10a2446b6c75a95fcbaedf2303126ac2f669413f423dabda41047539f8a9
+Section: libs
+Priority: important
+Multi-Arch: same
+Homepage: https://sourceware.org/bzip2/
+Description: high-quality block-sorting file compressor library - runtime
+ This package contains libbzip2 which is used by the bzip2 compressor.
+ .
+ bzip2 is a freely available, patent free, data compressor.
+ .
+ bzip2 compresses files using the Burrows-Wheeler block-sorting text
+ compression algorithm, and Huffman coding.  Compression is generally
+ considerably better than that achieved by more conventional
+ LZ77/LZ78-based compressors, and approaches the performance of the PPM
+ family of statistical compressors.
+ .
+ The archive file format of bzip2 (.bz2) is incompatible with that of its
+ predecessor, bzip (.bz).
+Original-Maintainer: Anibal Monsalve Salazar <anibal@debian.org>
+
+Package: libc-dev-bin
+Source: glibc
+Version: 2.35-0ubuntu3.19
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 298
+Depends: libc6 (>> 2.35), libc6 (<< 2.36)
+Recommends: manpages, manpages-dev, libc-devtools (>> 2.35)
+Filename: ./libc-dev-bin_2.35-0ubuntu3.19_arm64.deb
+Size: 19698
+MD5sum: 1559223dc5788f9d84afe9d0b441ccd3
+SHA1: 8d7fb3821ac92a7a14f0ff79bf76c43523d6bc70
+SHA256: 890b711ff0a5932f2ad556706025586787b576b634a8a50d4f00a1c3b872d8f4
+Section: libdevel
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.gnu.org/software/libc/libc.html
+Description: GNU C Library: Development binaries
+ This package contains utility programs related to the GNU C Library
+ development package.
+ .
+  * gencat: generate message catalogs
+  * rpcgen: compile RPC protocols to C
+Original-Maintainer: GNU Libc Maintainers <debian-glibc@lists.debian.org>
+Original-Vcs-Browser: https://salsa.debian.org/glibc-team/glibc
+Original-Vcs-Git: https://salsa.debian.org/glibc-team/glibc.git
+
+Package: libc6
+Source: glibc
+Version: 2.35-0ubuntu3.19
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 10382
+Depends: libgcc-s1, libcrypt1 (>= 1:4.4.10-10ubuntu4)
+Recommends: libidn2-0 (>= 2.0.5~), libnss-nis, libnss-nisplus
+Suggests: glibc-doc, debconf | debconf-2.0, locales
+Conflicts: libc6-lse
+Breaks: busybox (<< 1.30.1-6), fakeroot (<< 1.25.3-1.1ubuntu2~), hurd (<< 1:0.9.git20170910-1), ioquake3 (<< 1.36+u20200211.f2c61c1~dfsg-2~), iraf-fitsutil (<< 2018.07.06-4), libgegl-0.4-0 (<< 0.4.18), libtirpc1 (<< 0.2.3), locales (<< 2.35), locales-all (<< 2.35), macs (<< 2.2.7.1-3~), nocache (<< 1.1-1~), nscd (<< 2.35), openarena (<< 0.8.8+dfsg-4~), openssh-server (<< 1:8.2p1-4), r-cran-later (<< 0.7.5+dfsg-2), wcc (<< 0.0.2+dfsg-3)
+Replaces: libc6-lse
+Provides: libc6-lse
+Filename: ./libc6_2.35-0ubuntu3.19_arm64.deb
+Size: 2709748
+MD5sum: b84dd2784584734453448b40204a276d
+SHA1: bd9b2125e464eef6b895dc666e07922f60d8b163
+SHA256: 60928731631c2ee84b7768c6ab09c6d1c6fc80d3bb92633f3c32e8b22c65fa4d
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.gnu.org/software/libc/libc.html
+Description: GNU C Library: Shared libraries
+ Contains the standard libraries that are used by nearly all programs on
+ the system. This package includes shared versions of the standard C library
+ and the standard math library, as well as many others.
+Original-Maintainer: GNU Libc Maintainers <debian-glibc@lists.debian.org>
+Original-Vcs-Browser: https://salsa.debian.org/glibc-team/glibc
+Original-Vcs-Git: https://salsa.debian.org/glibc-team/glibc.git
+
+Package: libc6-dev
+Source: glibc
+Version: 2.35-0ubuntu3.19
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 9076
+Depends: libc6 (= 2.35-0ubuntu3.19), libc-dev-bin (= 2.35-0ubuntu3.19), linux-libc-dev, libcrypt-dev, rpcsvc-proto, libtirpc-dev, libnsl-dev
+Suggests: glibc-doc, manpages-dev
+Conflicts: libc0.1-dev, libc0.3-dev, libc6.1-dev
+Breaks: libc6-dev-arm64-cross (<< 2.35~), libgcc-10-dev (<< 10-20200321-1~), libgcc-7-dev (<< 7.5.0-6~), libgcc-8-dev (<< 8.4.0-2~), libgcc-9-dev (<< 9.3.0-5~), libperl5.26 (<< 5.26.1-3), python3.7 (<< 3.7.7-1+b1), python3.8 (<< 3.8.2-1+b1)
+Provides: libc-dev
+Filename: ./libc6-dev_2.35-0ubuntu3.19_arm64.deb
+Size: 1549124
+MD5sum: 208d9801657a40f9a45e789383aade57
+SHA1: d95d7dc3d01b8ff70f41d8f699c42d85dd3143d3
+SHA256: 98ebabda1c8a26550d18d31c6c3802a4d1fdcbfd3e006fedd93c443b67470ff2
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.gnu.org/software/libc/libc.html
+Description: GNU C Library: Development Libraries and Header Files
+ Contains the symlinks, headers, and object files needed to compile
+ and link programs which use the standard C library.
+Original-Maintainer: GNU Libc Maintainers <debian-glibc@lists.debian.org>
+Original-Vcs-Browser: https://salsa.debian.org/glibc-team/glibc
+Original-Vcs-Git: https://salsa.debian.org/glibc-team/glibc.git
+
+Package: libcap2
+Version: 1:2.44-1ubuntu0.22.04.3
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 60
+Depends: libc6 (>= 2.33)
+Filename: ./libcap2_1%3a2.44-1ubuntu0.22.04.3_arm64.deb
+Size: 18544
+MD5sum: d6e289bd2837ba89d1fc89d1987d49a7
+SHA1: 78f0160107c5cc9abede275927a8cd9471c19ed3
+SHA256: 7a8eb6549355a16f327ede574f12e6ebed983b52ab38ce4a618e6e9274b9d4f5
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://sites.google.com/site/fullycapable/
+Description: POSIX 1003.1e capabilities (library)
+ Libcap implements the user-space interfaces to the POSIX 1003.1e capabilities
+ available in Linux kernels. These capabilities are a partitioning of the all
+ powerful root privilege into a set of distinct privileges.
+ .
+ This package contains the shared library.
+Original-Maintainer: Christian Kastner <ckk@debian.org>
+
+Package: libcap2-bin
+Source: libcap2
+Version: 1:2.44-1ubuntu0.22.04.3
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 99
+Depends: libc6 (>= 2.34), libcap2 (>= 1:2.33)
+Recommends: libpam-cap
+Breaks: libcap-bin
+Replaces: libcap-bin
+Filename: ./libcap2-bin_1%3a2.44-1ubuntu0.22.04.3_arm64.deb
+Size: 25512
+MD5sum: b09983ab5a6a0eedb1d92e1083284091
+SHA1: 8519b0500d438a0a6add7926116ccdf849261dad
+SHA256: 71eee97adfee4eb34d6ace5c9e52a690318ef3d8b1152a3fd055c223f951ae37
+Section: utils
+Priority: important
+Multi-Arch: foreign
+Homepage: https://sites.google.com/site/fullycapable/
+Description: POSIX 1003.1e capabilities (utilities)
+ Libcap implements the user-space interfaces to the POSIX 1003.1e capabilities
+ available in Linux kernels. These capabilities are a partitioning of the all
+ powerful root privilege into a set of distinct privileges.
+ .
+ This package contains additional utilities.
+Original-Maintainer: Christian Kastner <ckk@debian.org>
+
+Package: libcc1-0
+Source: gcc-12
+Version: 12.3.0-1ubuntu1~22.04.4
+Architecture: arm64
+Maintainer: Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 136
+Depends: gcc-12-base (= 12.3.0-1ubuntu1~22.04.4), libc6 (>= 2.17), libgcc-s1 (>= 3.0), libstdc++6 (>= 5.2)
+Filename: ./libcc1-0_12.3.0-1ubuntu1~22.04.4_arm64.deb
+Size: 45052
+MD5sum: 0004fa71e02bd19b9929442ff05ead7e
+SHA1: 0f1822a774ab73fce704117898c952b6ecf18a93
+SHA256: 07957299bca12fc176645bb3b887ad71e01611c1e488ead9d23953942407602f
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://gcc.gnu.org/
+Description: GCC cc1 plugin for GDB
+ libcc1 is a plugin for GDB.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: libcom-err2
+Source: e2fsprogs
+Version: 1.46.5-2ubuntu1.2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 96
+Depends: libc6 (>= 2.17)
+Breaks: libcomerr2 (<< 1.43.9-1~)
+Replaces: libcomerr2 (<< 1.43.9-1~)
+Provides: libcomerr2 (= 1.46.5-2ubuntu1.2)
+Filename: ./libcom-err2_1.46.5-2ubuntu1.2_arm64.deb
+Size: 9108
+MD5sum: ba071e02f40a471f0d2f45c5a5c8a858
+SHA1: d350578bc6c972980ac9274d3f366b0e20d60598
+SHA256: 3a7b6a2b34c2171b7c8f9ddae58c93b6e416fcd9ac4fa8eb5a15a1a8f3f99afa
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://e2fsprogs.sourceforge.net
+Description: common error description library
+ libcomerr is an attempt to present a common error-handling mechanism to
+ manipulate the most common form of error code in a fashion that does not
+ have the problems identified with mechanisms commonly in use.
+Original-Maintainer: Theodore Y. Ts'o <tytso@mit.edu>
+
+Package: libcrypt-dev
+Source: libxcrypt
+Version: 1:4.4.27-1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 326
+Depends: libcrypt1 (= 1:4.4.27-1)
+Conflicts: libcrypt1-dev, libcrypt2-dev
+Breaks: libc6-dev (<< 2.29-4), manpages-dev (<< 5.01-1)
+Replaces: libc6-dev (<< 2.29-4), libcrypt1-dev, libcrypt2-dev, manpages-dev (<< 5.01-1)
+Provides: libcrypt1-dev
+Filename: ./libcrypt-dev_1%3a4.4.27-1_arm64.deb
+Size: 118918
+MD5sum: 2757ce6e998929409376815da34d2341
+SHA1: 5f624f71b8f97ab0d49eaf164c2b793aecbcb6ca
+SHA256: 17805b64d386655edca4aafbf01e6b89bd3b9a35cde7a31da964dd766ad9c5b6
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Description: libcrypt development files
+ This package contains the files needed for developing applications that
+ use libcrypt.
+Original-Maintainer: Marco d'Itri <md@linux.it>
+
+Package: libcrypt1
+Source: libxcrypt
+Version: 1:4.4.27-1
+Architecture: arm64
+Protected: yes
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 212
+Depends: libc6 (>= 2.25)
+Conflicts: libpam0g (<< 1.4.0-10)
+Replaces: libc6 (<< 2.29-4)
+Filename: ./libcrypt1_1%3a4.4.27-1_arm64.deb
+Size: 86850
+MD5sum: e0651d0a9a9721891c22e1365d74d385
+SHA1: 26a92adfb6bb4d27211e9b0bdc634eacacf95760
+SHA256: fb5f8d59de95bbb118a635e83e2a92077e13c6d297980dae3119df057bf88111
+Section: libs
+Priority: optional
+Multi-Arch: same
+Description: libcrypt shared library
+ libxcrypt is a modern library for one-way hashing of passwords.
+ It supports DES, MD5, NTHASH, SUNMD5, SHA-2-256, SHA-2-512, and
+ bcrypt-based password hashes
+ It provides the traditional Unix 'crypt' and 'crypt_r' interfaces,
+ as well as a set of extended interfaces like 'crypt_gensalt'.
+Important: yes
+Original-Maintainer: Marco d'Itri <md@linux.it>
+
+Package: libctf-nobfd0
+Source: binutils
+Version: 2.38-4ubuntu2.14
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 294
+Depends: libc6 (>= 2.17), zlib1g (>= 1:1.2.0)
+Breaks: libbinutils (<< 2.33.50.20191128-1~)
+Replaces: libbinutils (<< 2.33.50.20191128-1~)
+Filename: ./libctf-nobfd0_2.38-4ubuntu2.14_arm64.deb
+Size: 109028
+MD5sum: 30ac45b9bfa42c626990216f68d4668a
+SHA1: 44f1aab3744d8c867fe7052d79ac0a8184a0b420
+SHA256: d4628be2f8f629cfdb3c1012fb8fa13a222bd6a1f9489c117232dda98164e881
+Section: devel
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.gnu.org/software/binutils/
+Description: Compact C Type Format library (runtime, no BFD dependency)
+ This package includes the libctf-nobfd shared library.  The Compact C Type
+ Format (CTF) is a way of representing information about a binary program
+Original-Maintainer: Matthias Klose <doko@debian.org>
+
+Package: libctf0
+Source: binutils
+Version: 2.38-4ubuntu2.14
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 215
+Depends: libbinutils (= 2.38-4ubuntu2.14), libc6 (>= 2.33), zlib1g (>= 1:1.2.0)
+Filename: ./libctf0_2.38-4ubuntu2.14_arm64.deb
+Size: 102720
+MD5sum: 4abb60867d455e6e72e39420693c5804
+SHA1: 76581ea9b5b3e3d38d755192fd65ec50182d5da6
+SHA256: cc024cc93f5e02384a1921b2a8c51e0d9acf7e66258012f6f7bf30f78fccae0f
+Section: devel
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.gnu.org/software/binutils/
+Description: Compact C Type Format library (runtime, BFD dependency)
+ This package includes the libctf-nobfd shared library.  The Compact C Type
+ Format (CTF) is a way of representing information about a binary program
+Original-Maintainer: Matthias Klose <doko@debian.org>
+
+Package: libcurl3-gnutls
+Source: curl
+Version: 7.81.0-1ubuntu1.30
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 726
+Depends: libbrotli1 (>= 0.6.0), libc6 (>= 2.34), libgnutls30 (>= 3.7.2), libgssapi-krb5-2 (>= 1.17), libidn2-0 (>= 0.6), libldap-2.5-0 (>= 2.5.4), libnettle8, libnghttp2-14 (>= 1.12.0), libpsl5 (>= 0.16.0), librtmp1 (>= 2.4+20131018.git79459a2-3~), libssh-4 (>= 0.9.0), libzstd1 (>= 1.4.0), zlib1g (>= 1:1.1.4)
+Recommends: ca-certificates
+Filename: ./libcurl3-gnutls_7.81.0-1ubuntu1.30_arm64.deb
+Size: 281310
+MD5sum: f262c9ef5d1b5dfdbfa34ce2c0f84468
+SHA1: 3d74a61c42b7aa6f77444f961870c17a45f74910
+SHA256: 662024e97bf3fbd34d21427aa44bd4635899914334185f1d98dc9cdaf15dd1c5
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://curl.haxx.se
+Description: easy-to-use client-side URL transfer library (GnuTLS flavour)
+ libcurl is an easy-to-use client-side URL transfer library, supporting DICT,
+ FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, POP3, POP3S,
+ RTMP, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET and TFTP.
+ .
+ libcurl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP
+ form based upload, proxies, cookies, user+password authentication (Basic,
+ Digest, NTLM, Negotiate, Kerberos), file transfer resume, http proxy tunneling
+ and more!
+ .
+ libcurl is free, thread-safe, IPv6 compatible, feature rich, well supported,
+ fast, thoroughly documented and is already used by many known, big and
+ successful companies and numerous applications.
+ .
+ SSL support is provided by GnuTLS.
+Original-Maintainer: Alessandro Ghedini <ghedo@debian.org>
+
+Package: libcurl4
+Source: curl
+Version: 7.81.0-1ubuntu1.30
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 734
+Depends: libbrotli1 (>= 0.6.0), libc6 (>= 2.34), libgssapi-krb5-2 (>= 1.17), libidn2-0 (>= 0.6), libldap-2.5-0 (>= 2.5.4), libnghttp2-14 (>= 1.12.0), libpsl5 (>= 0.16.0), librtmp1 (>= 2.4+20131018.git79459a2-3~), libssh-4 (>= 0.9.0), libssl3 (>= 3.0.0~~alpha1), libzstd1 (>= 1.4.0), zlib1g (>= 1:1.1.4)
+Recommends: ca-certificates
+Conflicts: libcurl3
+Replaces: libcurl3
+Filename: ./libcurl4_7.81.0-1ubuntu1.30_arm64.deb
+Size: 286850
+MD5sum: 60ce6992771a2e6c0d82b3390759f9b6
+SHA1: 23193e72b15fa558603fcd499b9de93743cce06e
+SHA256: b53e8b99a788183e41419fcb835b38b1e1a8755fa031f67bd7abfe074d6080c2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://curl.haxx.se
+Description: easy-to-use client-side URL transfer library (OpenSSL flavour)
+ libcurl is an easy-to-use client-side URL transfer library, supporting DICT,
+ FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, POP3, POP3S,
+ RTMP, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET and TFTP.
+ .
+ libcurl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP
+ form based upload, proxies, cookies, user+password authentication (Basic,
+ Digest, NTLM, Negotiate, Kerberos), file transfer resume, http proxy tunneling
+ and more!
+ .
+ libcurl is free, thread-safe, IPv6 compatible, feature rich, well supported,
+ fast, thoroughly documented and is already used by many known, big and
+ successful companies and numerous applications.
+ .
+ SSL support is provided by OpenSSL.
+Original-Maintainer: Alessandro Ghedini <ghedo@debian.org>
+
+Package: libdb5.3
+Source: db5.3
+Version: 5.3.28+dfsg1-0.8ubuntu3
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 1626
+Depends: libc6 (>= 2.34)
+Filename: ./libdb5.3_5.3.28+dfsg1-0.8ubuntu3_arm64.deb
+Size: 713828
+MD5sum: 7f1fa6bf453bc083f160358170c7cea2
+SHA1: 86df79b872dcbc264e3e6747eb8df119a054b2d7
+SHA256: e5b672aeaca690b3b7ee97b03dbc07ddb49be7b6ea0a770fa6707666ca1cef59
+Section: libs
+Priority: standard
+Multi-Arch: same
+Homepage: http://www.oracle.com/technetwork/database/database-technologies/berkeleydb/overview/index.html
+Description: Berkeley v5.3 Database Libraries [runtime]
+ This is the runtime package for programs that use the v5.3 Berkeley
+ database library.
+Original-Maintainer: Debian Berkeley DB Team <team+bdb@tracker.debian.org>
+
+Package: libdpkg-perl
+Source: dpkg
+Version: 1.21.1ubuntu2.6
+Architecture: all
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 2340
+Depends: perl:any, dpkg (>= 1.18.11)
+Recommends: libfile-fcntllock-perl, liblocale-gettext-perl, bzip2, xz-utils
+Suggests: debian-keyring, gnupg, gpgv, gcc | c-compiler, binutils, patch, sensible-utils, git, bzr
+Breaks: dgit (<< 3.13~), pkg-kde-tools (<< 0.15.28~)
+Filename: ./libdpkg-perl_1.21.1ubuntu2.6_all.deb
+Size: 236718
+MD5sum: 485251987f45bb10bc88f1cbd774bc92
+SHA1: 74a40497a5483f80390c3800c7b0f1d42eb8e141
+SHA256: 5cea0fc1b24772bbda3cdcf9acfd6caefb2d03d1136616f3d5b4cd8caf71eb19
+Section: perl
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://wiki.debian.org/Teams/Dpkg
+Description: Dpkg perl modules
+ This package provides the perl modules used by the scripts
+ in dpkg-dev. They cover a wide range of functionality. Among them
+ there are the following public modules:
+ .
+  - Dpkg: core variables
+  - Dpkg::Arch: architecture handling functions
+  - Dpkg::Build::Info: build information functions
+  - Dpkg::BuildFlags: set, modify and query compilation build flags
+  - Dpkg::BuildOptions: parse and manipulate DEB_BUILD_OPTIONS
+  - Dpkg::BuildProfiles: parse and manipulate build profiles
+  - Dpkg::Changelog: parse changelogs
+  - Dpkg::Changelog::Entry: represents a changelog entry
+  - Dpkg::Changelog::Parse: generic changelog parser for dpkg-parsechangelog
+  - Dpkg::Checksums: generate and parse checksums
+  - Dpkg::Compression: simple database of available compression methods
+  - Dpkg::Compression::FileHandle: transparently (de)compress files
+  - Dpkg::Compression::Process: wrapper around compression tools
+  - Dpkg::Conf: parse dpkg configuration files
+  - Dpkg::Control: parse and manipulate Debian control information
+    (.dsc, .changes, Packages/Sources entries, etc.)
+  - Dpkg::Control::Changelog: represent fields output by dpkg-parsechangelog
+  - Dpkg::Control::Fields: manage (list of known) control fields
+  - Dpkg::Control::Hash: parse and manipulate a block of RFC822-like fields
+  - Dpkg::Control::Info: parse files like debian/control
+  - Dpkg::Control::Tests: parse files like debian/tests/control
+  - Dpkg::Control::Tests::Entry: represents a debian/tests/control stanza
+  - Dpkg::Deps: parse and manipulate dependencies
+  - Dpkg::Deps::Simple: represents a single dependency statement
+  - Dpkg::Deps::Multiple: base module to represent multiple dependencies
+  - Dpkg::Deps::Union: list of unrelated dependencies
+  - Dpkg::Deps::AND: list of AND dependencies
+  - Dpkg::Deps::OR: list of OR dependencies
+  - Dpkg::Deps::KnownFacts: list of installed and virtual packages
+  - Dpkg::Exit: push, pop and run exit handlers
+  - Dpkg::Gettext: wrapper around Locale::gettext
+  - Dpkg::IPC: spawn sub-processes and feed/retrieve data
+  - Dpkg::Index: collections of Dpkg::Control (Packages/Sources files for
+    example)
+  - Dpkg::Interface::Storable: base object serializer
+  - Dpkg::Path: common path handling functions
+  - Dpkg::Source::Format: manipulate debian/source/format files
+  - Dpkg::Source::Package: extract Debian source packages
+  - Dpkg::Substvars: substitute variables in strings
+  - Dpkg::Vendor: identify current distribution vendor
+  - Dpkg::Version: parse and manipulate Debian package versions
+ .
+ All the packages listed in Suggests or Recommends are used by some of the
+ modules.
+Original-Maintainer: Dpkg Developers <debian-dpkg@lists.debian.org>
+
+Package: libelf1
+Source: elfutils
+Version: 0.186-1ubuntu0.2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 192
+Depends: libc6 (>= 2.33), zlib1g (>= 1:1.1.4)
+Filename: ./libelf1_0.186-1ubuntu0.2_arm64.deb
+Size: 50784
+MD5sum: 95e902c991dbe590c7276fae0df5c9e8
+SHA1: 9bca9db65f27d057252a13b85231029d52506af1
+SHA256: 7737eeb3e598007f39e7623fd6c3181706723eb0f85a79ac94d70c31a1ddd78b
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://sourceware.org/elfutils/
+Description: library to read and write ELF files
+ The libelf1 package provides a shared library which allows reading and
+ writing ELF files on a high level.  Third party programs depend on
+ this package to read internals of ELF files.  The programs of the
+ elfutils package use it also to generate new ELF files.
+ .
+ This library is part of elfutils.
+Original-Maintainer: Debian Elfutils Maintainers <debian-gcc@lists.debian.org>
+
+Package: liberror-perl
+Version: 0.17029-1
+Architecture: all
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 71
+Depends: perl:any
+Filename: ./liberror-perl_0.17029-1_all.deb
+Size: 26460
+MD5sum: 5eebb1fca56b3e80cd9cb01d4483323c
+SHA1: f45726a4632e613fb4e886ff064b0a06ed54d6bb
+SHA256: 13c044def376282cd2a6a4b21e5ec829a6ac8aecd745183df22570e320cec08e
+Section: perl
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://metacpan.org/release/Error
+Description: Perl module for error/exception handling in an OO-ish way
+ The Error module provides two interfaces.  Firstly "Error" provides a
+ procedural interface to exception handling. Secondly "Error" is a base class
+ for errors/exceptions that can either be thrown, for subsequent catch, or can
+ simply be recorded.
+ .
+ Errors in the class "Error" should not be thrown directly, but the user
+ should throw errors from a sub-class of "Error".
+ .
+ Warning: Using the "Error" module is no longer recommended due to the
+ black-magical nature of its syntactic sugar, which often tends to break. Its
+ maintainers have stopped actively writing code that uses it, and discourage
+ people from doing so.
+ .
+ Recommended alternatives are Exception::Class (libexception-class-perl),
+ Error::Exception (not packaged), TryCatch (libtrycatch-perl), and Try::Tiny
+ (libtry-tiny-perl).
+Original-Maintainer: Debian Perl Group <pkg-perl-maintainers@lists.alioth.debian.org>
+
+Package: libexpat1
+Source: expat
+Version: 2.4.7-1ubuntu0.13
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 406
+Depends: libc6 (>= 2.25)
+Filename: ./libexpat1_2.4.7-1ubuntu0.13_arm64.deb
+Size: 90632
+MD5sum: 4f1c674614231a16834ebfeca0fe96cb
+SHA1: 58f7413096b5c9d1c5cca727f2b3737477827fd5
+SHA256: 1ed7037bbf8010524985bed34a63235fa5d5f596c41a3b9c5f8d842acce0a8ca
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://libexpat.github.io/
+Description: XML parsing C library - runtime library
+ This package contains the runtime, shared library of expat, the C
+ library for parsing XML. Expat is a stream-oriented parser in
+ which an application registers handlers for things the parser
+ might find in the XML document (like start tags).
+Original-Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+
+Package: libffi8
+Source: libffi
+Version: 3.4.2-4
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 61
+Depends: libc6 (>= 2.27)
+Breaks: libffi8ubuntu1 (<< 3.4.2-1)
+Replaces: libffi8ubuntu1 (<< 3.4.2-1)
+Provides: libffi8ubuntu1 (= 3.4.2-4)
+Filename: ./libffi8_3.4.2-4_arm64.deb
+Size: 21338
+MD5sum: 8b724f49b42493743ad499650bfba5bd
+SHA1: 63c63f5a85dabd66e130826f482400ce7e2ee5bd
+SHA256: a0cdf938e8da19bd2252c681f80268609a32d06496a1f8d0ebe1fa41debec697
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://sourceware.org/libffi/
+Description: Foreign Function Interface library runtime
+ A foreign function interface is the popular name for the interface that
+ allows code written in one language to call code written in another
+ language.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: libgcc-11-dev
+Source: gcc-11
+Version: 11.4.0-1ubuntu1~22.04.4
+Architecture: arm64
+Maintainer: Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 11249
+Depends: gcc-11-base (= 11.4.0-1ubuntu1~22.04.4), libgcc-s1 (>= 11.4.0-1ubuntu1~22.04.4), libgomp1 (>= 11.4.0-1ubuntu1~22.04.4), libitm1 (>= 11.4.0-1ubuntu1~22.04.4), libatomic1 (>= 11.4.0-1ubuntu1~22.04.4), libasan6 (>= 11.4.0-1ubuntu1~22.04.4), liblsan0 (>= 11.4.0-1ubuntu1~22.04.4), libtsan0 (>= 11.4.0-1ubuntu1~22.04.4), libubsan1 (>= 11.4.0-1ubuntu1~22.04.4), libhwasan0 (>= 11.4.0-1ubuntu1~22.04.4)
+Recommends: libc6-dev (>= 2.13-0ubuntu6)
+Breaks: libtsan0 (<< 11.2.0-11)
+Replaces: libtsan0 (<< 11.2.0-11)
+Filename: ./libgcc-11-dev_11.4.0-1ubuntu1~22.04.4_arm64.deb
+Size: 1144662
+MD5sum: d6d8a5669f3c869aa90fcf3371ff9dd6
+SHA1: 9e4fa60dd514e6f4a1edf8f7b40ef5a51f415bec
+SHA256: 7a54bd6f622de41568499db48577f15b48d6fad64a1e927ae4187775c0491e20
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: http://gcc.gnu.org/
+Description: GCC support library (development files)
+ This package contains the headers and static library files necessary for
+ building C programs which use libgcc, libgomp, libquadmath, libssp or libitm.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: libgcc-s1
+Source: gcc-12
+Version: 12.3.0-1ubuntu1~22.04.4
+Architecture: arm64
+Maintainer: Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 99
+Depends: gcc-12-base (= 12.3.0-1ubuntu1~22.04.4), libc6 (>= 2.35)
+Breaks: libgcc-7-dev (<< 7.5.0-4), libgcc-8-dev (<< 8.3.0-27), libgcc-9-dev (<< 9.2.1-26)
+Replaces: libgcc1 (<< 1:10)
+Provides: libgcc1 (= 1:12.3.0-1ubuntu1~22.04.4)
+Filename: ./libgcc-s1_12.3.0-1ubuntu1~22.04.4_arm64.deb
+Size: 39670
+MD5sum: 7a2d7e98e3040561fc266224fe2f864e
+SHA1: 80dfe1051ec13d833903bf736bcc2ad45c9cda91
+SHA256: 5e4e89d30343e4537b401c36e79dd0cbe778ffa784756b231dc6ab9219dbb38a
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://gcc.gnu.org/
+Description: GCC support library
+ Shared version of the support library, a library of internal subroutines
+ that GCC uses to overcome shortcomings of particular machines, or
+ special needs for some languages.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: libgcrypt20
+Version: 1.9.4-3ubuntu3.3
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 982
+Depends: libc6 (>= 2.33), libgpg-error0 (>= 1.27)
+Suggests: rng-tools
+Filename: ./libgcrypt20_1.9.4-3ubuntu3.3_arm64.deb
+Size: 464378
+MD5sum: ea929ed0c602757f6926da2f9db89515
+SHA1: 710b7bca6c72a1a4ba9f45e4bd0a7ae99814c472
+SHA256: bd98a709641e7e61c8798bb84030886a96fd56424b053a6e9996a8391ce20597
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://directory.fsf.org/project/libgcrypt/
+Description: LGPL Crypto library - runtime library
+ libgcrypt contains cryptographic functions.  Many important free
+ ciphers, hash algorithms and public key signing algorithms have been
+ implemented:
+ .
+ Arcfour, Blowfish, CAST5, DES, AES, Twofish, Serpent, rfc2268 (rc2), SEED,
+ Poly1305, Camellia, ChaCha20, IDEA, Salsa, SM4, Blake-2, CRC, MD2, MD4, MD5,
+ RIPE-MD160, SM3, SHA-1, SHA-256, SHA-512, SHA3-224, SHA3-256, SHA3-384,
+ SHA3-512, SHAKE128, SHAKE256, Tiger, Whirlpool, DSA, DSA2, ElGamal, RSA, ECC
+ (Curve25519, sec256k1, GOST R 34.10-2001 and GOST R 34.10-2012, etc.)
+Original-Maintainer: Debian GnuTLS Maintainers <pkg-gnutls-maint@lists.alioth.debian.org>
+
+Package: libgdbm-compat4
+Source: gdbm
+Version: 1.23-1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 41
+Depends: libc6 (>= 2.33), libgdbm6 (>= 1.16)
+Filename: ./libgdbm-compat4_1.23-1_arm64.deb
+Size: 6294
+MD5sum: 97bc8473af48089bcd3ffa2daf1d7c2f
+SHA1: 536d50c1583d552ed691b2c9efd50df513934a2a
+SHA256: 819cc2c04e24caff921b3ceb349b1476675648e035b43f86f8a7a81322ba95c8
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://gnu.org/software/gdbm
+Description: GNU dbm database routines (legacy support runtime version)
+ GNU dbm ('gdbm') is a library of database functions that use extendible
+ hashing and works similarly to the standard UNIX 'dbm' functions.
+ .
+ The basic use of 'gdbm' is to store key/data pairs in a data file, thus
+ providing a persistent version of the 'dictionary' Abstract Data Type
+ ('hash' to perl programmers).
+ This package includes library files, required to run old programs,
+ that use legacy 'dbm' interface. For new programs, please use modern
+ interface, provided by libgdbm6 and libgdbm-dev.
+Original-Maintainer: Nicolas Mora <babelouest@debian.org>
+
+Package: libgdbm6
+Source: gdbm
+Version: 1.23-1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 99
+Depends: libc6 (>= 2.33)
+Suggests: gdbm-l10n (= 1.23-1)
+Filename: ./libgdbm6_1.23-1_arm64.deb
+Size: 34070
+MD5sum: 6256a5a62cc391b218a8779c29c96295
+SHA1: fd769a8cac4e0014da26fd89801eb814993ebd53
+SHA256: 66551e3d26e5c401b2aa69ff2093150893ea8df400edc4540673f3985f0b7cab
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://gnu.org/software/gdbm
+Description: GNU dbm database routines (runtime version)
+ GNU dbm ('gdbm') is a library of database functions that use extendible
+ hashing and works similarly to the standard UNIX 'dbm' functions.
+ .
+ The basic use of 'gdbm' is to store key/data pairs in a data file, thus
+ providing a persistent version of the 'dictionary' Abstract Data Type
+ ('hash' to perl programmers).
+Original-Maintainer: Nicolas Mora <babelouest@debian.org>
+
+Package: libglib2.0-0
+Source: glib2.0
+Version: 2.72.4-0ubuntu2.11
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 4154
+Depends: libc6 (>= 2.34), libffi8 (>= 3.4), libmount1 (>= 2.35.2-7~), libpcre3, libselinux1 (>= 3.1~), zlib1g (>= 1:1.2.2)
+Recommends: libglib2.0-data, shared-mime-info, xdg-user-dirs
+Breaks: gimp (<< 2.10.14-3~), glib-networking-tests (<< 2.70.0~), gnome-keyring (<< 40.0-3~), gnome-shell (<< 42.9-0ubuntu2.1~), libgirepository-1.0-1 (<< 1.62.0-4~), libgladeui-2-6 (<< 3.22.2), libsoup2.4-tests (<< 2.72.0-3~)
+Filename: ./libglib2.0-0_2.72.4-0ubuntu2.11_arm64.deb
+Size: 1436408
+MD5sum: 3ed794e4ec02d05e7afad4e6ab0786d7
+SHA1: 798ef681a6e0ca124db8c652cf69e2057f859e47
+SHA256: dd637fc85cc9d9c0b268925761edc5602ef2e0c0639e36aab4971771e4c4951f
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://wiki.gnome.org/Projects/GLib
+Description: GLib library of C routines
+ GLib is a library containing many useful C routines for things such
+ as trees, hashes, lists, and strings.  It is a useful general-purpose
+ C library used by projects such as GTK+, GIMP, and GNOME.
+ .
+ This package contains the shared libraries.
+Original-Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+
+Package: libgmp10
+Source: gmp
+Version: 2:6.2.1+dfsg-3ubuntu1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 504
+Depends: libc6 (>= 2.17)
+Breaks: libmath-gmp-perl (<< 2.20-1), libmath-prime-util-gmp-perl (<< 0.51-2), postgresql-pgmp (<< 1.0.3-1)
+Filename: ./libgmp10_2%3a6.2.1+dfsg-3ubuntu1_arm64.deb
+Size: 240242
+MD5sum: a85730a6c597eeb5b94a4fb1f6a64f82
+SHA1: b1d45ef3c3a2bfcc9625a56e2215e75b2b26ad71
+SHA256: 32233a3bf7c8b19e86ef3629334f0bece716bb163605d12e0d3a443d57a401d7
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://gmplib.org/
+Description: Multiprecision arithmetic library
+ GNU MP is a programmer's library for arbitrary precision
+ arithmetic (ie, a bignum package).  It can operate on signed
+ integer, rational, and floating point numeric types.
+ .
+ It has a rich set of functions, and the functions have a regular
+ interface.
+Original-Maintainer: Debian Science Team <debian-science-maintainers@lists.alioth.debian.org>
+
+Package: libgnutls30
+Source: gnutls28
+Version: 3.7.3-4ubuntu1.9
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 2316
+Depends: libc6 (>= 2.34), libgmp10 (>= 2:6.2.1+dfsg), libhogweed6 (>= 3.6), libidn2-0 (>= 2.0.0), libnettle8 (>= 3.7~), libp11-kit0 (>= 0.23.18.1), libtasn1-6 (>= 4.14), libunistring2 (>= 0.9.7)
+Suggests: gnutls-bin
+Filename: ./libgnutls30_3.7.3-4ubuntu1.9_arm64.deb
+Size: 926354
+MD5sum: 2d5219a7b23577a3ac4700d63282d342
+SHA1: 584f397876f3808e6bb4d94686ff9c5535e3430e
+SHA256: cce4bf33fa79446ddee42a992e569f12a57c1a6f8916a2e8349249be0f7ad655
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.gnutls.org/
+Description: GNU TLS library - main runtime library
+ GnuTLS is a portable library which implements the Transport Layer
+ Security (TLS 1.0, 1.1, 1.2, 1.3) and Datagram
+ Transport Layer Security (DTLS 1.0, 1.2) protocols.
+ .
+ GnuTLS features support for:
+  - certificate path validation, as well as DANE and trust on first use.
+  - the Online Certificate Status Protocol (OCSP).
+  - public key methods, including RSA and Elliptic curves, as well as password
+    and key authentication methods such as SRP and PSK protocols.
+  - all the strong encryption algorithms, including AES and Camellia.
+  - CPU-assisted cryptography with VIA padlock and AES-NI instruction sets.
+  - HSMs and cryptographic tokens, via PKCS #11.
+ .
+ This package contains the main runtime library.
+Original-Maintainer: Debian GnuTLS Maintainers <pkg-gnutls-maint@lists.alioth.debian.org>
+
+Package: libgomp1
+Source: gcc-12
+Version: 12.3.0-1ubuntu1~22.04.4
+Architecture: arm64
+Maintainer: Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 304
+Depends: gcc-12-base (= 12.3.0-1ubuntu1~22.04.4), libc6 (>= 2.34)
+Breaks: gcc-4.3 (<< 4.3.6-1), gcc-4.4 (<< 4.4.6-4), gcc-4.5 (<< 4.5.3-2)
+Filename: ./libgomp1_12.3.0-1ubuntu1~22.04.4_arm64.deb
+Size: 124098
+MD5sum: 80f89bc87c39af0d6c4e4d00f8e51c02
+SHA1: 470f6b71fba6232413ee4c6fef0c258893c89945
+SHA256: a58008e3fddf4db45bbfec582a6d20aedcdb22b14dc9ac9f9ac9e54bbf71098e
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://gcc.gnu.org/
+Description: GCC OpenMP (GOMP) support library
+ GOMP is an implementation of OpenMP for the C, C++, and Fortran compilers
+ in the GNU Compiler Collection.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: libgpg-error0
+Source: libgpg-error
+Version: 1.43-3
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 180
+Depends: libc6 (>= 2.34)
+Recommends: libgpg-error-l10n
+Filename: ./libgpg-error0_1.43-3_arm64.deb
+Size: 69370
+MD5sum: cc25e3d51ad51cb11ff5f6c8bce6f4f3
+SHA1: 847f5e55e17a13a2a18ca6fb147649feb1291ece
+SHA256: ffa9029cdeb2786e0db1f614f3d2205f75f466a66b25e22aa89ecdf814491875
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.gnupg.org/related_software/libgpg-error/
+Description: GnuPG development runtime library
+ Library that defines common error values, messages, and common
+ runtime functionality for all GnuPG components.  Among these are GPG,
+ GPGSM, GPGME, GPG-Agent, libgcrypt, pinentry, SmartCard Daemon and
+ possibly more in the future.
+ .
+ It will likely be renamed "gpgrt" in the future.
+Original-Maintainer: Debian GnuPG Maintainers <pkg-gnupg-maint@lists.alioth.debian.org>
+
+Package: libgssapi-krb5-2
+Source: krb5
+Version: 1.19.2-2ubuntu0.12
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 441
+Depends: libc6 (>= 2.33), libcom-err2 (>= 1.43.9), libk5crypto3 (>= 1.16), libkrb5-3 (= 1.19.2-2ubuntu0.12), libkrb5support0 (>= 1.15~beta1)
+Suggests: krb5-doc, krb5-user
+Breaks: moonshot-gss-eap (<= 1.0)
+Filename: ./libgssapi-krb5-2_1.19.2-2ubuntu0.12_arm64.deb
+Size: 141626
+MD5sum: 4e42a99b1ce62320dc325f6f0275dfda
+SHA1: d9f6dac95ba3a9aa7f0c7cdc42ba44c837c7fe59
+SHA256: a7fe819916dba984d3aec5ad866260247d2fbe6c2ee9f8961ac5acc1a024e345
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://web.mit.edu/kerberos/
+Description: MIT Kerberos runtime libraries - krb5 GSS-API Mechanism
+ Kerberos is a system for authenticating users and services on a network.
+ Kerberos is a trusted third-party service.  That means that there is a
+ third party (the Kerberos server) that is trusted by all the entities on
+ the network (users and services, usually called "principals").
+ .
+ This is the MIT reference implementation of Kerberos V5.
+ .
+ This package contains the runtime library for the MIT Kerberos
+ implementation of GSS-API used by applications and Kerberos clients.
+Original-Maintainer: Sam Hartman <hartmans@debian.org>
+
+Package: libhogweed6
+Source: nettle
+Version: 3.7.3-1build2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 330
+Depends: libc6 (>= 2.17), libgmp10 (>= 2:6.2.1+dfsg), libnettle8
+Filename: ./libhogweed6_3.7.3-1build2_arm64.deb
+Size: 197036
+MD5sum: 7d26939161fc4bc8ca1e61d9ed3876a7
+SHA1: 97c225016c913bb7bd8aa9c3c6f8019b5783c5e9
+SHA256: 844e5d093dd3982a85c134d47a9e22b129123fb817eb3eea96e936805b0f5170
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://www.lysator.liu.se/~nisse/nettle/
+Description: low level cryptographic library (public-key cryptos)
+ Nettle is a cryptographic library that is designed to fit easily in more or
+ less any context: In crypto toolkits for object-oriented languages (C++,
+ Python, Pike, ...), in applications like LSH or GNUPG, or even in kernel
+ space.
+ .
+ It tries to solve a problem of providing a common set of cryptographic
+ algorithms for higher-level applications by implementing a
+ context-independent set of cryptographic algorithms. In that light, Nettle
+ doesn't do any memory allocation or I/O, it simply provides the
+ cryptographic algorithms for the application to use in any environment and
+ in any way it needs.
+ .
+ This package contains the asymmetric cryptographic algorithms, which,
+ require the GNU multiple precision arithmetic library (libgmp) for
+ their large integer computations.
+Original-Maintainer: Magnus Holmgren <holmgren@debian.org>
+
+Package: libhwasan0
+Source: gcc-12
+Version: 12.3.0-1ubuntu1~22.04.4
+Architecture: arm64
+Maintainer: Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 3149
+Depends: gcc-12-base (= 12.3.0-1ubuntu1~22.04.4), libc6 (>= 2.34), libgcc-s1 (>= 3.3)
+Filename: ./libhwasan0_12.3.0-1ubuntu1~22.04.4_arm64.deb
+Size: 1119676
+MD5sum: d3ac8e095f3fa5c63c6c8cffb111cec7
+SHA1: 68c634789d85883d9d0ff8807f8f662d6066a04b
+SHA256: 37e8731350e615e6fd59d60a9acf7385ee815492ea03b1718dd4ca0ada404911
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://gcc.gnu.org/
+Description: AddressSanitizer -- a fast memory error detector
+ AddressSanitizer (HWASan) is a fast memory error detector.  It finds
+ use-after-free and {heap,stack,global}-buffer overflow bugs in C/C++ programs.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: libicu70
+Source: icu
+Version: 70.1-2ubuntu1.2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 34292
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 12)
+Breaks: libiculx63 (<< 63.1-5), openttd (<< 1.8.0-2~)
+Replaces: libiculx63 (<< 63.1-5)
+Filename: ./libicu70_70.1-2ubuntu1.2_arm64.deb
+Size: 10511390
+MD5sum: 40dbb73c4cf292f545a725190fbeee72
+SHA1: 0eefe2f6b1978dfa82829f13d04f3462ff1afe45
+SHA256: 0d7f17d58a2e0fcb22b6f1983dc1a53826e5a06f79580c95a2d8736020478224
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://icu.unicode.org/
+Description: International Components for Unicode
+ ICU is a C++ and C library that provides robust and full-featured
+ Unicode and locale support.  This package contains the runtime
+ libraries for ICU.
+Original-Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+
+Package: libidn2-0
+Source: libidn2
+Version: 2.3.2-2build1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 212
+Depends: libc6 (>= 2.17), libunistring2 (>= 0.9.7)
+Filename: ./libidn2-0_2.3.2-2build1_arm64.deb
+Size: 66964
+MD5sum: 4023f70bd9aa575becc48313c151b602
+SHA1: 9c285f504ef2d4476a863445a80af35c1db8aaa2
+SHA256: aeb29cc8deedc0710a97e44088ef0271dfe1197e77c0a0fc0c5602e14aeb938f
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.gnu.org/software/libidn/#libidn2
+Description: Internationalized domain names (IDNA2008/TR46) library
+ Libidn2 implements the revised algorithm for internationalized domain
+ names called IDNA2008/TR46.
+ .
+ This package contains runtime libraries.
+Original-Maintainer: Debian Libidn team <help-libidn@gnu.org>
+
+Package: libisl23
+Source: isl
+Version: 0.24-2build1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 2107
+Depends: libc6 (>= 2.17), libgmp10 (>= 2:6.2.1+dfsg)
+Breaks: libisl-dbg (<< 0.19)
+Replaces: libisl-dbg (<< 0.19)
+Filename: ./libisl23_0.24-2build1_arm64.deb
+Size: 688630
+MD5sum: 6d80ae2ebc09b6416443b66ed478b3d8
+SHA1: 225701e02899755a53e10909f9cdd1afd4081b19
+SHA256: 1e6e12c1ec8aa83839fe9451b533bfe5bf63b44b0e66a71c1e41706c481fb6e9
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://isl.gforge.inria.fr/
+Description: manipulating sets and relations of integer points bounded by linear constraints
+ isl is a library for manipulating sets and relations of integer points
+ bounded by linear constraints. Supported operations on sets include
+ intersection, union, set difference, emptiness check, convex hull,
+ (integer) affine hull, integer projection, and computing the lexicographic
+ minimum using parametric integer programming. It also includes an ILP solver
+ based on generalized basis reduction.
+ .
+ This package contains the runtime library.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: libitm1
+Source: gcc-12
+Version: 12.3.0-1ubuntu1~22.04.4
+Architecture: arm64
+Maintainer: Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 110
+Depends: gcc-12-base (= 12.3.0-1ubuntu1~22.04.4), libc6 (>= 2.34)
+Filename: ./libitm1_12.3.0-1ubuntu1~22.04.4_arm64.deb
+Size: 28540
+MD5sum: bed774ba93f82ab6201262c2f7daa309
+SHA1: e31ae9d7eeffcbc7fa544b28376488fc169036a6
+SHA256: 8d79260ae3a5decec8b1a560ff5f92010a3f11934bbc1e94020337e244089fde
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://gcc.gnu.org/
+Description: GNU Transactional Memory Library
+ GNU Transactional Memory Library (libitm) provides transaction support for
+ accesses to the memory of a process, enabling easy-to-use synchronization of
+ accesses to shared memory by several threads.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: libjsoncpp25
+Source: libjsoncpp
+Version: 1.9.5-3
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 211
+Depends: libc6 (>= 2.17), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11)
+Filename: ./libjsoncpp25_1.9.5-3_arm64.deb
+Size: 76612
+MD5sum: 8829f35efbc103ca52035fdf53579fb0
+SHA1: 43e47d507c7e135214633f4f4d982ac2a5d7556a
+SHA256: 013cf07cb9210e11abbcd07c02f0279fd6e3112a03ee6750afc98fab0e8b1ffa
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/open-source-parsers/jsoncpp
+Description: library for reading and writing JSON for C++
+ jsoncpp is an implementation of a JSON reader and writer in C++. JSON
+ (JavaScript Object Notation) is a lightweight data-interchange format
+ that it is easy to parse and redable for human. It is useful for
+ building config files, network communications protocols, etc.
+ .
+ This library provides following features:
+ .
+  * High-level data structures for collecting data from JSON.
+  * Easy-to-use reader and writer.
+Original-Maintainer: Timo Röhling <roehling@debian.org>
+
+Package: libk5crypto3
+Source: krb5
+Version: 1.19.2-2ubuntu0.12
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 290
+Depends: libc6 (>= 2.33), libkrb5support0 (>= 1.16)
+Suggests: krb5-doc, krb5-user
+Breaks: libgssapi-krb5-2 (<= 1.18~), libkrb5-3 (<= 1.18~)
+Filename: ./libk5crypto3_1.19.2-2ubuntu0.12_arm64.deb
+Size: 91884
+MD5sum: 7174632512ede56ed97dcd5ebd7bfcd8
+SHA1: bd6a3eeef4734d3b3a327fa1d9957f35e491e64f
+SHA256: 93e961e0739ebac835df48b7bf228d423979936c7a90b4cf5c0dee6aa2a2f8a7
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://web.mit.edu/kerberos/
+Description: MIT Kerberos runtime libraries - Crypto Library
+ Kerberos is a system for authenticating users and services on a network.
+ Kerberos is a trusted third-party service.  That means that there is a
+ third party (the Kerberos server) that is trusted by all the entities on
+ the network (users and services, usually called "principals").
+ .
+ This is the MIT reference implementation of Kerberos V5.
+ .
+ This package contains the runtime cryptography libraries used by
+ applications and Kerberos clients.
+Original-Maintainer: Sam Hartman <hartmans@debian.org>
+
+Package: libkeyutils1
+Source: keyutils
+Version: 1.6.1-2ubuntu3
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 42
+Depends: libc6 (>= 2.17)
+Filename: ./libkeyutils1_1.6.1-2ubuntu3_arm64.deb
+Size: 10140
+MD5sum: 61d015db75d7a8ddca68beee40d62783
+SHA1: 9897eee88a364ee1f8bb2c87a4b0a31523ee0e23
+SHA256: fc26b34c487ea5187585ee0f2c67c738b97e8bae434cca4b546d86743b9e6c80
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://people.redhat.com/~dhowells/keyutils/
+Description: Linux Key Management Utilities (library)
+ Keyutils is a set of utilities for managing the key retention facility in the
+ kernel, which can be used by filesystems, block devices and more to gain and
+ retain the authorization and encryption keys required to perform secure
+ operations.
+ .
+ This package provides a wrapper library for the key management facility system
+ calls.
+Original-Maintainer: Christian Kastner <ckk@debian.org>
+
+Package: libkrb5-3
+Source: krb5
+Version: 1.19.2-2ubuntu0.12
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 1017
+Depends: libc6 (>= 2.34), libcom-err2 (>= 1.43.9), libk5crypto3 (>= 1.18.2), libkeyutils1 (>= 1.5.9), libkrb5support0 (= 1.19.2-2ubuntu0.12), libssl3 (>= 3.0.0~~alpha1)
+Recommends: krb5-locales
+Suggests: krb5-doc, krb5-user
+Breaks: libapache2-mod-auth-kerb (<= 5.4-2.4), libsmbclient (<= 2:3.6.1-2), sssd (<= 1.2.1-4.3)
+Filename: ./libkrb5-3_1.19.2-2ubuntu0.12_arm64.deb
+Size: 356558
+MD5sum: c0bd85ab3f7480a307efb9e0dbc479ae
+SHA1: 13b79bf495a8d29850aedf4f5e22b718e1a2cd5a
+SHA256: bad00654965c864f5016c6e7813dc4f35bdd784e5817fbf477e234f180b34556
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://web.mit.edu/kerberos/
+Description: MIT Kerberos runtime libraries
+ Kerberos is a system for authenticating users and services on a network.
+ Kerberos is a trusted third-party service.  That means that there is a
+ third party (the Kerberos server) that is trusted by all the entities on
+ the network (users and services, usually called "principals").
+ .
+ This is the MIT reference implementation of Kerberos V5.
+ .
+ This package contains the runtime library for the main Kerberos v5 API
+ used by applications and Kerberos clients.
+Original-Maintainer: Sam Hartman <hartmans@debian.org>
+
+Package: libkrb5support0
+Source: krb5
+Version: 1.19.2-2ubuntu0.12
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 166
+Depends: libc6 (>= 2.34)
+Breaks: libgssapi-krb5-2 (<< 1.13~alpha1-1), libk5crypto3 (<< 1.16), libkadm5clnt-mit9 (<< 1.13~alpha1-1), libkadm5srv-mit9 (<< 1.13~alpha1-1), libkdb5-8 (<< 1.16)
+Filename: ./libkrb5support0_1.19.2-2ubuntu0.12_arm64.deb
+Size: 33922
+MD5sum: d65ab46a3c1c9533a60a703da3ce9280
+SHA1: 16e7ec90c7ac2a78bbcb692968504d2a64b91765
+SHA256: 88b9b95beeb55434e2826d1d6b98a0af5b13ead2d9a2c6be67da0fa0b4921a0f
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://web.mit.edu/kerberos/
+Description: MIT Kerberos runtime libraries - Support library
+ Kerberos is a system for authenticating users and services on a network.
+ Kerberos is a trusted third-party service.  That means that there is a
+ third party (the Kerberos server) that is trusted by all the entities on
+ the network (users and services, usually called "principals").
+ .
+ This is the MIT reference implementation of Kerberos V5.
+ .
+ This package contains an internal runtime support library used by other
+ Kerberos libraries.
+Original-Maintainer: Sam Hartman <hartmans@debian.org>
+
+Package: libldap-2.5-0
+Source: openldap
+Version: 2.5.20+dfsg-0ubuntu0.22.04.1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 558
+Depends: libc6 (>= 2.34), libgnutls30 (>= 3.7.2), libsasl2-2 (>= 2.1.27+dfsg2)
+Recommends: libldap-common
+Conflicts: ldap-utils (<= 2.1.23-1)
+Replaces: libldap-2.3-0, libldap2
+Filename: ./libldap-2.5-0_2.5.20+dfsg-0ubuntu0.22.04.1_arm64.deb
+Size: 181526
+MD5sum: cf118c80261c5d203b357bef5be19a92
+SHA1: d2df0ac888d803dd21a3188bd3e21f33466eb9a2
+SHA256: 305ec2bf85ad8e8a6309b1a48e601f172503a267ca90d511ccbb098cdf009d6b
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.openldap.org/
+Description: OpenLDAP libraries
+ These are the run-time libraries for the OpenLDAP (Lightweight Directory
+ Access Protocol) servers and clients.
+Original-Maintainer: Debian OpenLDAP Maintainers <pkg-openldap-devel@lists.alioth.debian.org>
+
+Package: liblsan0
+Source: gcc-12
+Version: 12.3.0-1ubuntu1~22.04.4
+Architecture: arm64
+Maintainer: Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 2959
+Depends: gcc-12-base (= 12.3.0-1ubuntu1~22.04.4), libc6 (>= 2.34), libgcc-s1 (>= 3.3)
+Filename: ./liblsan0_12.3.0-1ubuntu1~22.04.4_arm64.deb
+Size: 1038258
+MD5sum: 6d2e1dee96969e29b2062d411d70837f
+SHA1: 4bf1ca4c1b1752acf55337dfbc7e71d3cc0dd83f
+SHA256: 0438b585cd294971f3ec28e29d007920bb936e052f982ae79944b26597d4af88
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://gcc.gnu.org/
+Description: LeakSanitizer -- a memory leak detector (runtime)
+ LeakSanitizer (Lsan) is a memory leak detector which is integrated
+ into AddressSanitizer.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: liblz4-1
+Source: lz4
+Version: 1.9.3-2build2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 132
+Depends: libc6 (>= 2.17)
+Breaks: liblz4-1a
+Replaces: liblz4-1a
+Filename: ./liblz4-1_1.9.3-2build2_arm64.deb
+Size: 57640
+MD5sum: 2df0c4f7938941eb9b72491ec76ad3e0
+SHA1: 32c784043ab84237de58a234ab7f4bb0b5a9dd4f
+SHA256: 3e2274893e0963c758f0d18ba80d033736909373247a7deb211e9ff590a09133
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/Cyan4973/lz4
+Description: Fast LZ compression algorithm library - runtime
+ LZ4 is a very fast lossless compression algorithm, providing compression speed
+ at 400 MB/s per core, scalable with multi-cores CPU. It also features an
+ extremely fast decoder, with speed in multiple GB/s per core, typically
+ reaching RAM speed limits on multi-core systems.
+ .
+ This package includes the shared library.
+Original-Maintainer: Nobuhiro Iwamatsu <iwamatsu@debian.org>
+
+Package: liblzma5
+Source: xz-utils
+Version: 5.2.5-2ubuntu1.2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 278
+Depends: libc6 (>= 2.34)
+Breaks: liblzma2 (<< 5.1.1alpha+20110809-3~)
+Filename: ./liblzma5_5.2.5-2ubuntu1.2_arm64.deb
+Size: 98546
+MD5sum: 183e6c40cb73d9cc3ba7117502dd328c
+SHA1: d58c2d58c4d37d868b4821dec15a3b088e3758e8
+SHA256: e98ef4ff8c23c34fd2fd13a341d69fd1240a0af790682c3afb93dac6c87d995a
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://tukaani.org/xz/
+Description: XZ-format compression library
+ XZ is the successor to the Lempel-Ziv/Markov-chain Algorithm
+ compression format, which provides memory-hungry but powerful
+ compression (often better than bzip2) and fast, easy decompression.
+ .
+ The native format of liblzma is XZ; it also supports raw (headerless)
+ streams and the older LZMA format used by lzma. (For 7-Zip's related
+ format, use the p7zip package instead.)
+Original-Maintainer: Jonathan Nieder <jrnieder@gmail.com>
+
+Package: libmagic-mgc
+Source: file
+Version: 1:5.41-3ubuntu0.1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 7128
+Breaks: libmagic1 (<< 1:5.28-4~)
+Replaces: libmagic1 (<< 1:5.28-4~)
+Filename: ./libmagic-mgc_1%3a5.41-3ubuntu0.1_arm64.deb
+Size: 257310
+MD5sum: c980d69d2431d4d60a32a26b095e661d
+SHA1: f20d30e762dc6c4036f70f255fc46cc6d055aa1e
+SHA256: 473256b36775f06dc5f9b12f1802283f9d6c3fdd7b8c32fb1bee7557b21c7087
+Section: libs
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.darwinsys.com/file/
+Description: File type determination library using "magic" numbers (compiled magic file)
+ This package provides the compiled magic file "magic.mgc". It has
+ been separated from libmagic1 in order to meet the multiarch
+ requirements without breaking applications that expect this file
+ at its absolute path.
+Original-Maintainer: Christoph Biedl <debian.axhn@manchmal.in-ulm.de>
+
+Package: libmagic1
+Source: file
+Version: 1:5.41-3ubuntu0.1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 213
+Depends: libbz2-1.0, libc6 (>= 2.33), liblzma5 (>= 5.1.1alpha+20120614), zlib1g (>= 1:1.1.4), libmagic-mgc (= 1:5.41-3ubuntu0.1)
+Suggests: file
+Filename: ./libmagic1_1%3a5.41-3ubuntu0.1_arm64.deb
+Size: 84970
+MD5sum: 63aaddbd5e4b6dda70455a2577e03e57
+SHA1: 6dee5fceac7ce36cc94263b71f73b042a3f6e51b
+SHA256: 7c5130462313694453965d42ea2b9af1b1886e9598709fea6eb59b19801bd875
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.darwinsys.com/file/
+Description: Recognize the type of data in a file using "magic" numbers - library
+ This library can be used to classify files according to magic number
+ tests. It implements the core functionality of the file command.
+Original-Maintainer: Christoph Biedl <debian.axhn@manchmal.in-ulm.de>
+
+Package: libmd0
+Source: libmd
+Version: 1.0.4-1build1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 67
+Depends: libc6 (>= 2.33)
+Filename: ./libmd0_1.0.4-1build1_arm64.deb
+Size: 23844
+MD5sum: 0a962221f79352a430b12a830a1c9c43
+SHA1: a1d0493fd18d2ad1418af275dde1e07f01f28912
+SHA256: 6f87f19f71411a94ae370f7f9bcf4c7dfb5d4393f11de99634ac3137448ad678
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.hadrons.org/software/libmd/
+Description: message digest functions from BSD systems - shared library
+ The libmd library provides various message digest ("hash") functions,
+ as found on various BSDs on a library with the same name and with a
+ compatible API.
+Original-Maintainer: Guillem Jover <guillem@debian.org>
+
+Package: libmnl0
+Source: libmnl
+Version: 1.0.4-3build2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 42
+Depends: libc6 (>= 2.17)
+Filename: ./libmnl0_1.0.4-3build2_arm64.deb
+Size: 12908
+MD5sum: 13fb16023c0b7f480946e0e55608aaf2
+SHA1: 7193c1bf2fe4622202fb37ec218bea707a0e7175
+SHA256: 225e80ab05283fca43a3d6c717d33f92703893c4fb725a3c4c6c6ced536c31e2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://netfilter.org/projects/libmnl/
+Description: minimalistic Netlink communication library
+ libmnl is a minimalistic user-space library oriented to Netlink developers.
+ There are a lot of common tasks in parsing, validating, constructing of
+ both the Netlink header and TLVs that are repetitive and easy to get wrong.
+ This library aims to provide simple helpers that allows you to re-use code
+ and to avoid re-inventing the wheel.
+ .
+ The main features of this library are:
+ .
+ Small: the shared library requires around 30KB for an x86-based computer.
+ .
+ Simple: this library avoids complexity and elaborated abstractions that
+ tend to hide Netlink details.
+ .
+ Easy to use: the library simplifies the work for Netlink-wise developers.
+ It provides functions to make socket handling, message building,
+ validating, parsing and sequence tracking, easier.
+ .
+ Easy to re-use: you can use the library to build your own abstraction
+ layer on top of this library.
+ .
+ Decoupling: the interdependency of the main bricks that compose the
+ library is reduced, i.e. the library provides many helpers, but the
+ programmer is not forced to use them.
+ .
+ This package contains the shared libraries needed to run programs that use
+ the minimalistic Netlink communication library.
+Original-Maintainer: Debian Netfilter Packaging Team <pkg-netfilter-team@lists.alioth.debian.org>
+
+Package: libmount1
+Source: util-linux
+Version: 2.37.2-4ubuntu3.6
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 391
+Depends: libblkid1 (>= 2.17.2), libc6 (>= 2.34), libselinux1 (>= 3.1~)
+Suggests: cryptsetup-bin
+Filename: ./libmount1_2.37.2-4ubuntu3.6_arm64.deb
+Size: 120768
+MD5sum: 246be96dd3a922607257c30c652e4dbe
+SHA1: acfcac313bf57ba96af19289cca54b2f4175a1f6
+SHA256: a0a733b6fe171af62dc034eebe439ba680a108ae23e518c637e7adfe42236c01
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.kernel.org/pub/linux/utils/util-linux/
+Description: device mounting library
+ This device mounting library is used by mount and umount helpers.
+Original-Maintainer: util-linux packagers <util-linux@packages.debian.org>
+
+Package: libmpc3
+Source: mpclib3
+Version: 1.2.1-2build1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 121
+Depends: libc6 (>= 2.17), libgmp10 (>= 2:6.2.1+dfsg), libmpfr6 (>= 4.0.0)
+Filename: ./libmpc3_1.2.1-2build1_arm64.deb
+Size: 48084
+MD5sum: 837586e4f090c2727a7dd6b3ff087e0f
+SHA1: 699a861aa4a78913db76dfb384d2cb1d456cc4e7
+SHA256: 7f6fc0fdb744474a5f49077c37bc848af64392eb970fddf447092f190a3fe635
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://www.multiprecision.org/mpc/
+Description: multiple precision complex floating-point library
+ MPC is a portable library written in C for arbitrary precision
+ arithmetic on complex numbers providing correct rounding. For the time
+ being, it contains all arithmetic operations over complex numbers, the
+ exponential and the logarithm functions, the trigonometric and
+ hyperbolic functions.
+ .
+ Ultimately, it should implement a multiprecision equivalent of the ISO
+ C99 standard.
+ .
+ It builds upon the GNU MP and the MPFR libraries.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: libmpdec3
+Source: mpdecimal
+Version: 2.5.1-2build2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 246
+Depends: libc6 (>= 2.32), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 5.2)
+Breaks: libpython3.8-stdlib (<< 2.8.5-2)
+Filename: ./libmpdec3_2.5.1-2build2_arm64.deb
+Size: 88962
+MD5sum: ec729c0563fd3d1eb1f44b3fbd165551
+SHA1: 1a089dda7599205dadf14b7e2b192303b6bd212e
+SHA256: e5dcef803ee13a0ef22d5970e7f99e976760d955474b73fd5360b24995a281ee
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.bytereef.org/mpdecimal/index.html
+Description: library for decimal floating point arithmetic (runtime library)
+ mpdecimal is a package for correctly-rounded arbitrary precision decimal
+ floating point arithmetic.
+Original-Maintainer: Matthias Klose <doko@debian.org>
+
+Package: libmpfr6
+Source: mpfr4
+Version: 4.1.0-3build3
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 1134
+Depends: libc6 (>= 2.17), libgmp10 (>= 2:6.2.1+dfsg)
+Breaks: libgmp3 (<< 4.1.4-3), libmpc3 (<< 1.1.0-1~)
+Filename: ./libmpfr6_4.1.0-3build3_arm64.deb
+Size: 245284
+MD5sum: 9a728f9be1d38f5c85976b5cd9f92b13
+SHA1: 5f9487a02d496104ea7cfe9b4cfa0d2d84e8cefe
+SHA256: cef55f2fe8a149d8d460140a10b8e8539ada9f7fbfa3a44f77ac2a049b3baaa2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.mpfr.org/
+Description: multiple precision floating-point computation
+ MPFR provides a library for multiple-precision floating-point computation
+ with correct rounding.  The computation is both efficient and has a
+ well-defined semantics. It copies the good ideas from the
+ ANSI/IEEE-754 standard for double-precision floating-point arithmetic
+ (53-bit mantissa).
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: libncurses6
+Source: ncurses
+Version: 6.3-2ubuntu0.4
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 303
+Depends: libtinfo6 (= 6.3-2ubuntu0.4), libc6 (>= 2.34)
+Recommends: libgpm2
+Breaks: cowdancer (<< 0.89~)
+Filename: ./libncurses6_6.3-2ubuntu0.4_arm64.deb
+Size: 106986
+MD5sum: f8ca1280effa6854a67066cd914c2197
+SHA1: c3ec0a3d8c15990e48400e271011ac198e1e0a0a
+SHA256: fc69fef10112aa23f1f40eb2ac64ce8d92f2946b660cc4a6080675b6dfae5592
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://invisible-island.net/ncurses/
+Description: shared libraries for terminal handling
+ The ncurses library routines are a terminal-independent method of
+ updating character screens with reasonable optimization.
+ .
+ This package contains the shared libraries necessary to run programs
+ compiled with ncurses.
+Original-Maintainer: Craig Small <csmall@debian.org>
+
+Package: libncursesw6
+Source: ncurses
+Version: 6.3-2ubuntu0.4
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 392
+Depends: libtinfo6 (= 6.3-2ubuntu0.4), libc6 (>= 2.34)
+Recommends: libgpm2
+Filename: ./libncursesw6_6.3-2ubuntu0.4_arm64.deb
+Size: 142278
+MD5sum: 48688616cd5bfbad04923ead5048423b
+SHA1: 53d100d20461707f4972c62b39d6edfd99181138
+SHA256: f08a10259e8e5efe9c0c65d05187b0a5563d27431e56af2366767f35c52e4749
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://invisible-island.net/ncurses/
+Description: shared libraries for terminal handling (wide character support)
+ The ncurses library routines are a terminal-independent method of
+ updating character screens with reasonable optimization.
+ .
+ This package contains the shared libraries necessary to run programs
+ compiled with ncursesw, which includes support for wide characters.
+Original-Maintainer: Craig Small <csmall@debian.org>
+
+Package: libnettle8
+Source: nettle
+Version: 3.7.3-1build2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 340
+Depends: libc6 (>= 2.17)
+Filename: ./libnettle8_3.7.3-1build2_arm64.deb
+Size: 169784
+MD5sum: f9401314baac187156abc7d1937fefa3
+SHA1: 3e971f6039ea090fe82b5a3d0a5d92616e238140
+SHA256: bcd667d9a51c2474f7ffc52807ab4a24f8b877b6da1a6f5b75e50e48ec4d634a
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://www.lysator.liu.se/~nisse/nettle/
+Description: low level cryptographic library (symmetric and one-way cryptos)
+ Nettle is a cryptographic library that is designed to fit easily in more or
+ less any context: In crypto toolkits for object-oriented languages (C++,
+ Python, Pike, ...), in applications like LSH or GNUPG, or even in kernel
+ space.
+ .
+ It tries to solve a problem of providing a common set of cryptographic
+ algorithms for higher-level applications by implementing a
+ context-independent set of cryptographic algorithms. In that light, Nettle
+ doesn't do any memory allocation or I/O, it simply provides the
+ cryptographic algorithms for the application to use in any environment and
+ in any way it needs.
+ .
+ This package contains the symmetric and one-way cryptographic
+ algorithms. To avoid having this package depend on libgmp, the
+ asymmetric cryptos reside in a separate library, libhogweed.
+Original-Maintainer: Magnus Holmgren <holmgren@debian.org>
+
+Package: libnghttp2-14
+Source: nghttp2
+Version: 1.43.0-1ubuntu0.5
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 192
+Depends: libc6 (>= 2.17)
+Filename: ./libnghttp2-14_1.43.0-1ubuntu0.5_arm64.deb
+Size: 76204
+MD5sum: c81df5346f6aeb1fa431971d5b2df07e
+SHA1: 6927a8afae0e7e71b43060f9e28263bfbcac4c4f
+SHA256: 6e65feb56ed6046e4fb4d7b70f4e0ab9b818af194debf5ba96d4b682147c1762
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://nghttp2.org/
+Description: library implementing HTTP/2 protocol (shared library)
+ This is an implementation of the Hypertext Transfer Protocol version
+ 2 in C. The framing layer of HTTP/2 is implemented as a reusable C
+ library.
+ .
+ This package installs a shared library.
+Original-Maintainer: Tomasz Buchert <tomasz@debian.org>
+
+Package: libnsl-dev
+Source: libnsl
+Version: 1.3.0-2build2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 351
+Depends: libnsl2 (= 1.3.0-2build2), libtirpc-dev
+Breaks: libc6-dev (<< 2.31-4)
+Replaces: libc6-dev (<< 2.31-4)
+Filename: ./libnsl-dev_1.3.0-2build2_arm64.deb
+Size: 72078
+MD5sum: 5a8e5411b34bdf5dd34762d1eb1534f2
+SHA1: 51a07d50ea72672d85ca511bfa05b3a9b98d8097
+SHA256: 4a111ee814455ebf4db3be9caec555752315048cb5ec9c4c076fe3f00da22ec9
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/thkukuk/libnsl
+Description: libnsl development files
+ This package contains the files needed for developing applications that
+ use libnsl.
+Original-Maintainer: GNU Libc Maintainers <debian-glibc@lists.debian.org>
+
+Package: libnsl2
+Source: libnsl
+Version: 1.3.0-2build2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 118
+Depends: libc6 (>= 2.33), libtirpc3 (>= 1.0.2)
+Filename: ./libnsl2_1.3.0-2build2_arm64.deb
+Size: 41420
+MD5sum: c80243a8acf7684f280c01b13cd0fd7a
+SHA1: 228a84a42b6be672089bcec148467534b88acbef
+SHA256: ab2e58eed36da75635f248fad08a2dd3fbe92c9d1f5e44eb68a99db083e9a9c3
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/thkukuk/libnsl
+Description: Public client interface for NIS(YP) and NIS+
+ This package contains the libnsl library, which contains the public client
+ interface for NIS(YP) and NIS+. This code was formerly part of glibc, but is
+ now standalone to be able to link against TI-RPC for IPv6 support.
+Original-Maintainer: GNU Libc Maintainers <debian-glibc@lists.debian.org>
+
+Package: libp11-kit0
+Source: p11-kit
+Version: 0.24.0-6ubuntu0.1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 1292
+Depends: libc6 (>= 2.34), libffi8 (>= 3.4)
+Breaks: opencryptoki (<= 3.6.1+dfsg-1)
+Filename: ./libp11-kit0_0.24.0-6ubuntu0.1_arm64.deb
+Size: 231238
+MD5sum: 0278aeef06bd7e1377a0a8cbb9e8642f
+SHA1: 0059dd5f456e88474d66dae22fdefbb3c77674ce
+SHA256: 0cfad0790be90ccb56de67e6c58a67d73e4769028eb19a2c0d799fa19478c2ff
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://p11-glue.github.io/p11-glue/p11-kit.html
+Description: library for loading and coordinating access to PKCS#11 modules - runtime
+ The p11-kit library provides a way to load and enumerate Public-Key
+ Cryptography Standard #11 modules, along with a standard configuration
+ setup for installing PKCS#11 modules so that they're discoverable. It
+ also solves problems with coordinating the use of PKCS#11 by different
+ components or libraries living in the same process.
+ .
+ This package contains the shared library required for applications loading
+ and accessing PKCS#11 modules.
+Original-Maintainer: Debian GnuTLS Maintainers <pkg-gnutls-maint@lists.alioth.debian.org>
+
+Package: libpcre2-8-0
+Source: pcre2
+Version: 10.39-3ubuntu0.2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 542
+Depends: libc6 (>= 2.17)
+Filename: ./libpcre2-8-0_10.39-3ubuntu0.2_arm64.deb
+Size: 203734
+MD5sum: 58083a1ae24394e64a3276bb7c3f903e
+SHA1: 3e519c7aaf8dd1107418219e17aa5d7bd403936f
+SHA256: fe4e89a79c959dc7df5f84133490c39230ada2f2949aa20638cfecbb1a0c52c4
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://pcre.org/
+Description: New Perl Compatible Regular Expression Library- 8 bit runtime files
+ This is PCRE2, the new implementation of PCRE, a library of functions
+ to support regular expressions whose syntax and semantics are as
+ close as possible to those of the Perl 5 language. New projects
+ should use this library in preference to the older library,
+ confusingly called pcre3 in Debian.
+ .
+ This package contains the 8 bit runtime library, which operates on
+ ASCII and UTF-8 input.
+Original-Maintainer: Matthew Vernon <matthew@debian.org>
+
+Package: libpcre3
+Source: pcre3
+Version: 2:8.39-13ubuntu0.22.04.1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 617
+Depends: libc6 (>= 2.17)
+Conflicts: libpcre3-dev (<= 4.3-3)
+Breaks: approx (<< 4.4-1~), cduce (<< 0.5.3-2~), cmigrep (<< 1.5-7~), galax (<< 1.1-7~), libpcre-ocaml (<< 6.0.1~), liquidsoap (<< 0.9.2-3~), ocsigen (<< 1.3.3-1~)
+Filename: ./libpcre3_2%3a8.39-13ubuntu0.22.04.1_arm64.deb
+Size: 231462
+MD5sum: 56f7139881da54e56af5ebfb067ba13b
+SHA1: 45309759d99d8c183da035b1c7f69046a4aab30a
+SHA256: ff6766bf08ccdb87b684339cceeb64a35bb34412b4978d7d0798a9bca6b71a22
+Section: libs
+Priority: important
+Multi-Arch: same
+Description: Old Perl 5 Compatible Regular Expression Library - runtime files
+ This is a library of functions to support regular expressions whose syntax
+ and semantics are as close as possible to those of the Perl 5 language.
+ .
+ New packages should use the newer pcre2 packages, and existing
+ packages should migrate to pcre2.
+ .
+ This package contains the runtime libraries.
+Original-Maintainer: Matthew Vernon <matthew@debian.org>
+
+Package: libperl5.34
+Source: perl
+Version: 5.34.0-3ubuntu1.11
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 27961
+Depends: libbz2-1.0, libc6 (>= 2.35), libcrypt1 (>= 1:4.1.0), libdb5.3, libgdbm-compat4 (>= 1.18-3), libgdbm6 (>= 1.18-3), zlib1g (>= 1:1.2.2.3), perl-modules-5.34 (>= 5.34.0-3ubuntu1.11)
+Suggests: sensible-utils
+Breaks: libcompress-raw-bzip2-perl (<< 2.101), libcompress-raw-zlib-perl (<< 2.101), libcompress-zlib-perl (<< 2.102), libdigest-md5-perl (<< 2.58), libdigest-sha-perl (<< 6.02), libencode-perl (<< 3.08), libfilter-perl (<< 1.60), libio-compress-base-perl (<< 2.102), libio-compress-bzip2-perl (<< 2.102), libio-compress-perl (<< 2.102), libio-compress-zlib-perl (<< 2.102), libmime-base64-perl (<< 3.16), libstorable-perl (<< 3.23), libsys-syslog-perl (<< 0.36), libthreads-perl (<< 2.26), libthreads-shared-perl (<< 1.62), libtime-hires-perl (<< 1.9767), libtime-piece-perl (<< 1.3401)
+Replaces: libarchive-tar-perl (<= 1.38-2), libcompress-raw-bzip2-perl (<< 2.101), libcompress-raw-zlib-perl (<< 2.101), libcompress-zlib-perl (<< 2.102), libdigest-md5-perl (<< 2.58), libdigest-sha-perl (<< 6.02), libencode-perl (<< 3.08), libio-compress-base-perl (<< 2.102), libio-compress-bzip2-perl (<< 2.102), libio-compress-perl (<< 2.102), libio-compress-zlib-perl (<< 2.102), libmime-base64-perl (<< 3.16), libmodule-corelist-perl (<< 2.14-2), libstorable-perl (<< 3.23), libsys-syslog-perl (<< 0.36), libthreads-perl (<< 2.26), libthreads-shared-perl (<< 1.62), libtime-hires-perl (<< 1.9767), libtime-piece-perl (<< 1.3401), perl (<< 5.22.0~), perl-base (<< 5.22.0~)
+Filename: ./libperl5.34_5.34.0-3ubuntu1.11_arm64.deb
+Size: 4699456
+MD5sum: a24bae28477a1fdd2f7e76dc8e1919ca
+SHA1: fed5deafac14509091fbb61eee1fc395e9d407d3
+SHA256: c02c0aadf67d231ebda0d9701104f7b2fb3f00850efe3238b0f6d548fa7fde9c
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://dev.perl.org/perl5/
+Description: shared Perl library
+ This package contains the shared Perl library, used by applications
+ which embed a Perl interpreter.
+ .
+ It also contains the architecture-dependent parts of the standard
+ library (and depends on perl-modules-5.34 which contains the
+ architecture-independent parts).
+Original-Maintainer: Niko Tyni <ntyni@debian.org>
+
+Package: libprocps8
+Source: procps
+Version: 2:3.3.17-6ubuntu2.1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 126
+Depends: libc6 (>= 2.34), libsystemd0 (>= 209)
+Replaces: procps (<< 1:3.3.2-1)
+Filename: ./libprocps8_2%3a3.3.17-6ubuntu2.1_arm64.deb
+Size: 35332
+MD5sum: a3c57a3d2ea7dbef9df7914937cb64e4
+SHA1: ddb88cf76dfe2bacd942b6d3920bc20253040910
+SHA256: af989708c63833697b9bbd4da9704399919cc0f0d6ac337ce876e51a24f85c1a
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://gitlab.com/procps-ng/procps
+Description: library for accessing process information from /proc
+ The libprocps library is a way of accessing information out of the /proc
+ filesystem.
+ .
+ This package contains the shared libraries necessary to run programs
+ compiled with libprocps.
+Original-Maintainer: Craig Small <csmall@debian.org>
+
+Package: libpsl5
+Source: libpsl
+Version: 0.21.0-1.2build2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 91
+Depends: libidn2-0 (>= 0.16), libc6 (>= 2.33), libunistring2 (>= 0.9.7)
+Recommends: publicsuffix (>= 20150507)
+Filename: ./libpsl5_0.21.0-1.2build2_arm64.deb
+Size: 58278
+MD5sum: 83fc114c228e276a9919d40b74b31650
+SHA1: 84790bfac1af47a42da6af76b77c5068b6d00bcf
+SHA256: 8439cc8b11a848f91746c27b76bf55d0426d07fa4146e4bc3bc2d3e74ed7ab9e
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/rockdaboot/libpsl
+Description: Library for Public Suffix List (shared libraries)
+ Libpsl allows checking domains against the Public Suffix List.
+ It can be used to avoid privacy-leaking 'super-cookies',
+ 'super domain' certificates, for domain highlighting purposes
+ sorting domain lists by site and more.
+ .
+ Please see https://publicsuffix.org for more detailed information.
+ .
+ This package contains runtime libraries.
+Original-Maintainer: Tim Rühsen <tim.ruehsen@gmx.de>
+
+Package: libpython3-stdlib
+Source: python3-defaults
+Version: 3.10.6-1~22.04.1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 39
+Depends: libpython3.10-stdlib (>= 3.10.6-1~)
+Filename: ./libpython3-stdlib_3.10.6-1~22.04.1_arm64.deb
+Size: 6812
+MD5sum: b1772396df1f1ddeac8e6d2b866f63b4
+SHA1: cede84442d4055fc6574472b5d7fcf08ec46b9b2
+SHA256: 699e158385c0078b54b252a82a1c715e592f1d0e9ae5df936d4d00cc1b32517c
+Section: python
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.python.org/
+Description: interactive high-level object-oriented language (default python3 version)
+ This package contains the majority of the standard library for the Python
+ language (default python3 version).
+ .
+ This package is a dependency package, which depends on Debian's default
+ Python 3 version's standard library (currently v3.10).
+Original-Maintainer: Matthias Klose <doko@debian.org>
+
+Package: libpython3.10-minimal
+Source: python3.10
+Version: 3.10.12-1~22.04.19
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 5113
+Depends: libc6 (>= 2.17), libssl3 (>= 3.0.0~~alpha1)
+Recommends: libpython3.10-stdlib
+Conflicts: binfmt-support (<< 1.1.2)
+Filename: ./libpython3.10-minimal_3.10.12-1~22.04.19_arm64.deb
+Size: 815490
+MD5sum: 25f3ae721a4655f6e198a516ee8a2030
+SHA1: 6028ace0cf183a5a50f5835f34766775e628674f
+SHA256: 7225b7ddb1106c19db1a88d2c14131baf7704bd927e7d974a73a8c094a0af342
+Section: python
+Priority: optional
+Multi-Arch: same
+Description: Minimal subset of the Python language (version 3.10)
+ This package contains some essential modules. It is normally not
+ used on it's own, but as a dependency of python3.10-minimal.
+Original-Maintainer: Matthias Klose <doko@debian.org>
+
+Package: libpython3.10-stdlib
+Source: python3.10
+Version: 3.10.12-1~22.04.19
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 7884
+Depends: libpython3.10-minimal (= 3.10.12-1~22.04.19), media-types | mime-support, libbz2-1.0, libc6 (>= 2.34), libcrypt1 (>= 1:4.1.0), libdb5.3, libffi8 (>= 3.4), liblzma5 (>= 5.1.1alpha+20120614), libmpdec3, libncursesw6 (>= 6.1), libnsl2 (>= 1.0), libreadline8 (>= 7.0~beta), libsqlite3-0 (>= 3.14.0), libtinfo6 (>= 6), libtirpc3 (>= 1.0.2), libuuid1 (>= 2.20.1)
+Breaks: python3-gdbm (<< 3.9.9-1~)
+Replaces: python3-gdbm (<< 3.9.9-1~)
+Filename: ./libpython3.10-stdlib_3.10.12-1~22.04.19_arm64.deb
+Size: 1848734
+MD5sum: eb93f00a0ac5131b19b6105054b056a9
+SHA1: fded62675df5f0ec97e163144294f335e214e7e8
+SHA256: 151b31895166f1555fc0f31926fcbbedb124d3996b7704a99dc49db780eb76d0
+Section: python
+Priority: optional
+Multi-Arch: same
+Description: Interactive high-level object-oriented language (standard library, version 3.10)
+ Python is a high-level, interactive, object-oriented language. Its 3.10 version
+ includes an extensive class library with lots of goodies for
+ network programming, system administration, sounds and graphics.
+ .
+ This package contains Python 3.10's standard library. It is normally not
+ used on its own, but as a dependency of python3.10.
+Original-Maintainer: Matthias Klose <doko@debian.org>
+
+Package: libreadline8
+Source: readline
+Version: 8.1.2-1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 456
+Depends: readline-common, libc6 (>= 2.33), libtinfo6 (>= 6)
+Filename: ./libreadline8_8.1.2-1_arm64.deb
+Size: 153336
+MD5sum: e64879f5bdf0b1e4676d935580b2502d
+SHA1: 4d638a298967666a42d183dd16e3e10bba2d569a
+SHA256: 54291f2dd185d3a759227b31b7de4269e495a084fdad89e24a9cc4d0d20888a7
+Section: libs
+Priority: optional
+Multi-Arch: same
+Description: GNU readline and history libraries, run-time libraries
+ The GNU readline library aids in the consistency of user interface
+ across discrete programs that need to provide a command line
+ interface.
+ .
+ The GNU history library provides a consistent user interface for
+ recalling lines of previously typed input.
+Original-Maintainer: Matthias Klose <doko@debian.org>
+
+Package: librhash0
+Source: rhash
+Version: 1.4.2-1ubuntu1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 203
+Depends: libc6 (>= 2.34)
+Recommends: libssl3
+Filename: ./librhash0_1.4.2-1ubuntu1_arm64.deb
+Size: 124628
+MD5sum: 827a748d2253ac3800380d2f323a0a18
+SHA1: d7a67423c6186b8d4bafe1b2f232b1ad07643b5c
+SHA256: dbd3be931b9be6817988d4a53dd3c601c56496132840ea8014ff96bfb39cd86b
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://rhash.sourceforge.net
+Description: shared library for hash functions computing
+ LibRHash is a professional, portable, thread-safe C library for computing
+ magnet links and a wide variety of hash sums, such as CRC32, MD4, MD5, SHA1,
+ SHA256, SHA512, AICH, ED2K, Tiger, DC++ TTH, BitTorrent BTIH,
+ GOST R 34.11-94, RIPEMD-160, HAS-160, EDON-R, Whirlpool and Snefru.
+ Hash sums are used to ensure and verify integrity of large volumes of data
+ for a long-term storing or transferring.
+ .
+ Features:
+  * Small and easy to learn interface.
+  * Hi-level and Low-level API.
+  * Allows calculating of several hash functions simultaneously.
+  * Portability: the library works on Linux, *BSD and Windows.
+Original-Maintainer: Debian Security Tools <team+pkg-security@tracker.debian.org>
+
+Package: librtmp1
+Source: rtmpdump
+Version: 2.4+20151223.gitfa8646d.1-2build4
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 132
+Depends: libc6 (>= 2.17), libgmp10 (>= 2:6.2.1+dfsg), libgnutls30 (>= 3.7.2), libhogweed6, libnettle8, zlib1g (>= 1:1.1.4)
+Filename: ./librtmp1_2.4+20151223.gitfa8646d.1-2build4_arm64.deb
+Size: 59210
+MD5sum: 4581a4238c422ef16ce431b7f201d6fe
+SHA1: cbd6d6f987ede4819bc15dda49576860bd33fe04
+SHA256: f3b867a5a81382f8edcabfd3415465158eb952f018f960090141b5e188b8b28c
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://rtmpdump.mplayerhq.hu/
+Description: toolkit for RTMP streams (shared library)
+ A small dumper for media content streamed over the RTMP protocol (like BBC's
+ iPlayer high quality streams). Supplying an RTMP URL will result in a dumped
+ flv file, which can be played/transcoded with standard tools.
+ .
+ This package contains the shared libraries, header files needed by
+ programs that want to use librtmp.
+Original-Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+
+Package: libsasl2-2
+Source: cyrus-sasl2
+Version: 2.1.27+dfsg2-3ubuntu1.4
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 167
+Depends: libsasl2-modules-db (>= 2.1.27+dfsg2-3ubuntu1.4), libc6 (>= 2.34)
+Recommends: libsasl2-modules (>= 2.1.27+dfsg2-3ubuntu1.4)
+Breaks: postfix (<= 2.8.3-1), slapd (<= 2.4.25-3)
+Replaces: libsasl2
+Filename: ./libsasl2-2_2.1.27+dfsg2-3ubuntu1.4_arm64.deb
+Size: 55862
+MD5sum: 4289e8af838b651054185cc802881810
+SHA1: 07f76ca0797ef0316d29b812af20c0dea1d5dbbe
+SHA256: 33b42738fc7445c7e74dc9f5729430f69716483d0ac32156cf1e9909fa3141d7
+Section: libs
+Priority: standard
+Multi-Arch: same
+Homepage: https://www.cyrusimap.org/sasl/
+Description: Cyrus SASL - authentication abstraction library
+ This is the Cyrus SASL API implementation, version 2.1.
+ .
+ SASL is the Simple Authentication and Security Layer, a method for
+ adding authentication support to connection-based protocols. To use
+ SASL, a protocol includes a command for identifying and
+ authenticating a user to a server and for optionally negotiating
+ protection of subsequent protocol interactions. If its use is
+ negotiated, a security layer is inserted between the protocol and the
+ connection. See RFC 2222 for more information.
+ .
+ Any of: ANONYMOUS, SCRAM, CRAM-MD5, DIGEST-MD5, GSSAPI (MIT or Heimdal
+ Kerberos 5), NTLM, OTP, PLAIN, or LOGIN can be used.
+Original-Maintainer: Debian Cyrus Team <team+cyrus@tracker.debian.org>
+
+Package: libsasl2-modules-db
+Source: cyrus-sasl2
+Version: 2.1.27+dfsg2-3ubuntu1.4
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 93
+Depends: libc6 (>= 2.17), libdb5.3
+Filename: ./libsasl2-modules-db_2.1.27+dfsg2-3ubuntu1.4_arm64.deb
+Size: 21354
+MD5sum: a75076d033cabb2f775a66caf95f618d
+SHA1: 82424c3064051881bc5a933e0e1cb1c0f5a35b5d
+SHA256: 571dd9b09e02d2d489a1081c45d4388ff55990f9212def6b95ff1b059b31a5da
+Section: libs
+Priority: standard
+Multi-Arch: same
+Homepage: https://www.cyrusimap.org/sasl/
+Description: Cyrus SASL - pluggable authentication modules (DB)
+ This is the Cyrus SASL API implementation, version 2.1. See package
+ libsasl2-2 and RFC 2222 for more information.
+ .
+ This package provides the DB plugin, which supports Berkeley DB lookups.
+Original-Maintainer: Debian Cyrus Team <team+cyrus@tracker.debian.org>
+
+Package: libselinux1
+Source: libselinux
+Version: 3.3-1build2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 203
+Depends: libc6 (>= 2.34), libpcre2-8-0 (>= 10.22)
+Filename: ./libselinux1_3.3-1build2_arm64.deb
+Size: 74408
+MD5sum: dc84efd674b61a9a8c95652aca1815b7
+SHA1: ea6548b5e1c886044164e17a82a8ad0491b58f41
+SHA256: 3a0726b2174a40fa28e74712867aa6e40d3d725543e8f668af9e9e59a28c817c
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://selinuxproject.org
+Description: SELinux runtime shared libraries
+ This package provides the shared libraries for Security-enhanced
+ Linux that provides interfaces (e.g. library functions for the
+ SELinux kernel APIs like getcon(), other support functions like
+ getseuserbyname()) to SELinux-aware applications. Security-enhanced
+ Linux is a patch of the Linux kernel and a number of utilities with
+ enhanced security functionality designed to add mandatory access
+ controls to Linux.  The Security-enhanced Linux kernel contains new
+ architectural components originally developed to improve the security
+ of the Flask operating system. These architectural components provide
+ general support for the enforcement of many kinds of mandatory access
+ control policies, including those based on the concepts of Type
+ Enforcement, Role-based Access Control, and Multi-level Security.
+ .
+ libselinux1 provides an API for SELinux applications to get and set
+ process and file security contexts and to obtain security policy
+ decisions.  Required for any applications that use the SELinux
+ API. libselinux may use the shared libsepol to manipulate the binary
+ policy if necessary (e.g. to downgrade the policy format to an older
+ version supported by the kernel) when loading policy.
+Original-Maintainer: Debian SELinux maintainers <selinux-devel@lists.alioth.debian.org>
+
+Package: libsigsegv2
+Source: libsigsegv
+Version: 2.13-1ubuntu3
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 45
+Depends: libc6 (>= 2.17)
+Filename: ./libsigsegv2_2.13-1ubuntu3_arm64.deb
+Size: 14486
+MD5sum: 1b6d37a2e90a59e08ce79c887f08c3d4
+SHA1: 27eaa024292b7d45a51ea72c80e4e0babce743e7
+SHA256: 9dc299e9a38ce5d496bcd61764aa4610870cd3b26b29f688068c5cb581cbfe4a
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.gnu.org/software/libsigsegv/
+Description: Library for handling page faults in a portable way
+ GNU libsigsegv is a library that allows handling page faults in a
+ portable way. It is used e.g. for generational garbage collectors
+ and stack overflow handlers.
+ .
+ This package contains the shared library.
+Original-Maintainer: Debian Common Lisp Team <debian-common-lisp@lists.debian.org>
+
+Package: libsqlite3-0
+Source: sqlite3
+Version: 3.37.2-2ubuntu0.10
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 1589
+Depends: libc6 (>= 2.34)
+Breaks: python-migrate (<< 0.11.0-4~), python3-migrate (<< 0.11.0-4~)
+Filename: ./libsqlite3-0_3.37.2-2ubuntu0.10_arm64.deb
+Size: 637212
+MD5sum: 1e1ec231abf4568817b5c2dc5a859176
+SHA1: e45bb11681294d7c2ec68b95cdcd3dedc63cda5f
+SHA256: 2a928459e4393ea1d08f40a71ba1d5a5a29890d2da6b43c14948378d2feaeb53
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.sqlite.org/
+Description: SQLite 3 shared library
+ SQLite is a C library that implements an SQL database engine.
+ Programs that link with the SQLite library can have SQL database
+ access without running a separate RDBMS process.
+Original-Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+
+Package: libssh-4
+Source: libssh
+Version: 0.9.6-2ubuntu0.22.04.9
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 476
+Depends: libc6 (>= 2.33), libgssapi-krb5-2 (>= 1.17), libssl3 (>= 3.0.0~~alpha1), zlib1g (>= 1:1.1.4)
+Breaks: remmina (<< 1.2.31.2+dfsg-1+), remmina-plugin-nx (<< 1.2.31.2+dfsg-1+), x2goclient (<< 4.1.2.1-1+)
+Filename: ./libssh-4_0.9.6-2ubuntu0.22.04.9_arm64.deb
+Size: 186790
+MD5sum: 7e5a1712c74f089894731489d03b4b7c
+SHA1: 00a23e243242008dc3b0b5ac5331c30c6a4fb143
+SHA256: 75ab75d4fea6569017158c476e50c6f1f04ffba5d368a42a4af980b25f00d521
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.libssh.org/
+Description: tiny C SSH library (OpenSSL flavor)
+ The ssh library was designed to be used by programmers needing a working SSH
+ implementation by the mean of a library. The complete control of the client
+ is made by the programmer. With libssh, you can remotely execute programs,
+ transfer files, use a secure and transparent tunnel for your remote programs.
+ With its SFTP implementation, you can play with remote files easily.
+ .
+ This package contains shared libraries linked against OpenSSL.
+Original-Maintainer: Laurent Bigonville <bigon@debian.org>
+
+Package: libssl-dev
+Source: openssl
+Version: 3.0.2-0ubuntu1.31
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 12134
+Depends: libssl3 (= 3.0.2-0ubuntu1.31)
+Suggests: libssl-doc
+Conflicts: libssl1.0-dev
+Filename: ./libssl-dev_3.0.2-0ubuntu1.31_arm64.deb
+Size: 2346644
+MD5sum: 4c0bc105fd6f5afd5cb38da54abe7b15
+SHA1: 5a9f68d39f3c69d35b855189d904f8198e52dd61
+SHA256: 8bea2db3b3174735c36c153288313d29eacffb44767ff1d44fe20abfd5236bab
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.openssl.org/
+Description: Secure Sockets Layer toolkit - development files
+ This package is part of the OpenSSL project's implementation of the SSL
+ and TLS cryptographic protocols for secure communication over the
+ Internet.
+ .
+ It contains development libraries, header files, and manpages for libssl
+ and libcrypto.
+Original-Maintainer: Debian OpenSSL Team <pkg-openssl-devel@alioth-lists.debian.net>
+
+Package: libssl3
+Source: openssl
+Version: 3.0.2-0ubuntu1.31
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 5441
+Depends: libc6 (>= 2.34), debconf (>= 0.5) | debconf-2.0
+Filename: ./libssl3_3.0.2-0ubuntu1.31_arm64.deb
+Size: 1810002
+MD5sum: 7f06d5994d00994e6a2ae236f1fab24d
+SHA1: 1ec04cfa59592300e7b55b85230fe138d8fbf7f8
+SHA256: 2d22fbeab7d42b8d1b380359d861f0fb5041978e1756c6fe3a2345c2b1c34b51
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.openssl.org/
+Description: Secure Sockets Layer toolkit - shared libraries
+ This package is part of the OpenSSL project's implementation of the SSL
+ and TLS cryptographic protocols for secure communication over the
+ Internet.
+ .
+ It provides the libssl and libcrypto shared libraries.
+Original-Maintainer: Debian OpenSSL Team <pkg-openssl-devel@alioth-lists.debian.net>
+
+Package: libstdc++-11-dev
+Source: gcc-11
+Version: 11.4.0-1ubuntu1~22.04.4
+Architecture: arm64
+Maintainer: Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 18992
+Depends: gcc-11-base (= 11.4.0-1ubuntu1~22.04.4), libgcc-11-dev (= 11.4.0-1ubuntu1~22.04.4), libstdc++6 (>= 11.4.0-1ubuntu1~22.04.4), libc6-dev (>= 2.13-0ubuntu6)
+Suggests: libstdc++-11-doc
+Provides: libstdc++-dev
+Filename: ./libstdc++-11-dev_11.4.0-1ubuntu1~22.04.4_arm64.deb
+Size: 2088510
+MD5sum: fb31f48f192495c428e2fcd7ca265aed
+SHA1: 3a094ddcd430798bcbda583c4ab75a0789608f4b
+SHA256: 16f21b6b6ab97c97628eca116dac75b8ed6a341e2cf7e54eb2cc806d5743740a
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: http://gcc.gnu.org/
+Description: GNU Standard C++ Library v3 (development files)
+ This package contains the headers and static library files necessary for
+ building C++ programs which use libstdc++.
+ .
+ libstdc++-v3 is a complete rewrite from the previous libstdc++-v2, which
+ was included up to g++-2.95. The first version of libstdc++-v3 appeared
+ in g++-3.0.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: libstdc++6
+Source: gcc-12
+Version: 12.3.0-1ubuntu1~22.04.4
+Architecture: arm64
+Maintainer: Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 2695
+Depends: gcc-12-base (= 12.3.0-1ubuntu1~22.04.4), libc6 (>= 2.34), libgcc-s1 (>= 4.5)
+Conflicts: scim (<< 1.4.2-1)
+Breaks: gcc-4.3 (<< 4.3.6-1), gcc-4.4 (<< 4.4.6-4), gcc-4.5 (<< 4.5.3-2)
+Replaces: libstdc++6-12-dbg (<< 4.9.0-3)
+Filename: ./libstdc++6_12.3.0-1ubuntu1~22.04.4_arm64.deb
+Size: 661386
+MD5sum: 9fdfd6d11304b036913af539ea4944cd
+SHA1: cf5502678679ebb28eb7c1ba0dc78ab661df729b
+SHA256: c722cf64b7761b84a03925f179b066dd88b9245da2cb5c54954b7445e8094387
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://gcc.gnu.org/
+Description: GNU Standard C++ Library v3
+ This package contains an additional runtime library for C++ programs
+ built with the GNU compiler.
+ .
+ libstdc++-v3 is a complete rewrite from the previous libstdc++-v2, which
+ was included up to g++-2.95. The first version of libstdc++-v3 appeared
+ in g++-3.0.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: libsystemd0
+Source: systemd
+Version: 249.11-0ubuntu4.16
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 997
+Pre-Depends: libc6 (>= 2.34), libcap2 (>= 1:2.24-9~), libgcrypt20 (>= 1.9.0), liblz4-1 (>= 0.0~r122), liblzma5 (>= 5.1.1alpha+20120614), libzstd1 (>= 1.4.0)
+Filename: ./libsystemd0_249.11-0ubuntu4.16_arm64.deb
+Size: 475350
+MD5sum: 35b8102e044871803fad5eb931a62722
+SHA1: 6f33f75485260546da30e549614a1dabb3592149
+SHA256: 29ea58f4ab82bc3ccc9a287422b3f90243f3d57f253cf9c9c2dd908c095d909d
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freedesktop.org/wiki/Software/systemd
+Description: systemd utility library
+ The libsystemd0 library provides interfaces to various systemd components.
+Original-Maintainer: Debian systemd Maintainers <pkg-systemd-maintainers@lists.alioth.debian.org>
+
+Package: libtasn1-6
+Version: 4.18.0-4ubuntu0.2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 125
+Depends: libc6 (>= 2.17)
+Filename: ./libtasn1-6_4.18.0-4ubuntu0.2_arm64.deb
+Size: 43202
+MD5sum: b48fdb2c8886c39d85e2e026a84b8986
+SHA1: 0f0099b09ab14eb4b00a7833fdcc8168a7c1b304
+SHA256: d9f0ed3ca0cb86f6116bb59388aea92b021c05797b4fba7451a2fed594cb1e1e
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.gnu.org/software/libtasn1/
+Description: Manage ASN.1 structures (runtime)
+ Manage ASN1 (Abstract Syntax Notation One) structures.
+ The main features of this library are:
+   * on-line ASN1 structure management that doesn't require any C code
+     file generation.
+   * off-line ASN1 structure management with C code file generation
+     containing an array.
+   * DER (Distinguish Encoding Rules) encoding
+   * no limits for INTEGER and ENUMERATED values
+ .
+ This package contains runtime libraries.
+Original-Maintainer: Debian GnuTLS Maintainers <pkg-gnutls-maint@lists.alioth.debian.org>
+
+Package: libtinfo6
+Source: ncurses
+Version: 6.3-2ubuntu0.4
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 547
+Depends: libc6 (>= 2.33)
+Filename: ./libtinfo6_6.3-2ubuntu0.4_arm64.deb
+Size: 103650
+MD5sum: f4cbc9053d8825327b684d2fb749666a
+SHA1: 1735dcf79f2f11182daad5176993eb69cd727f4a
+SHA256: c185acb1646c7252e169dcac213fd52f3418f079e6c56ad8f1d36a5fcbe4d786
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://invisible-island.net/ncurses/
+Description: shared low-level terminfo library for terminal handling
+ The ncurses library routines are a terminal-independent method of
+ updating character screens with reasonable optimization.
+ .
+ This package contains the shared low-level terminfo library.
+Original-Maintainer: Craig Small <csmall@debian.org>
+
+Package: libtirpc-common
+Source: libtirpc
+Version: 1.3.2-2ubuntu0.1
+Architecture: all
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 32
+Breaks: libtirpc1, libtirpc3 (<< 1.1.4-0.1~)
+Replaces: libtirpc1, libtirpc3 (<< 1.1.4-0.1~)
+Filename: ./libtirpc-common_1.3.2-2ubuntu0.1_all.deb
+Size: 7766
+MD5sum: 18833e0a44612341ffe2b47944d2a118
+SHA1: cf6d959365a50204726c687d2c23895a3a3f6b3f
+SHA256: cd7b220447999402e87d75f7cedcfad159a2e5d4236927a414d77f2932219bee
+Section: libs
+Priority: optional
+Multi-Arch: foreign
+Homepage: http://sourceforge.net/projects/libtirpc
+Description: transport-independent RPC library - common files
+ This package contains a port of Sun's transport-independent RPC library to
+ Linux. The library is intended as a replacement for the RPC code in the GNU C
+ library, providing among others support for RPC (and in turn, NFS) over IPv6.
+ .
+ This package contains the netconfig configuration file as well as the
+ associated manpage.
+Original-Maintainer: Josue Ortega <josue@debian.org>
+
+Package: libtirpc-dev
+Source: libtirpc
+Version: 1.3.2-2ubuntu0.1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 751
+Depends: libtirpc3 (= 1.3.2-2ubuntu0.1)
+Filename: ./libtirpc-dev_1.3.2-2ubuntu0.1_arm64.deb
+Size: 198546
+MD5sum: 7cb4b5d1d43ddb998ccbfadfb14fb875
+SHA1: baba78eb8381c5c64bb0b386217d3a16dd07fa43
+SHA256: 844036d62c2c0c97f6801bf585de068bd3753351122384d6b5830a070d781aa0
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: http://sourceforge.net/projects/libtirpc
+Description: transport-independent RPC library - development files
+ This package contains a port of Sun's transport-independent RPC library to
+ Linux. The library is intended as a replacement for the RPC code in the GNU C
+ library, providing among others support for RPC (and in turn, NFS) over IPv6.
+ .
+ This package contains the files needed for development against libtirpc.
+Original-Maintainer: Josue Ortega <josue@debian.org>
+
+Package: libtirpc3
+Source: libtirpc
+Version: 1.3.2-2ubuntu0.1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 215
+Depends: libc6 (>= 2.34), libgssapi-krb5-2 (>= 1.17), libtirpc-common (>= 1.3.2-2ubuntu0.1)
+Breaks: nfs-common (<< 1:1.2.8-7), nfs-kernel-server (<< 1:1.2.8-7)
+Filename: ./libtirpc3_1.3.2-2ubuntu0.1_arm64.deb
+Size: 82416
+MD5sum: d038a931f377c9cb7001b572090b5f7e
+SHA1: a4262f446f8c20147508ed5097190a3c68fd1fd9
+SHA256: 64b3eb9a689049c99e02d447b630879c5b2e0db50a18fe6c5dbf1db06d0833ec
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://sourceforge.net/projects/libtirpc
+Description: transport-independent RPC library
+ This package contains a port of Sun's transport-independent RPC library to
+ Linux. The library is intended as a replacement for the RPC code in the GNU C
+ library, providing among others support for RPC (and in turn, NFS) over IPv6.
+Original-Maintainer: Josue Ortega <josue@debian.org>
+
+Package: libtool
+Version: 2.4.6-15build2
+Architecture: all
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 1198
+Depends: gcc | c-compiler, cpp, libc6-dev | libc-dev, file, autotools-dev
+Recommends: libltdl-dev
+Suggests: libtool-doc, autoconf (>> 2.50), automaken, gfortran | fortran95-compiler, gcj-jdk
+Conflicts: autoconf (<= 2.12), automake (<= 1.3), libtool1.4
+Filename: ./libtool_2.4.6-15build2_all.deb
+Size: 163940
+MD5sum: 09830d0a054e6333bcbe28577ddf7f31
+SHA1: 619984040e997dfad6b487daa6118f4d5483a11b
+SHA256: fb994bc0152f4e77a791b51bc54fd5e38963aa6473e60c45369ef373b6119124
+Section: devel
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.gnu.org/software/libtool/
+Description: Generic library support script
+ This is GNU libtool, a generic library support script.  Libtool hides
+ the complexity of generating special library types (such as shared
+ libraries) behind a consistent interface.  To use libtool, add the
+ new generic library building commands to your Makefile, Makefile.in,
+ or Makefile.am.  See the documentation for details.  Libtool supports
+ building static libraries on all platforms.
+ .
+ Libtool supports generation of C, C++, Fortran and Java libraries.
+Original-Maintainer: Alastair McKinstry <mckinstry@debian.org>
+
+Package: libtsan0
+Source: gcc-11
+Version: 11.4.0-1ubuntu1~22.04.4
+Architecture: arm64
+Maintainer: Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 7385
+Depends: gcc-11-base (= 11.4.0-1ubuntu1~22.04.4), libc6 (>= 2.34), libgcc-s1
+Filename: ./libtsan0_11.4.0-1ubuntu1~22.04.4_arm64.deb
+Size: 2239346
+MD5sum: 6443508c0c9a28a45d37aa66a0f02e84
+SHA1: f92ab3ef792e83e2581b5ca2cd97a81646e30f4d
+SHA256: bae6d00614e8389ad6af31f50f73dd9b045cb452c47ce448cbf2864241f990df
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://gcc.gnu.org/
+Description: ThreadSanitizer -- a Valgrind-based detector of data races (runtime)
+ ThreadSanitizer (Tsan) is a data race detector for C/C++ programs.
+ The Linux and Mac versions are based on Valgrind.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: libubsan1
+Source: gcc-12
+Version: 12.3.0-1ubuntu1~22.04.4
+Architecture: arm64
+Maintainer: Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 2693
+Depends: gcc-12-base (= 12.3.0-1ubuntu1~22.04.4), libc6 (>= 2.34), libgcc-s1 (>= 3.3), libstdc++6 (>= 4.1.1)
+Filename: ./libubsan1_12.3.0-1ubuntu1~22.04.4_arm64.deb
+Size: 966880
+MD5sum: 74ce88c6fcc665104f86ae3ea86aa45f
+SHA1: 7f7463b652628d6dd0cba66721ca0335c20bfe9b
+SHA256: 4b6942c0bc2e44ed4c181180abf8d12ef7da622a23ffd7f077ca7257563c35eb
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://gcc.gnu.org/
+Description: UBSan -- undefined behaviour sanitizer (runtime)
+ UndefinedBehaviorSanitizer can be enabled via -fsanitize=undefined.
+ Various computations will be instrumented to detect undefined behavior
+ at runtime. Available for C and C++.
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+
+Package: libunistring2
+Source: libunistring
+Version: 1.0-1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 1713
+Depends: libc6 (>= 2.34)
+Filename: ./libunistring2_1.0-1_arm64.deb
+Size: 543770
+MD5sum: 9f448b59560ae3176440e4d8e01aba8f
+SHA1: d2460bd0c6038e4e21dbe024bcf2bfcb18693580
+SHA256: 59e4af5c1fac70d1fbc19f3c732331ace8449f1f7112887e7b56b8370bd8942b
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.gnu.org/software/libunistring/
+Description: Unicode string library for C
+ The 'libunistring' library implements Unicode strings (in the UTF-8,
+ UTF-16, and UTF-32 encodings), together with functions for Unicode
+ characters (character names, classifications, properties) and
+ functions for string processing (formatted output, width, word
+ breaks, line breaks, normalization, case folding, regular
+ expressions).
+ .
+ This package contains the shared library.
+Original-Maintainer: Jörg Frings-Fürst <debian@jff.email>
+
+Package: libuuid1
+Source: util-linux
+Version: 2.37.2-4ubuntu3.6
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 130
+Depends: libc6 (>= 2.25)
+Recommends: uuid-runtime
+Filename: ./libuuid1_2.37.2-4ubuntu3.6_arm64.deb
+Size: 24064
+MD5sum: 1e2f6e6bc633ce02d8f913972d2f96c4
+SHA1: 21b0efee4d3eafddd2bcb7a292a0297a186af71a
+SHA256: 2478ccd8df956d8e5cf087bff1471bcd9991838be9c7999e5737d092034c492d
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.kernel.org/pub/linux/utils/util-linux/
+Description: Universally Unique ID library
+ The libuuid library generates and parses 128-bit Universally Unique
+ IDs (UUIDs). A UUID is an identifier that is unique within the space
+ of all such identifiers across both space and time. It can be used for
+ multiple purposes, from tagging objects with an extremely short lifetime
+ to reliably identifying very persistent objects across a network.
+ .
+ See RFC 4122 for more information.
+Original-Maintainer: util-linux packagers <util-linux@packages.debian.org>
+
+Package: libuv1
+Version: 1.43.0-1ubuntu0.1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 244
+Depends: libc6 (>= 2.34)
+Filename: ./libuv1_1.43.0-1ubuntu0.1_arm64.deb
+Size: 90064
+MD5sum: f0f07048dfd21c1220d8d30729c22675
+SHA1: 0c411ef49c5a40f034585ed680209dc80f749abb
+SHA256: ea701716a1bd471cc137e2de26846112321117c8c90cdedc52efaab1e8d99080
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/libuv/libuv
+Description: asynchronous event notification library - runtime library
+ Libuv is the asynchronous library behind Node.js. Very similar to libevent or
+ libev, it provides the main elements for event driven systems: watching and
+ waiting for availability in a set of sockets, and some other events like timers
+ or asynchronous messages. However, libuv also comes with some other extras
+ like:
+  * files watchers and asynchronous operations
+  * a portable TCP and UDP API, as well as asynchronous DNS resolution
+  * processes and threads management, and a portable inter-process
+    communications mechanism, with pipes and work queues
+  * a plugins mechanism for loading libraries dynamically
+  * interface with external libraries that also need to access the I/O.
+ .
+ This package includes the dynamic library against which you can link
+ your program.
+Original-Maintainer: Dominique Dumont <dod@debian.org>
+
+Package: libxml2
+Version: 2.9.13+dfsg-1ubuntu0.14
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 2077
+Depends: libc6 (>= 2.34), libicu70 (>= 70.1-1~), liblzma5 (>= 5.1.1alpha+20120614), zlib1g (>= 1:1.2.3.3)
+Conflicts: w3c-dtd-xhtml
+Filename: ./libxml2_2.9.13+dfsg-1ubuntu0.14_arm64.deb
+Size: 728318
+MD5sum: 1f679e554652ca2e42ce5a7c43e48b10
+SHA1: d71e900314a04d6d5ad656514128f427e3db4c79
+SHA256: 1e85b731baabd51331d70a6392c652bc39fa2c231ff784555bd6a61631009387
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://xmlsoft.org
+Description: GNOME XML library
+ XML is a metalanguage to let you design your own markup language.
+ A regular markup language defines a way to describe information in
+ a certain class of documents (eg HTML). XML lets you define your
+ own customized markup languages for many classes of document. It
+ can do this because it's written in SGML, the international standard
+ metalanguage for markup languages.
+ .
+ This package provides a library providing an extensive API to handle
+ such XML data files.
+Original-Maintainer: Debian XML/SGML Group <debian-xml-sgml-pkgs@lists.alioth.debian.org>
+
+Package: libxtables12
+Source: iptables
+Version: 1.8.7-1ubuntu5.2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 105
+Depends: libc6 (>= 2.34)
+Breaks: iptables (<< 1.4.16.3-3), libxtables11 (>= 1.6.0+snapshot20161117-1)
+Replaces: iptables (<< 1.4.16.3-3), libxtables11 (>= 1.6.0+snapshot20161117-1)
+Filename: ./libxtables12_1.8.7-1ubuntu5.2_arm64.deb
+Size: 30916
+MD5sum: 1c9b7dd37799b22f7800868aef840bc1
+SHA1: f1efb25ab3b782b9fbb74e0f8adaa30c129736a2
+SHA256: 1e224fa12afd5bf4c8b5afe1803c6af04fd296ecd081fdd6a2df0e8dbe2027e1
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.netfilter.org/
+Description: netfilter xtables library
+ The iptables/xtables framework has been replaced by nftables. You should
+ consider migrating now.
+ .
+ This package contains the user-space interface to the Netfilter xtables
+ kernel framework.
+Original-Maintainer: Debian Netfilter Packaging Team <pkg-netfilter-team@lists.alioth.debian.org>
+
+Package: libzstd1
+Source: libzstd
+Version: 1.4.8+dfsg-3build1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 737
+Depends: libc6 (>= 2.17)
+Filename: ./libzstd1_1.4.8+dfsg-3build1_arm64.deb
+Size: 311026
+MD5sum: d580fde9071824087797bdc265f0edce
+SHA1: 88a106a28cd29cfe0805b69b1564c412c3233678
+SHA256: 0102eb80384c2432c4be819663341a1c4e511d05f13ec1467643696531ec6491
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/facebook/zstd
+Description: fast lossless compression algorithm
+ Zstd, short for Zstandard, is a fast lossless compression algorithm, targeting
+ real-time compression scenarios at zlib-level compression ratio.
+ .
+ This package contains the shared library.
+Original-Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
+
+Package: linux-libc-dev
+Source: linux
+Version: 5.15.0-208.218
+Architecture: arm64
+Maintainer: Ubuntu Kernel Team <kernel-team@lists.ubuntu.com>
+Installed-Size: 7190
+Conflicts: linux-kernel-headers
+Replaces: linux-kernel-headers
+Provides: aufs-dev, linux-kernel-headers
+Filename: ./linux-libc-dev_5.15.0-208.218_arm64.deb
+Size: 1391522
+MD5sum: 879aa306be61522b8497189c60359acf
+SHA1: 8943347ee1a7b1f41db92ed9b4950eec5c9d053a
+SHA256: c3539debc3b7172abbcd2e16f0d4b5d10d04907e08abe9a7995bc5376d8c6110
+Section: devel
+Priority: optional
+Multi-Arch: same
+Description: Linux Kernel Headers for development
+ This package provides headers from the Linux kernel.  These headers
+ are used by the installed headers for GNU glibc and other system
+ libraries. They are NOT meant to be used to build third-party modules for
+ your kernel. Use linux-headers-* packages for that.
+
+Package: lsb-base
+Source: lsb
+Version: 11.1.0ubuntu4
+Architecture: all
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 58
+Filename: ./lsb-base_11.1.0ubuntu4_all.deb
+Size: 12350
+MD5sum: ddc337fdb532e52382e53ae31921547b
+SHA1: c57bdb73b1e003b1701f22f08dc3f876dbd5eb50
+SHA256: 23ac3e99b0c2cd0179a7f40fa5a24248345e16c515f222164dad2a638b4f04cf
+Section: misc
+Priority: required
+Multi-Arch: foreign
+Homepage: https://wiki.linuxfoundation.org/lsb/start
+Description: Linux Standard Base init script functionality
+ The Linux Standard Base (http://www.linuxbase.org/) is a standard
+ core system that third-party applications written for Linux can
+ depend upon.
+ .
+ This package only includes the init-functions shell library, which
+ may be used by other packages' initialization scripts for console
+ logging and other purposes.
+Original-Maintainer: Debian sysvinit maintainers <debian-init-diversity@chiark.greenend.org.uk>
+
+Package: lto-disabled-list
+Version: 24
+Architecture: all
+Maintainer: Matthias Klose <doko@ubuntu.com>
+Installed-Size: 39
+Filename: ./lto-disabled-list_24_all.deb
+Size: 12504
+MD5sum: 00ac46ac818bce8b504ade0df73e953a
+SHA1: 9427f998814d8183669a96de058d016f5e21e8c5
+SHA256: c7fed2763b58cec1bc2749e696629ea57aac1d2aa2e231f90ccb16a8a61b16a6
+Section: devel
+Priority: optional
+Description: list of packages not to build with LTO
+ A list of source packages not to build with link time
+ optimization (LTO).
+ .
+ Entries in this list should have a bug report filed with
+ the (user) tag 'lto'.
+
+Package: m4
+Version: 1.4.18-5ubuntu2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 334
+Depends: libc6 (>= 2.34), libsigsegv2 (>= 2.9)
+Suggests: m4-doc
+Filename: ./m4_1.4.18-5ubuntu2_arm64.deb
+Size: 196406
+MD5sum: 92e5e26eab5e14a745218db5d8f85aa9
+SHA1: bfd7f5333f67ae8ae0bc6d6b6d38cc70137325cf
+SHA256: f93a5bf8b5443fceebb7bb507124abdd9a41ea281cb4c18504fd62c070110f79
+Section: interpreters
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.gnu.org/software/m4/
+Description: macro processing language
+ GNU `m4' is an implementation of the traditional UNIX macro
+ processor.  It is mostly SVR4 compatible, although it has some
+ extensions (for example, handling more than 9 positional parameters to
+ macros).  `m4' also has builtin functions for including files, running
+ shell commands, doing arithmetic, etc.  Autoconf needs GNU `m4' for
+ generating `configure' scripts, but not for running them.
+Original-Maintainer: Santiago Vila <sanvila@debian.org>
+
+Package: make
+Source: make-dfsg
+Version: 4.3-4.1build1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 408
+Depends: libc6 (>= 2.34)
+Suggests: make-doc
+Conflicts: make-guile
+Replaces: make-guile
+Filename: ./make_4.3-4.1build1_arm64.deb
+Size: 177046
+MD5sum: 8a6f4ee7ce87b2596584aa3ab75227b6
+SHA1: ad72d771dad955d5b78d641e37543ea3c5c858cf
+SHA256: 560a5105bbe3bd33a8c55f10006e3707b77311d19e5928e841f5ee84590a80c6
+Section: devel
+Priority: optional
+Multi-Arch: allowed
+Homepage: https://www.gnu.org/software/make/
+Description: utility for directing compilation
+ GNU Make is a utility which controls the generation of executables
+ and other target files of a program from the program's source
+ files. It determines automatically which pieces of a large program
+ need to be (re)created, and issues the commands to (re)create
+ them. Make can be used to organize any task in which targets (files)
+ are to be automatically updated based on input files whenever the
+ corresponding input is newer --- it is not limited to building
+ computer programs. Indeed, Make is a general purpose dependency
+ solver.
+Original-Maintainer: Manoj Srivastava <srivasta@debian.org>
+
+Package: media-types
+Version: 7.0.0
+Architecture: all
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 97
+Breaks: mime-support (<< 3.65)
+Replaces: mime-support (<< 3.65)
+Filename: ./media-types_7.0.0_all.deb
+Size: 25510
+MD5sum: 81d20e6b81e7ffe2107c1c483b693e24
+SHA1: b16b74bc97568aac59578830cda985d4b414ad23
+SHA256: a993af16a8ccdcefaf75eef360f295f8a3a91a78fd5e5ea1e3fd4f2376df6615
+Section: net
+Priority: standard
+Multi-Arch: foreign
+Description: List of standard media types and their usual file extension
+ This package installs the configuration file /etc/mime.types, that lists
+ standard media types (originally known as "MIME" types) and their usual file
+ extension.  This provides a simple way for programs to have a first guess at a
+ file's content.  On standard Debian desktop systems, one will also find more
+ sophisticated tools, for instance provided by the "file" and "xdg-utils"
+ packages.
+ .
+ The /etc/mime.types file is compiled by hand using mostly information provided
+ by the Internet Assigned Numbers Authority (IANA).
+Original-Maintainer: Mime-Support Packagers <team+debian-mimesupport-packagers@tracker.debian.org>
+
+Package: patch
+Version: 2.7.6-7ubuntu0.22.04.1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 213
+Depends: libc6 (>= 2.34)
+Suggests: ed, diffutils-doc
+Filename: ./patch_2.7.6-7ubuntu0.22.04.1_arm64.deb
+Size: 105386
+MD5sum: fbc45e666b0a44a8f95d7e523bd25857
+SHA1: 7817046eaabe54e325b446d77fb4de2a42532752
+SHA256: 3610e1de98623fedd68ca9e0f3a1b5fec6de79df43337ec11b2a113a8365d80e
+Section: vcs
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://savannah.gnu.org/projects/patch/
+Description: Apply a diff file to an original
+ Patch will take a patch file containing any of the four forms
+ of difference listing produced by the diff program and apply
+ those differences to an original file, producing a patched
+ version.
+Original-Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+
+Package: perl
+Version: 5.34.0-3ubuntu1.11
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 719
+Pre-Depends: dpkg (>= 1.17.17)
+Depends: perl-base (= 5.34.0-3ubuntu1.11), perl-modules-5.34 (>= 5.34.0-3ubuntu1.11), libperl5.34 (= 5.34.0-3ubuntu1.11)
+Recommends: netbase
+Suggests: perl-doc, libterm-readline-gnu-perl | libterm-readline-perl-perl, make, libtap-harness-archive-perl
+Conflicts: libjson-pp-perl (<< 2.27200-2)
+Breaks: apt-show-versions (<< 0.22.10), libdist-inkt-perl (<< 0.024-5), libmarc-charset-perl (<< 1.35-3), libperl-dev (<< 5.24.0~), perl-doc (<< 5.34.0-1), perl-modules-5.22, perl-modules-5.24, perl-modules-5.26 (<< 5.26.2-5)
+Replaces: perl-base (<< 5.34.0-2), perl-modules (<< 5.22.0~)
+Provides: libansicolor-perl (= 5.01), libarchive-tar-perl (= 2.38), libattribute-handlers-perl (= 1.01), libautodie-perl (= 2.34), libcompress-raw-bzip2-perl (= 2.101), libcompress-raw-zlib-perl (= 2.101), libcompress-zlib-perl (= 2.102), libcpan-meta-perl (= 2.150010), libcpan-meta-requirements-perl (= 2.140), libcpan-meta-yaml-perl (= 0.018), libdigest-md5-perl (= 2.58), libdigest-perl (= 1.19), libdigest-sha-perl (= 6.02), libencode-perl (= 3.08), libexperimental-perl (= 0.024), libextutils-cbuilder-perl (= 0.280236), libextutils-command-perl (= 7.62), libextutils-install-perl (= 2.20), libextutils-parsexs-perl (= 3.430000), libfile-spec-perl (= 3.8000), libhttp-tiny-perl (= 0.076), libi18n-langtags-perl (= 0.45), libio-compress-base-perl (= 2.102), libio-compress-bzip2-perl (= 2.102), libio-compress-perl (= 2.102), libio-compress-zlib-perl (= 2.102), libio-zlib-perl (= 1.11), libjson-pp-perl (= 4.06000), liblocale-maketext-perl (= 1.29), liblocale-maketext-simple-perl (= 0.21.01), libmath-bigint-perl (= 1.999818), libmath-complex-perl (= 1.5902), libmime-base64-perl (= 3.16), libmodule-corelist-perl (= 5.20210520), libmodule-load-conditional-perl (= 0.74), libmodule-load-perl (= 0.36), libmodule-metadata-perl (= 1.000037), libnet-perl (= 1:3.13), libnet-ping-perl (= 2.74), libparams-check-perl (= 0.38), libparent-perl (= 0.238), libparse-cpan-meta-perl (= 2.150010), libperl-ostype-perl (= 1.010), libpod-escapes-perl (= 1.07), libpod-simple-perl (= 3.42), libstorable-perl (= 3.23), libsys-syslog-perl (= 0.36), libtest-harness-perl (= 3.43), libtest-simple-perl (= 1.302183), libtest-tester-perl (= 1.302183), libtest-use-ok-perl (= 1.302183), libthread-queue-perl (= 3.14), libthreads-perl (= 2.26), libthreads-shared-perl (= 1.62), libtime-hires-perl (= 1.9767), libtime-local-perl (= 1.3000), libtime-piece-perl (= 1.3401), libunicode-collate-perl (= 1.29), libversion-perl (= 1:0.9928), libversion-requirements-perl, podlators-perl (= 4.14)
+Filename: ./perl_5.34.0-3ubuntu1.11_arm64.deb
+Size: 231670
+MD5sum: 44baa86a7db90b2d3111919b0e608247
+SHA1: 1db0fd76655ee1c411fb2e468c8fc63eb923611d
+SHA256: 201c92e0988db70c9e69a7ed885586e3694115613fc76756ad0efa0b7af956ca
+Section: perl
+Priority: standard
+Multi-Arch: allowed
+Homepage: http://dev.perl.org/perl5/
+Description: Larry Wall's Practical Extraction and Report Language
+ Perl is a highly capable, feature-rich programming language with over
+ 20 years of development. Perl 5 runs on over 100 platforms from
+ portables to mainframes. Perl is suitable for both rapid prototyping
+ and large scale development projects.
+ .
+ Perl 5 supports many programming styles, including procedural,
+ functional, and object-oriented. In addition to this, it is supported
+ by an ever-growing collection of reusable modules which accelerate
+ development. Some of these modules include Web frameworks, database
+ integration, networking protocols, and encryption. Perl provides
+ interfaces to C and C++ for custom extension development.
+Original-Maintainer: Niko Tyni <ntyni@debian.org>
+
+Package: perl-base
+Source: perl
+Version: 5.34.0-3ubuntu1.11
+Architecture: arm64
+Essential: yes
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 7506
+Pre-Depends: libc6 (>= 2.35), libcrypt1 (>= 1:4.1.0), dpkg (>= 1.17.17)
+Suggests: perl, sensible-utils
+Conflicts: defoma (<< 0.11.12), doc-base (<< 0.10.3), mono-gac (<< 2.10.8.1-3), safe-rm (<< 0.8), update-inetd (<< 4.41)
+Breaks: amanda-common (<< 1:3.3.9-2), backuppc (<< 3.3.1-2), bucardo (<< 5.5.0-1.1), debconf (<< 1.5.61), dh-haskell (<< 0.3), intltool (<< 0.51.0-4), kio-perldoc (<< 20.04.1-1), latexml (<< 0.8.4-2), libdevel-mat-dumper-perl (<< 0.42-3), libencode-arabic-perl (<< 14.2-2), libexception-class-perl (<< 1.42), libfile-path-perl (<< 2.18), libfile-spec-perl (<< 3.8000), libfile-temp-perl (<< 0.2311), libio-socket-ip-perl (<< 0.41), libmp3-tag-perl (<< 1.13-1.2), libsbuild-perl (<< 0.67.0-1), libscalar-list-utils-perl (<< 1:1.55), libsocket-perl (<< 2.031), libxsloader-perl (<< 0.30), mailagent (<< 1:3.1-81-2), perl (<< 5.34.0~), perl-modules (<< 5.34.0~), pod2pdf (<< 0.42-5.1), slic3r (<< 1.2.9+dfsg-6.1), slic3r-prusa (<< 1.37.0+dfsg-1.1), texinfo (<< 6.1.0.dfsg.1-8)
+Replaces: libfile-path-perl (<< 2.18), libfile-temp-perl (<< 0.2311), libio-socket-ip-perl (<< 0.41), libscalar-list-utils-perl (<< 1:1.55), libsocket-perl (<< 2.031), libxsloader-perl (<< 0.30), perl (<< 5.10.1-12), perl-modules (<< 5.20.1-3)
+Provides: libfile-path-perl (= 2.18), libfile-temp-perl (= 0.2311), libio-socket-ip-perl (= 0.41), libscalar-list-utils-perl (= 1:1.55), libsocket-perl (= 2.031), libxsloader-perl (= 0.30), perlapi-5.34.0
+Filename: ./perl-base_5.34.0-3ubuntu1.11_arm64.deb
+Size: 1712732
+MD5sum: 15413934dfd3e7ad31a4e4a31598ba22
+SHA1: a0b97c234a3d6579c85c6d453a4e0d6f6b417722
+SHA256: b7c8b2e83ed208e302b30862b3114ba2b1b74dc0b637b580041f5c4425aa67fc
+Section: perl
+Priority: required
+Homepage: http://dev.perl.org/perl5/
+Description: minimal Perl system
+ Perl is a scripting language used in many system scripts and utilities.
+ .
+ This package provides a Perl interpreter and the small subset of the
+ standard run-time library required to perform basic tasks. For a full
+ Perl installation, install "perl" (and its dependencies, "perl-modules-5.34"
+ and "perl-doc").
+Original-Maintainer: Niko Tyni <ntyni@debian.org>
+
+Package: perl-modules-5.34
+Source: perl
+Version: 5.34.0-3ubuntu1.11
+Architecture: all
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 17680
+Pre-Depends: dpkg (>= 1.17.17)
+Depends: perl-base (>= 5.34.0-1)
+Recommends: perl (>= 5.34.0-1)
+Conflicts: perl-modules (<< 5.22.0~)
+Breaks: libansicolor-perl (<< 5.01), libarchive-tar-perl (<< 2.38), libattribute-handlers-perl (<< 1.01), libautodie-perl (<< 2.34), libcpan-meta-perl (<< 2.150010), libcpan-meta-requirements-perl (<< 2.140), libcpan-meta-yaml-perl (<< 0.018), libdigest-perl (<< 1.19), libexperimental-perl (<< 0.024), libextutils-cbuilder-perl (<< 0.280236), libextutils-command-perl (<< 7.62), libextutils-install-perl (<< 2.20), libextutils-parsexs-perl (<< 3.430000), libfile-spec-perl (<< 3.8000), libhttp-tiny-perl (<< 0.076), libi18n-langtags-perl (<< 0.45), libio-zlib-perl (<< 1.11), libjson-pp-perl (<< 4.06000), liblocale-maketext-perl (<< 1.29), liblocale-maketext-simple-perl (<< 0.21.01), libmath-bigint-perl (<< 1.999818), libmath-complex-perl (<< 1.5902), libmodule-corelist-perl (<< 5.20210520), libmodule-load-conditional-perl (<< 0.74), libmodule-load-perl (<< 0.36), libmodule-metadata-perl (<< 1.000037), libnet-perl (<< 1:3.13), libnet-ping-perl (<< 2.74), libparams-check-perl (<< 0.38), libparent-perl (<< 0.238), libparse-cpan-meta-perl (<< 2.150010), libperl-ostype-perl (<< 1.010), libpod-escapes-perl (<< 1.07), libpod-simple-perl (<< 3.42), libtest-harness-perl (<< 3.43), libtest-simple-perl (<< 1.302183), libtest-tester-perl (<< 1.302183), libtest-use-ok-perl (<< 1.302183), libthread-queue-perl (<< 3.14), libtime-local-perl (<< 1.3000), libunicode-collate-perl (<< 1.29), libversion-perl (<< 1:0.9928), maildirsync (<< 1.2-2.1), perl (<< 5.34.0~), podlators-perl (<< 4.14)
+Replaces: libansicolor-perl (<< 5.01), libarchive-tar-perl (<< 2.38), libattribute-handlers-perl (<< 1.01), libautodie-perl (<< 2.34), libcpan-meta-perl (<< 2.150010), libcpan-meta-requirements-perl (<< 2.140), libcpan-meta-yaml-perl (<< 0.018), libdigest-perl (<< 1.19), libexperimental-perl (<< 0.024), libextutils-cbuilder-perl (<< 0.280236), libextutils-command-perl (<< 7.62), libextutils-install-perl (<< 2.20), libextutils-parsexs-perl (<< 3.430000), libfile-spec-perl (<< 3.8000), libhttp-tiny-perl (<< 0.076), libi18n-langtags-perl (<< 0.45), libio-zlib-perl (<< 1.11), libjson-pp-perl (<< 4.06000), liblocale-maketext-perl (<< 1.29), liblocale-maketext-simple-perl (<< 0.21.01), libmath-bigint-perl (<< 1.999818), libmath-complex-perl (<< 1.5902), libmodule-corelist-perl (<< 5.20210520), libmodule-load-conditional-perl (<< 0.74), libmodule-load-perl (<< 0.36), libmodule-metadata-perl (<< 1.000037), libnet-perl (<< 1:3.13), libnet-ping-perl (<< 2.74), libparams-check-perl (<< 0.38), libparent-perl (<< 0.238), libparse-cpan-meta-perl (<< 2.150010), libperl-ostype-perl (<< 1.010), libpod-escapes-perl (<< 1.07), libpod-simple-perl (<< 3.42), libtest-harness-perl (<< 3.43), libtest-simple-perl (<< 1.302183), libtest-tester-perl (<< 1.302183), libtest-use-ok-perl (<< 1.302183), libthread-queue-perl (<< 3.14), libtime-local-perl (<< 1.3000), libunicode-collate-perl (<< 1.29), libversion-perl (<< 1:0.9928), perl-base (<< 5.22.0~), perl-modules, podlators-perl (<< 4.14)
+Provides: perl-modules
+Filename: ./perl-modules-5.34_5.34.0-3ubuntu1.11_all.deb
+Size: 2976884
+MD5sum: 7f97f1ee46e3298376b8b6cbc2e8287c
+SHA1: 0fd211896e4b2ce12b96b52d9f81d8dd1d36ea7d
+SHA256: edf199bae05f48a4a41cf939520f6e616a4d12c6191b154c4ed12ef2281b18bd
+Section: libs
+Priority: standard
+Multi-Arch: foreign
+Homepage: http://dev.perl.org/perl5/
+Description: Core Perl modules
+ Architecture independent Perl modules.  These modules are part of Perl and
+ required if the `perl' package is installed.
+ .
+ Note that this package only exists to save archive space and should be
+ considered an internal implementation detail of the `perl' package.
+ Other packages should not depend on `perl-modules-5.34' directly, they
+ should use `perl' (which depends on `perl-modules-5.34') instead.
+Original-Maintainer: Niko Tyni <ntyni@debian.org>
+
+Package: pkg-config
+Version: 0.29.2-1ubuntu3
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 127
+Depends: libc6 (>= 2.34), libglib2.0-0 (>= 2.16.0), libdpkg-perl
+Suggests: dpkg-dev
+Conflicts: pkg-config-bin
+Replaces: pkg-config-bin
+Filename: ./pkg-config_0.29.2-1ubuntu3_arm64.deb
+Size: 47368
+MD5sum: 7501168924729424b5edc64a4156b34f
+SHA1: 2738d72a277bc817772db3011cad5752c0f8c24c
+SHA256: 8f58526a598279be4932ba58b6b0dcd3829c08e984c95d8eff8a8d4be8a5d1ce
+Section: devel
+Priority: optional
+Multi-Arch: foreign
+Homepage: http://pkg-config.freedesktop.org
+Description: manage compile and link flags for libraries
+ pkg-config is a system for managing library compile and link flags that
+ works with automake and autoconf.
+ .
+ Increasingly libraries ship with ".pc" files that allow querying of the
+ compiler and linker flags needed to use them through the pkg-config(1)
+ program.
+Original-Maintainer: Tollef Fog Heen <tfheen@debian.org>
+
+Package: procps
+Version: 2:3.3.17-6ubuntu2.1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 1324
+Depends: libc6 (>= 2.34), libncurses6 (>= 6), libncursesw6 (>= 6), libprocps8 (>= 2:3.3.16-1), libtinfo6 (>= 6), lsb-base (>= 3.0-10), init-system-helpers (>= 1.29~)
+Recommends: psmisc
+Breaks: guymager (<= 0.5.9-1), manpages-de (<< 4.9.1-2), manpages-fr (<< 4.9.1-2), manpages-fr-extra (<< 20151231+nmu1), manpages-pl (<< 1:4.9.1-2), open-vm-tools (<= 2011.12.20-562307-1)
+Replaces: manpages-de (<< 4.9.1-2), manpages-fr (<< 4.9.1-2), manpages-fr-extra (<< 20151231+nmu1), manpages-pl (<< 1:4.9.1-2)
+Provides: watch
+Filename: ./procps_2%3a3.3.17-6ubuntu2.1_arm64.deb
+Size: 381392
+MD5sum: cf76d2451f014f9bf75c81812bbf57b0
+SHA1: e43372dfab963b957d9c2d1d6d8ff68613f0fc59
+SHA256: 1427d78e933d0b47b562ffba54f21c8eb4b3141ca1d6d4ca97e649fda5693608
+Section: admin
+Priority: important
+Multi-Arch: foreign
+Homepage: https://gitlab.com/procps-ng/procps
+Description: /proc file system utilities
+ This package provides command line and full screen utilities for browsing
+ procfs, a "pseudo" file system dynamically generated by the kernel to
+ provide information about the status of entries in its process table
+ (such as whether the process is running, stopped, or a "zombie").
+ .
+ It contains free, kill, pkill, pgrep, pmap, ps, pwdx, skill, slabtop,
+ snice, sysctl, tload, top, uptime, vmstat, w, and watch.
+Original-Maintainer: Craig Small <csmall@debian.org>
+
+Package: python3
+Source: python3-defaults
+Version: 3.10.6-1~22.04.1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 90
+Pre-Depends: python3-minimal (= 3.10.6-1~22.04.1)
+Depends: python3.10 (>= 3.10.6-1~), libpython3-stdlib (= 3.10.6-1~22.04.1)
+Suggests: python3-doc (>= 3.10.6-1~22.04.1), python3-tk (>= 3.10.6-1~), python3-venv (>= 3.10.6-1~22.04.1)
+Replaces: python3-minimal (<< 3.1.2-2)
+Provides: python3-profiler
+Filename: ./python3_3.10.6-1~22.04.1_arm64.deb
+Size: 22766
+MD5sum: 5ebacd5e97dd4e5f8035f2d3b102957b
+SHA1: dba41eba020fac25155a22ef263621d7ca906209
+SHA256: f507db8cc0bec943aecce435f8ad5d2d400067324992ea763aee2e5e4a67e276
+Section: python
+Priority: optional
+Multi-Arch: allowed
+Homepage: https://www.python.org/
+Description: interactive high-level object-oriented language (default python3 version)
+ Python, the high-level, interactive object oriented language,
+ includes an extensive class library with lots of goodies for
+ network programming, system administration, sounds and graphics.
+ .
+ This package is a dependency package, which depends on Debian's default
+ Python 3 version (currently v3.10).
+Original-Maintainer: Matthias Klose <doko@debian.org>
+
+Package: python3-minimal
+Source: python3-defaults
+Version: 3.10.6-1~22.04.1
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 122
+Pre-Depends: python3.10-minimal (>= 3.10.6-1~)
+Depends: dpkg (>= 1.13.20)
+Filename: ./python3-minimal_3.10.6-1~22.04.1_arm64.deb
+Size: 24306
+MD5sum: 43585e91ab7edba05073307a06ff9e2a
+SHA1: 0923c99353fc1bc10604a8afdfc9654c447698fb
+SHA256: 3763affab256e6eff0098d37d7f35531ecfa6859b0fa18945e0c68353fe364e8
+Section: python
+Priority: optional
+Multi-Arch: allowed
+Homepage: https://www.python.org/
+Description: minimal subset of the Python language (default python3 version)
+ This package contains the interpreter and some essential modules.  It's used
+ in the boot process for some basic tasks.
+ See /usr/share/doc/python3.10-minimal/README.Debian for a list of the modules
+ contained in this package.
+Cnf-Visible-Pkgname: python3
+Original-Maintainer: Matthias Klose <doko@debian.org>
+
+Package: python3.10
+Version: 3.10.12-1~22.04.19
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 637
+Depends: python3.10-minimal (= 3.10.12-1~22.04.19), libpython3.10-stdlib (= 3.10.12-1~22.04.19), media-types | mime-support
+Suggests: python3.10-venv, python3.10-doc, binutils
+Breaks: python3-all (<< 3.6.5~rc1-1), python3-dev (<< 3.6.5~rc1-1), python3-venv (<< 3.6.5-2)
+Filename: ./python3.10_3.10.12-1~22.04.19_arm64.deb
+Size: 508488
+MD5sum: c3ae450d41972690636226765c0661ce
+SHA1: 4bed525ae5905b984a5069a4f7d9527146bf93fa
+SHA256: e4de1e5a0d814b44477ec905f4edc6f390a653ae9d405dfa230c49004df6b381
+Section: python
+Priority: optional
+Multi-Arch: allowed
+Description: Interactive high-level object-oriented language (version 3.10)
+ Python is a high-level, interactive, object-oriented language. Its 3.10 version
+ includes an extensive class library with lots of goodies for
+ network programming, system administration, sounds and graphics.
+Original-Maintainer: Matthias Klose <doko@debian.org>
+
+Package: python3.10-minimal
+Source: python3.10
+Version: 3.10.12-1~22.04.19
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 5671
+Pre-Depends: libc6 (>= 2.35)
+Depends: libpython3.10-minimal (= 3.10.12-1~22.04.19), libexpat1 (>= 2.4.7-1ubuntu0.12), zlib1g (>= 1:1.2.0)
+Recommends: python3.10
+Suggests: binfmt-support
+Conflicts: binfmt-support (<< 1.1.2)
+Filename: ./python3.10-minimal_3.10.12-1~22.04.19_arm64.deb
+Size: 2244650
+MD5sum: 9bd7174eecaaf15c01ef6fae971629ef
+SHA1: edf4ff1984f54d6772e5c164f5b53578795ff12d
+SHA256: ac02e4ce48307de2ba0fe0a823b6e3671d7168dbe7704383a57b804f05f7c556
+Section: python
+Priority: optional
+Multi-Arch: allowed
+Description: Minimal subset of the Python language (version 3.10)
+ This package contains the interpreter and some essential modules.  It can
+ be used in the boot process for some basic tasks.
+ See /usr/share/doc/python3.10-minimal/README.Debian for a list of the modules
+ contained in this package.
+Cnf-Visible-Pkgname: python3.10
+Original-Maintainer: Matthias Klose <doko@debian.org>
+
+Package: readline-common
+Source: readline
+Version: 8.1.2-1
+Architecture: all
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 80
+Depends: dpkg (>= 1.15.4) | install-info
+Suggests: readline-doc
+Conflicts: libreadline-common, libreadline5 (<< 5.0-11)
+Replaces: libreadline-common, libreadline4 (<< 4.3-16), libreadline5 (<< 5.0-11)
+Filename: ./readline-common_8.1.2-1_all.deb
+Size: 53544
+MD5sum: 3da5396e94130f486a30481e5b6b933b
+SHA1: 8da61fa524d7428494e75f9bd540054961879e7a
+SHA256: a78d02935f6107a12d3d349c25ce4f92fcdcbf6b65e37f1f5a13a9054b5b9e94
+Section: utils
+Priority: optional
+Multi-Arch: foreign
+Description: GNU readline and history libraries, common files
+ The GNU readline library aids in the consistency of user interface
+ across discrete programs that need to provide a command line
+ interface.
+ .
+ The GNU history library provides a consistent user interface for
+ recalling lines of previously typed input.
+Original-Maintainer: Matthias Klose <doko@debian.org>
+
+Package: rpcsvc-proto
+Version: 1.4.2-0ubuntu6
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 241
+Depends: libc6 (>= 2.34)
+Breaks: libc6-dev (<< 2.32), libc6-dev-bin (<< 2.32)
+Replaces: libc6-dev (<< 2.32), libc6-dev-bin (<< 2.32)
+Filename: ./rpcsvc-proto_1.4.2-0ubuntu6_arm64.deb
+Size: 65352
+MD5sum: 94bce8e1c2b1e2435892721a77ded5e9
+SHA1: 98ef58774fcdf2a7c41a5015e5e099523050697c
+SHA256: 07e79aa5de920bbb123d9590cdb2add2a8ec366864d7403794741db604698376
+Section: libs
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/thkukuk/rpcsvc-proto
+Description: RPC protocol compiler and definitions
+ rpcgen is a tool that generates C code to implement an RPC protocol. The input
+ to rpcgen is a language similar to C known as RPC Language (Remote Procedure
+ Call Language).
+ .
+ This package also includes several rpcsvc header files and RPC protocol
+ definitions from SunRPC sources that were previously shipped by glibc.
+Original-Maintainer: GNU Libc Maintainers <debian-glibc@lists.debian.org>
+
+Package: tar
+Version: 1.34+dfsg-1ubuntu0.1.22.04.7
+Architecture: arm64
+Essential: yes
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 936
+Pre-Depends: libacl1 (>= 2.2.23), libc6 (>= 2.34), libselinux1 (>= 3.1~)
+Suggests: bzip2, ncompress, xz-utils, tar-scripts, tar-doc
+Conflicts: cpio (<= 2.4.2-38)
+Breaks: dpkg-dev (<< 1.14.26)
+Replaces: cpio (<< 2.4.2-39)
+Filename: ./tar_1.34+dfsg-1ubuntu0.1.22.04.7_arm64.deb
+Size: 293322
+MD5sum: e96991323838e080b81eb9730d32db49
+SHA1: 328cd22497268bdf7a17e878986dd8ec446df431
+SHA256: 5c62ed34784cae3c596a0110c21a73cd2f827f82f8559af8626081741029d69f
+Section: utils
+Priority: required
+Multi-Arch: foreign
+Homepage: https://www.gnu.org/software/tar/
+Description: GNU version of the tar archiving utility
+ Tar is a program for packaging a set of files as a single archive in tar
+ format.  The function it performs is conceptually similar to cpio, and to
+ things like PKZIP in the DOS world.  It is heavily used by the Debian package
+ management system, and is useful for performing system backups and exchanging
+ sets of files with others.
+Original-Maintainer: Janos Lenart <ocsi@debian.org>
+
+Package: xz-utils
+Version: 5.2.5-2ubuntu1.2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 360
+Depends: libc6 (>= 2.34), liblzma5 (>= 5.2.2)
+Conflicts: lzma (<< 9.22-1), xz-lzma
+Breaks: lzip (<< 1.8~rc2)
+Replaces: lzip (<< 1.8~rc2), xz-lzma
+Provides: lzma
+Filename: ./xz-utils_5.2.5-2ubuntu1.2_arm64.deb
+Size: 84248
+MD5sum: 999329b7cea2b94b9eb1600459dd800e
+SHA1: 5ed8c6827bb4f0ca363be791220174907a81b5e0
+SHA256: 806ea04bd800f0442b34ad5f0fa9c9d476ff4d50105e6bb74a836b12a2062488
+Section: utils
+Priority: standard
+Multi-Arch: foreign
+Homepage: https://tukaani.org/xz/
+Description: XZ-format compression utilities
+ XZ is the successor to the Lempel-Ziv/Markov-chain Algorithm
+ compression format, which provides memory-hungry but powerful
+ compression (often better than bzip2) and fast, easy decompression.
+ .
+ This package provides the command line tools for working with XZ
+ compression, including xz, unxz, xzcat, xzgrep, and so on. They can
+ also handle the older LZMA format, and if invoked via appropriate
+ symlinks will emulate the behavior of the commands in the lzma
+ package.
+ .
+ The XZ format is similar to the older LZMA format but includes some
+ improvements for general use:
+ .
+  * 'file' magic for detecting XZ files;
+  * crc64 data integrity check;
+  * limited random-access reading support;
+  * improved support for multithreading (not used in xz-utils);
+  * support for flushing the encoder.
+Original-Maintainer: Jonathan Nieder <jrnieder@gmail.com>
+
+Package: zlib1g
+Source: zlib
+Version: 1:1.2.11.dfsg-2ubuntu9.2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 160
+Depends: libc6 (>= 2.17)
+Conflicts: zlib1 (<= 1:1.0.4-7)
+Breaks: libxml2 (<< 2.7.6.dfsg-2), texlive-binaries (<< 2009-12)
+Provides: libz1
+Filename: ./zlib1g_1%3a1.2.11.dfsg-2ubuntu9.2_arm64.deb
+Size: 57006
+MD5sum: 6bbef0a6e9fcd76049a4fc71840c338b
+SHA1: 7dbd140f3047b896b9608ba343e5e4e897015e84
+SHA256: cfd99d1ca41e710fdd3f68bfdc4d36dd24e14377656764f00b215b89cf6976e8
+Section: libs
+Priority: required
+Multi-Arch: same
+Homepage: http://zlib.net/
+Description: compression library - runtime
+ zlib is a library implementing the deflate compression method found
+ in gzip and PKZIP.  This package includes the shared library.
+Original-Maintainer: Mark Brown <broonie@debian.org>
+
+Package: zlib1g-dev
+Source: zlib
+Version: 1:1.2.11.dfsg-2ubuntu9.2
+Architecture: arm64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 589
+Depends: zlib1g (= 1:1.2.11.dfsg-2ubuntu9.2), libc6-dev | libc-dev
+Conflicts: zlib1-dev
+Provides: libz-dev
+Filename: ./zlib1g-dev_1%3a1.2.11.dfsg-2ubuntu9.2_arm64.deb
+Size: 163090
+MD5sum: d600ef458f122ca64398236cb9756390
+SHA1: 641715749bb4d3cd7d492e584dee2c316ea267ec
+SHA256: 9bdd0a80de3b28e35a5cfe59b9d6f6997f0c2d7a16b168be0de9a0b668962189
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: http://zlib.net/
+Description: compression library - development
+ zlib is a library implementing the deflate compression method found
+ in gzip and PKZIP.  This package includes the development support
+ files.
+Original-Maintainer: Mark Brown <broonie@debian.org>
+
